@@ -43,10 +43,20 @@ class MappingValidationTests(SimpleTestCase):
         # (2026-11-24) identification issue #9: the Anilao "Hypselodoris carnea" is H. skyleri (migration 0134)
         skyleri = 'hypselodoris-carnea-phillipines-indo-pacific-south-china-sea'
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[skyleri][0], 'hypselodoris-skyleri-phillipines-indo-pacific-south-china-sea')
-        self.assertEqual(len(set(HISTORICAL_SPECIES_REDIRECTS) - {MERGED, moved, geminus, elegans, gracilis, skyleri}), 37)
+        # (2026-11-29) the Romblon "Goniodoridella unidonta" is G. savignyi (migration 0137)
+        unidonta = 'goniodoridella-unidonta-phillipines-indo-pacific-south-china-sea'
+        self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[unidonta][0], 'goniodoridella-savignyi-phillipines-indo-pacific-south-china-sea')
+        # (2026-11-29) the Romblon "Atagema sp. 12" is Jorunna cf. sp. 8 (migration 0139)
+        jorunna = 'atagema-sp-12-phillipines-indo-pacific-south-china-sea'
+        self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[jorunna][0], 'jorunna-sp-8-phillipines-indo-pacific-south-china-sea')
+        # (2026-11-29) the Romblon "Atagema sp. 13" is Jorunna cf. sp. 9 (migration 0140)
+        jorunna9 = 'atagema-sp-13-phillipines-indo-pacific-south-china-sea'
+        self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[jorunna9][0], 'jorunna-sp-9-phillipines-indo-pacific-south-china-sea')
+        self.assertEqual(len(set(HISTORICAL_SPECIES_REDIRECTS) - {MERGED, moved, geminus, elegans, gracilis, skyleri, unidonta, jorunna,
+                                                                  jorunna9}), 37)
         self.assertEqual(set(HISTORICAL_SPECIES_REDIRECTS) & {MERGED}, {MERGED})
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[moved][0], 'hexabranchus-sanguineus-sinai-red-sea-gulf-of-aqaba')
-        self.assertEqual(len(HISTORICAL_SPECIES_REDIRECTS), 43)
+        self.assertEqual(len(HISTORICAL_SPECIES_REDIRECTS), 46)
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[OLD][0], CURRENT)
         for stem in UNRESOLVED:
             self.assertNotIn(stem + '-phillipines-indo-pacific', HISTORICAL_SPECIES_REDIRECTS)

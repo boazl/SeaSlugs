@@ -311,6 +311,22 @@ ALIGN_SALT='image-manager-align-names'
 _SAFE_IMAGE_NAME=re.compile(r'observations/[^/\\]+\.(?:jpe?g|png|webp)',re.IGNORECASE)
 
 
+def remove_replaced_files(names):
+    """Delete the files that an upload's photos replaced, when nothing still shows them -- the image manager's own
+    "redundant" rule: no active observation uses the file (soft-deleted ones lose the reference with it), and it
+    is neither the homepage photo nor a genus identification file. Returns the deleted names, sorted."""
+    root=Path(settings.MEDIA_ROOT).resolve();removed=[]
+    for name in sorted(n for n in names if n):
+        if Sample.objects.filter(image=name,deleted_at__isnull=True).exists(): continue
+        if SiteImage.objects.filter(image=name).exists(): continue
+        if any(TaxonGenus.objects.filter(**{field:name}).exists() for field in IDENTIFICATION_FIELDS): continue
+        path=root/name
+        if path.is_symlink() or not path.resolve().is_relative_to(root): continue
+        Sample.objects.filter(image=name).update(image='',image_hash='')
+        if path.is_file(): path.unlink();removed.append(name)
+    return removed
+
+
 def _same_picture(path,remote):
     """Is the local file the very picture the other environment's file entry describes? Equal bytes, or
     the same 96x54 grayscale fingerprint (a download / upload re-encodes the JPEG)."""
@@ -653,11 +669,9 @@ def manager(request):
                                 defaults={'defining_sample':SpeciesArea.pick_defining_sample(
                                     sample.species_id,sample.trip.country_id,sample.trip.sea_id,sample.undetermined_variant)},
                             )
-                for old in set(old_names)-set(images):
-                    if old and not Sample.objects.filter(image=old).exists():
-                        root=Path(settings.MEDIA_ROOT).resolve();old_path=root/old
-                        if not old_path.is_symlink() and old_path.resolve().is_relative_to(root): old_path.unlink(missing_ok=True)
-                success_message=f'הועברו {len(transferred)} תמונות. גרסאות קודמות שאינן בשימוש נמחקו ללא גיבוי.'
+                removed=remove_replaced_files(set(old_names)-set(images))
+                success_message=f'הועברו {len(transferred)} תמונות.'
+                if removed: success_message+=f' {len(removed)} תמונות קודמות שהוחלפו ואינן בשימוש נמחקו ללא גיבוי: '+', '.join(Path(n).name for n in removed)+'.'
                 if skip_reasons:
                     success_message+=f' {len(skip_reasons)} לא הועברו: '+' '.join(skip_reasons)
                 messages.success(request,success_message)

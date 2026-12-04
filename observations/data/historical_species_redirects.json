@@ -213,5 +213,20 @@
     "old_slug": "hypselodoris-carnea-phillipines-indo-pacific-south-china-sea",
     "current_slug": "hypselodoris-skyleri-phillipines-indo-pacific-south-china-sea",
     "sample_transfer_id": "dbf76ae2-78de-4079-a994-2349e52fa85d"
+  },
+  {
+    "old_slug": "goniodoridella-unidonta-phillipines-indo-pacific-south-china-sea",
+    "current_slug": "goniodoridella-savignyi-phillipines-indo-pacific-south-china-sea",
+    "sample_transfer_id": "3fc2f249-f6bd-4790-ba97-e520eee26c7d"
+  },
+  {
+    "old_slug": "atagema-sp-12-phillipines-indo-pacific-south-china-sea",
+    "current_slug": "jorunna-sp-8-phillipines-indo-pacific-south-china-sea",
+    "sample_transfer_id": "2293570a-956f-4db4-b03e-a7ffc4f9eeb7"
+  },
+  {
+    "old_slug": "atagema-sp-13-phillipines-indo-pacific-south-china-sea",
+    "current_slug": "jorunna-sp-9-phillipines-indo-pacific-south-china-sea",
+    "sample_transfer_id": "6ba228e9-c2ad-4cb3-b83d-dc9eb72d1f1c"
   }
 ]

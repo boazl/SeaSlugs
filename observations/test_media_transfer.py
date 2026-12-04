@@ -11,6 +11,7 @@ from django.core.files.base import ContentFile
 from django.core.files.uploadedfile import SimpleUploadedFile
 from .models import Sample,Species,Country,Sea,Region,DiveTrip
 from .table_transfer import plan,apply,fingerprint,export_table
+from django.utils.timezone import now as timezone_now
 
 class MediaTransferTests(TestCase):
     def setUp(self):
@@ -286,6 +287,38 @@ class MediaTransferTests(TestCase):
         self.assertEqual(genus.kind,'genus')
         with Image.open(genus.image.path) as stored: self.assertGreater(stored.convert('RGB').getpixel((10,10))[1],60)   # orange, not purple
         self.assertEqual(Sample.objects.filter(image=genus.image.name).count(),1)
+
+    def test_a_replace_upload_removes_the_replaced_file_under_another_name(self):
+        """A replace upload removes the file it replaced (c-hypselodoris-carnea.jpg replaced by
+        c-hypselodoris-skyleri.jpg) when no active observation shows it any more -- even if a soft-deleted
+        observation still pointed at it (that reference is cleared) -- and names it in the message;
+        a file another active observation still shows is kept."""
+        from .image_manager import files
+        self.client.force_login(self.sample.owner)
+        row=next(r for r in files() if r['name']==self.sample.image.name)
+        response=self.client.get('/admin/images/file/',{'file':row['token'],'download':'1'})
+        raw=b''.join(response.streaming_content);response.close()
+        with Image.open(io.BytesIO(raw)) as downloaded: exif=downloaded.getexif()
+        # "there": the observation shows an older photo under another name, also held by a deleted observation
+        old_name='observations/old-carnea.jpg'
+        out=io.BytesIO();Image.new('RGB',(100,80),'red').save(out,'JPEG')
+        Path(self.temp.name,old_name).write_bytes(out.getvalue())
+        Sample.objects.filter(pk=self.sample.pk).update(image=old_name)
+        ghost=Sample(owner=self.sample.owner,species=self.sample.species,trip=self.sample.trip,image=old_name)
+        ghost.save();Sample.objects.filter(pk=ghost.pk).update(deleted_at=timezone_now())
+        replacement=io.BytesIO();Image.new('RGB',(100,80),'green').save(replacement,'JPEG',exif=exif)
+        response=self.client.post('/admin/images/',{'action':'upload','replace':'yes',
+            'images':SimpleUploadedFile('new.jpg',replacement.getvalue(),content_type='image/jpeg')},follow=True)
+        self.sample.refresh_from_db()
+        self.assertNotEqual(self.sample.image.name,old_name)
+        self.assertTrue(Path(self.sample.image.path).is_file())
+        self.assertFalse(Path(self.temp.name,old_name).exists())
+        self.assertEqual(Sample.objects.get(pk=ghost.pk).image.name,'')
+        self.assertContains(response,'old-carnea.jpg')
+        # a replaced file that another active observation still shows stays
+        from .image_manager import remove_replaced_files
+        self.assertEqual(remove_replaced_files({self.sample.image.name}),[])
+        self.assertTrue(Path(self.sample.image.path).is_file())
 
     def test_a_genera_file_on_a_species_observation_or_another_file_on_a_genus_one_is_flagged(self):
         from .image_manager import files
