@@ -1433,6 +1433,7 @@ class Sample(models.Model):
     def soft_delete(self, actor):
         self.deleted_at = timezone.now(); self.deleted_by = actor
         self.save(update_fields=['deleted_at','deleted_by','updated_at'])
+        self.hand_over_gallery_image()
         if self.kind == self.Kind.SPECIES and self.species_id and self.trip_id and self.trip.country_id and self.trip.sea_id:
             # If this sample was defining its species in the gallery, replace it with another
             # published sample of the same species+area if one exists, else clear the field --
@@ -1442,6 +1443,23 @@ class Sample(models.Model):
                 undetermined_variant=self.undetermined_variant, defining_sample_id=self.pk,
             ).update(defining_sample=SpeciesArea.pick_defining_sample(
                 self.species_id, self.trip.country_id, self.trip.sea_id, self.undetermined_variant))
+
+
+    def hand_over_gallery_image(self):
+        """Observations that show this (now deleted) observation's photo -- a trip's collection showing one of its
+        species' photos -- take the photo of another active observation of the same trip, else keep none of it: a
+        reference to a deleted observation's photo leaves them with no media, and the table transfer then refuses
+        them ("give a YouTube link or upload a photo")."""
+        users = Sample.objects.filter(gallery_source_id=self.pk, deleted_at__isnull=True)
+        if not users.exists():
+            return
+        other = (Sample.objects.filter(trip_id=self.trip_id, deleted_at__isnull=True, gallery_source__isnull=True,
+                                       kind=self.Kind.SPECIES)
+                 .exclude(pk=self.pk).exclude(image='').order_by('gallery_order', 'pk').first()) if self.trip_id else None
+        if other is not None:
+            users.update(gallery_source=other, image=other.image.name, image_hash=other.image_hash)
+        else:
+            users.update(gallery_source=None)
 
 
 class SpeciesArea(models.Model):

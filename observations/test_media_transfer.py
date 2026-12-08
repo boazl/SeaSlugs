@@ -397,6 +397,24 @@ class MediaTransferTests(TestCase):
         self.assertNotIn('id="select-only-here"',content_str)
         self.assertNotIn('id="only-here-names"',content_str)
 
+    def test_article_previews_are_not_listed_as_redundant_images(self):
+        """An article's PDF preview (articles/thumbs/, Article.thumb_he/thumb_en) is no observation image: the image
+        manager neither lists it nor offers it for deletion as "redundant" -- it belongs to its article and is
+        managed on the article-files page."""
+        from .image_manager import files
+        from .models import Article
+        thumbs = Path(self.temp.name) / 'articles' / 'thumbs'; thumbs.mkdir(parents=True)
+        out = io.BytesIO(); Image.new('RGB', (40, 50), 'white').save(out, 'JPEG')
+        (thumbs / 'some-article-en.jpg').write_bytes(out.getvalue())
+        Article.objects.create(slug='some-article', title_he='מאמר', title_en='An article', thumb_en='articles/thumbs/some-article-en.jpg')
+        names = [r['name'] for r in files()]
+        self.assertNotIn('articles/thumbs/some-article-en.jpg', names)
+        self.assertIn(self.sample.image.name, names)
+        self.client.force_login(self.sample.owner)
+        content = self.client.get('/admin/images/').content.decode()
+        self.assertNotIn('some-article-en.jpg', content)
+        self.assertTrue((thumbs / 'some-article-en.jpg').exists())
+
     def test_genus_identification_file_is_in_use_not_redundant(self):
         # A genus's identification image (shown on the genus page) has no Sample ref but is
         # referenced from TaxonGenus -- it must not be flagged redundant, its card names the

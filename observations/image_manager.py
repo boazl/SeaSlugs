@@ -31,6 +31,7 @@ SORT_OPTIONS={'alpha':'לפי סדר אלפביתי (סוג ומין)','kind':'�
 # rest (collections, uncatalogued "other" species, orphans).
 # every TaxonGenus file field (the identification file in Hebrew / English and their page previews)
 IDENTIFICATION_FIELDS=('identification_file','identification_file_en','identification_thumb','identification_thumb_en')
+ARTICLE_FILES_DIR='articles'
 KIND_GROUPS=('identification','order','suborder','superfamily','family','genus','species','other')
 KIND_GROUP_LABELS=('קבצי זיהוי של סוגים','תמונות של סדרות','תמונות של תתי-סדרות','תמונות של על-משפחות','תמונות של משפחות','תמונות של סוגים','תמונות של מינים','אחר (תמונות שאינן מוצגות באף רמה)')
 DEFAULT_SORT='alpha'
@@ -198,6 +199,9 @@ def files(sort=DEFAULT_SORT):
     for path in sorted(root.rglob('*')):
         if not path.is_file() or path.is_symlink() or not path.resolve().is_relative_to(root): continue
         if path.suffix.lower() not in ('.jpg','.jpeg','.png','.webp'): continue
+        # the article library's own files (PDF first-page previews in articles/thumbs/) are no observation images:
+        # they belong to their article and are managed on the article-files page -- never listed, never "redundant"
+        if path.relative_to(root).parts[0]==ARTICLE_FILES_DIR: continue
         name=path.relative_to(root).as_posix();refs=linked.get(name,[]);genera=identification.get(name,[])
         # redundant: this exact file is kept on disk for nothing -- either no sample ever
         # referenced it, or every sample that did has since been soft-deleted. A site image
