@@ -1,6 +1,7 @@
 """Serve the same curated gallery locally and on the static host."""
 from django.conf import settings
 from django.http import FileResponse, Http404
+from observations.photos import photo_url
 
 FILES = {
     'index.html': 'text/html; charset=utf-8',
@@ -88,8 +89,8 @@ def gallery_file(request, filename='index.html'):
                 'photographer_en': s.photographer_display_name('en'),
                 'year': s.trip.year, 'month': s.trip.month,
                 'video_id': youtube_id(s.video_url) if s.video_url else None,
-                'image_url': f'/observations/{s.pk}/photo/' if s.image else None,
-                'thumbnail': f'/observations/{s.pk}/photo/' if s.image else s.thumbnail,
+                'image_url': photo_url(s) if s.image else None,
+                'thumbnail': photo_url(s, thumb=True) if s.image else s.thumbnail,
                 # The audience ratings and views of its photo / video (observations/ratings.py) -- never shown in
                 # the gallery, only sorted by (app.js MEDIA_SORTS).
                 **media_stats(s),
@@ -146,8 +147,8 @@ def gallery_file(request, filename='index.html'):
                 return None, None, None
             if not (defining_sample.image or defining_sample.video_url):
                 return None, None, None
-            thumbnail = f'/observations/{defining_sample.pk}/photo/' if defining_sample.image else defining_sample.thumbnail
-            image_url = f'/observations/{defining_sample.pk}/photo/' if defining_sample.image else None
+            thumbnail = photo_url(defining_sample, thumb=True) if defining_sample.image else defining_sample.thumbnail
+            image_url = photo_url(defining_sample) if defining_sample.image else None
             video_id = youtube_id(defining_sample.video_url) if defining_sample.video_url else None
             return thumbnail, image_url, video_id
 
@@ -308,8 +309,8 @@ def gallery_file(request, filename='index.html'):
                 'region': str(region.pk), 'year': item.trip.year, 'month': item.trip.month,
                 'country': item.trip.country.name, 'country_en': item.trip.country.name_en or item.trip.country.name,
                 'video_id': youtube_id(item.video_url) if item.video_url else None,
-                'image_url': f'/observations/{item.pk}/photo/' if item.image else None,
-                'thumbnail': f'/observations/{item.pk}/photo/' if item.image else item.thumbnail,
+                'image_url': photo_url(item) if item.image else None,
+                'thumbnail': photo_url(item, thumb=True) if item.image else item.thumbnail,
                 'species_count': item.trip.display_species_count,
                 **media_stats(item),
             })

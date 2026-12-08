@@ -26,7 +26,7 @@ def no_backup():
 
 
 class IdentificationTransferTests(TestCase):
-    """Genus identification files move between the environments on /admin/article-files/ like articles: a manifest of
+    """Genus identification files move between the environments on /admin/identification-files/ like articles: a manifest of
     every genus's files (fingerprint, stored name) and preview pages; a comparison listing files missing here, only here,
     and differing files or pages; per genus a details file plus its files to download; and an upload that stores each file
     under its source name with its preview page -- the genus must exist here, an existing different file is replaced only
@@ -121,17 +121,18 @@ class IdentificationTransferTests(TestCase):
         self.assertIn('אינו קיים כאן', notes[0])
 
     def test_page_upload_and_links(self):
-        page = self.client.get(reverse('article-files')).content.decode()
+        page = self.client.get(reverse('identification-files')).content.decode()
         self.assertIn('id="identification-transfer"', page)
+        self.assertNotIn('id="identification-transfer"', self.client.get(reverse('article-files')).content.decode())
         self.assertIn('class="genus-box" value="Thuridilla"', page)
-        self.assertIn(reverse('article-files') + '#identification-transfer', self.client.get(reverse('image-manager')).content.decode())
-        export = self.client.post(reverse('article-files'), {'action': 'export_identification'})
+        self.assertIn(reverse('identification-files'), self.client.get(reverse('image-manager')).content.decode())
+        export = self.client.post(reverse('identification-files'), {'action': 'export_identification'})
         self.assertEqual(json.loads(export.content)['format'], it.MANIFEST_FORMAT)
-        compare = self.client.post(reverse('article-files'), {'action': 'compare_identification',
+        compare = self.client.post(reverse('identification-files'), {'action': 'compare_identification',
                                    'manifest': self.upload('m.json', json.dumps({'format': 'x'}).encode())})
         self.assertIn('קובץ השוואת קובצי זיהוי לא תקין', compare.content.decode())
         TaxonGenus.objects.filter(pk=self.genus.pk).update(identification_page=1)
         with no_backup():
-            response = self.client.post(reverse('article-files'), {'action': 'upload_identification', 'files': [
+            response = self.client.post(reverse('identification-files'), {'action': 'upload_identification', 'files': [
                 self.details(), self.upload('Thuridilla-identification-he.jpeg', self.genus.identification_file.read())]}, follow=True)
         self.assertIn('Thuridilla (ללא שינוי)', response.content.decode())

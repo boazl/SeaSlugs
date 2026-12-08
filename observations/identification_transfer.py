@@ -1,5 +1,5 @@
 """Moving genus identification files (TaxonGenus.identification_file / identification_file_en: a diagram, plate or key,
-PDF or image) between the two environments, on the page "קבצי מאמרים וקובצי זיהוי" (/admin/article-files/), the same
+PDF or image) between the two environments, on the page "קובצי זיהוי של סוגים" (/admin/identification-files/), the same
 way articles move (article_transfer.py):
 
 - each side exports a small JSON list (no file contents): for every genus that has an identification file, a

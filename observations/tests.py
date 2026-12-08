@@ -152,7 +152,7 @@ class WorkflowTests(TestCase):
             item=form.save(commit=False);item.save_reviewed()
             catalog=json.loads(self.client.get('/catalog.js').content.decode().removeprefix('window.SEASLUGS = ').removesuffix(';'))
             entry=catalog['species'][0]
-            self.assertIsNone(entry['video_id']);self.assertEqual(entry['thumbnail'],entry['image_url'])
+            self.assertIsNone(entry['video_id']);self.assertEqual(entry['thumbnail'],entry['image_url']+'&size=thumb')
             url=f'/observations/{item.pk}/photo/'
             response=self.client.get(url);self.assertEqual(response.status_code,200);response.close()
             item.status='pending';item.save()

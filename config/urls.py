@@ -28,7 +28,7 @@ from contributions.views import paypal_ipn, support_admin
 from observations.views import site_image, species_page, genus_page, genus_identification, genus_identification_preview, order_page, family_page, divetrip_locations
 from observations.articles import article_list, article_page, article_pdf, article_thumb, species_article, genus_article, family_article, order_article
 from observations.db_replace import db_replace, db_replace_download
-from observations.article_files import article_files, article_file_open, article_file_delete, unused_article_delete, article_transfer_file, article_delete, identification_transfer_file
+from observations.article_files import article_files, identification_files, article_file_open, article_file_delete, unused_article_delete, article_transfer_file, article_delete, identification_transfer_file
 
 urlpatterns = [
     path('admin/images/folder/',folder_import,name='folder-import'),
@@ -37,6 +37,7 @@ urlpatterns = [
     path('admin/releases/', releases, name='releases'),
     path('admin/support/', support_admin, name='support-admin'),
     path('admin/article-files/', article_files, name='article-files'),
+    path('admin/identification-files/', identification_files, name='identification-files'),
     path('admin/article-files/open/', article_file_open, name='article-file-open'),
     path('admin/article-files/delete/', article_file_delete, name='article-file-delete'),
     path('admin/article-files/delete-articles/', unused_article_delete, name='unused-article-delete'),

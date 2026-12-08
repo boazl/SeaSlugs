@@ -1810,13 +1810,32 @@ def local_video(request, pk):
 
 
 def photo(request,pk):
+    """An observation's photo (photos.py): ?size=thumb a cached small copy for the gallery's cards; a public photo at
+    its current version (?v=) cached by the browser for a year, other public requests for 5 minutes with an ETag;
+    a photo that is not public never cached."""
+    from django.http import HttpResponseNotModified
+    from .photos import VERSION_LENGTH, thumbnail_path
     item=get_object_or_404(Sample,pk=pk)
-    if not (is_manager(request.user) or (not item.deleted_at and (item.status=='published' or item.owner_id==getattr(request.user,'id',None)))): raise Http404
+    public=not item.deleted_at and item.status=='published'
+    if not (public or is_manager(request.user) or (not item.deleted_at and item.owner_id==getattr(request.user,'id',None))): raise Http404
     if not item.image: raise Http404
+    thumb=request.GET.get('size')=='thumb'
+    etag=f'"{item.image_hash}{"-t" if thumb else ""}"' if item.image_hash else None
+    if public and etag and request.headers.get('If-None-Match')==etag:
+        response=HttpResponseNotModified(); response['ETag']=etag
+        response['Cache-Control']='public, max-age=300'
+        return response
     # A photo whose file is not in this environment's storage (not transferred yet, /admin/images/) is "not found",
     # not a server error.
-    try: handle=item.image.open('rb')
+    try:
+        path=thumbnail_path(item) if thumb else None
+        handle=path.open('rb') if path else item.image.open('rb')
     except OSError: raise Http404
     response=FileResponse(handle,content_type='image/jpeg')
-    response['Cache-Control']='private, no-store'
+    if not public:
+        response['Cache-Control']='private, no-store'
+    else:
+        current=bool(item.image_hash) and request.GET.get('v')==item.image_hash[:VERSION_LENGTH]
+        response['Cache-Control']='public, max-age=31536000, immutable' if current else 'public, max-age=300'
+        if etag: response['ETag']=etag
     return response

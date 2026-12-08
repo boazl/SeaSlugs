@@ -104,14 +104,33 @@ class IdentificationFilesOnThePageTests(TestCase):
         with open(os.path.join(self.media, self.orphan), 'wb') as f:
             f.write(b'\x89PNG fake')
 
-    def test_identification_and_article_files_are_both_listed_with_their_kind_and_row(self):
-        page = self.client.get('/admin/article-files/').content.decode()
+    def test_identification_and_article_files_are_listed_each_on_its_own_tool(self):
+        """Articles and genus identification files are two separate tools: /admin/article-files/ lists the article
+        files only, /admin/identification-files/ the identification files only (with their genus row and orphans);
+        deleting a file returns to the tool it belongs to."""
+        articles = self.client.get('/admin/article-files/').content.decode()
+        self.assertIn(self.article.pdf_he.name, articles)
+        self.assertNotIn(self.genus.identification_file.name, articles)
+        self.assertNotIn(self.orphan, articles)
+        self.assertIn('/admin/identification-files/', articles)
+        page = self.client.get('/admin/identification-files/').content.decode()
         self.assertIn(self.genus.identification_file.name, page)
-        self.assertIn(self.article.pdf_he.name, page)
+        self.assertNotIn(self.article.pdf_he.name, page)
         self.assertIn(self.orphan, page)
-        self.assertIn('זיהוי', page)
         self.assertIn(f'/admin/observations/taxongenus/{self.genus.pk}/change/', page)
         self.assertIn('1 מהם יתומים', page)
+        response = self.client.post('/admin/article-files/delete/', {'name': self.orphan})
+        self.assertEqual(response['Location'], '/admin/identification-files/')
+
+    def test_an_upload_error_is_shown_under_its_form(self):
+        """An identification upload without its details file (.identification.json) is refused with the reason right
+        under the upload form, which the page scrolls to -- not up at the comparison."""
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        page = self.client.post('/admin/identification-files/', {'action': 'upload_identification', 'files': [
+            SimpleUploadedFile('Coryphellina-identification-en.pdf', b'%PDF-1.4 key', content_type='application/pdf')]}).content.decode()
+        self.assertIn('id="upload-error"', page)
+        self.assertIn('חסר קובץ הפרטים', page)
+        self.assertLess(page.index('value="upload_identification"'), page.index('id="upload-error"'))
 
     def test_an_identification_image_opens_with_its_content_type_and_an_orphan_one_can_be_deleted(self):
         opened = self.client.get('/admin/article-files/open/', {'name': self.orphan})

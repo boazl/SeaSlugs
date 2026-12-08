@@ -1,5 +1,7 @@
-"""Admin page "קבצי מאמרים וקובצי זיהוי": every article PDF (and its preview) and genus identification file
-stored on the server, which row uses it, and deleting what is no longer needed -- like the image manager's
+"""Two admin tools on the same machinery: "קבצי מאמרים" (/admin/article-files/: the article library's transfer
+between the environments, its PDFs and previews, unused articles) and "קובצי זיהוי של סוגים"
+(/admin/identification-files/: the genus identification files' transfer and files). Each lists the files of its own
+folder stored on the server, which row uses it, and deleting what is no longer needed -- like the image manager's
 "redundant images": files no row uses (orphans left behind by replaced or cleared uploads, or drafts left in
 the folder), one by one or all selected at once, and library articles that no page picks and that are not
 on the home page (the article row together with its files).
@@ -99,8 +101,26 @@ def _superuser(request):
 
 @staff_member_required
 def article_files(request):
+    return _files_page(request, ARTICLES_TOOL)
+
+
+@staff_member_required
+def identification_files(request):
+    return _files_page(request, IDENTIFICATION_TOOL)
+
+
+ARTICLES_TOOL, IDENTIFICATION_TOOL = 'article-files', 'identification-files'
+TOOL_FOLDER = {ARTICLES_TOOL: 'articles', IDENTIFICATION_TOOL: 'identification'}
+
+
+def tool_of(name):
+    """The tool page a stored file is managed on."""
+    return IDENTIFICATION_TOOL if name.startswith('identification/') else ARTICLES_TOOL
+
+
+def _files_page(request, tool):
     _superuser(request)
-    context = {'local': not settings.PRODUCTION}
+    context = {'local': not settings.PRODUCTION, 'tool': tool}
     if request.method == 'POST':
         from . import article_transfer
         import json
@@ -143,28 +163,37 @@ def article_files(request):
                     messages.success(request, f'קובצי זיהוי של {len(done)} סוגים: ' + ', '.join(f'{name} ({what})' for name, what in done))
                 for note in notes:
                     messages.warning(request, note)
-                return redirect('article-files')
+                return redirect(IDENTIFICATION_TOOL)
             elif action == 'upload_articles':
                 done, notes = article_transfer.receive(request.FILES.getlist('files'), replace=request.POST.get('replace') == 'yes')
                 messages.success(request, f'הועברו {len(done)} מאמרים: ' + ', '.join(f'{title} ({what})' for what, title in done))
                 for note in notes:
                     messages.warning(request, note)
-                return redirect('article-files')
+                return redirect(ARTICLES_TOOL)
         except ValidationError as exc:
-            context['identification_error' if action and 'identification' in action else 'transfer_error'] = '; '.join(exc.messages)
+            # an upload's error goes right under its form (the page then scrolls to it); a comparison's under its own
+            key = 'upload_error' if action in ('upload_identification', 'upload_articles') else \
+                'identification_error' if action and 'identification' in action else 'transfer_error'
+            context[key] = '; '.join(exc.messages)
     used = references()
+    folder = TOOL_FOLDER[tool] + '/'
     rows = []
     for name, size, modified in stored_files():
+        if not name.startswith(folder):
+            continue
         rows.append({'name': name, 'what': IDENTIFICATION if name.startswith('identification/') else ARTICLE,
                      'size_mb': round(size / (1024 * 1024), 2), 'modified': modified, 'uses': used.get(name, [])})
     # A row that points at a file missing from the disk (e.g. after a database replace without media).
     on_disk = {r['name'] for r in rows}
-    missing = [(name, uses) for name, uses in sorted(used.items()) if name not in on_disk]
+    missing = [(name, uses) for name, uses in sorted(used.items()) if name not in on_disk and name.startswith(folder)]
     orphans = [r for r in rows if not r['uses']]
     from .identification_transfer import genera_with_files
-    response = render(request, 'observations/article_files.html', {**context,
-        'library': list(Article.objects.order_by('slug')), 'identification_genera': list(genera_with_files()),
-        'rows': rows, 'orphans': orphans, 'missing': missing, 'unused_articles': unused_articles(),
+    template = 'observations/identification_files.html' if tool == IDENTIFICATION_TOOL else 'observations/article_files.html'
+    response = render(request, template, {**context,
+        'library': list(Article.objects.order_by('slug')) if tool == ARTICLES_TOOL else [],
+        'identification_genera': list(genera_with_files()),
+        'rows': rows, 'orphans': orphans, 'missing': missing,
+        'unused_articles': unused_articles() if tool == ARTICLES_TOOL else [],
         'total_mb': round(sum(r['size_mb'] for r in rows), 1), 'orphan_mb': round(sum(r['size_mb'] for r in orphans), 1)})
     response['Cache-Control'] = 'private, no-store'
     return response
@@ -208,7 +237,7 @@ def article_file_delete(request):
     for text in refused:
         messages.error(request, ('הקובץ בשימוש — להסרתו יש לסמן "לסלק" בעמוד של השורה שמשתמשת בו.' if len(names) == 1 and 'בשימוש' in text
                                  else 'הקובץ לא נמצא.' if len(names) == 1 else f'לא נמחק: {text}'))
-    return redirect('article-files')
+    return redirect(tool_of(names[0]) if names else ARTICLES_TOOL)
 
 
 @staff_member_required

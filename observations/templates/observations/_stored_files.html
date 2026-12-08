@@ -1,0 +1,33 @@
+{# The stored files of one tool (articles or genus identification files): which row uses each, deleting orphans. #}
+<h2>קבצים</h2>
+<p>{{ files_label }} שעל השרת: {{ rows|length }} קבצים, {{ total_mb }}MB. {% if orphans %}<strong>{{ orphans|length }} מהם יתומים</strong> (אף שורה לא משתמשת בהם, {{ orphan_mb }}MB) ואפשר למחוק אותם.{% else %}אין קבצים יתומים.{% endif %}</p>
+<p>קובץ שבשימוש לא נמחק מכאן: להסרתו מסמנים "לסלק" בעמוד העריכה של השורה (או את תיבת הניקוי בטופס התצפית) ושומרים — הקובץ נמחק גם מהדיסק.</p>
+{% if orphans %}<form method="post" action="{% url 'article-file-delete' %}" id="orphan-files" onsubmit="return confirm('למחוק לצמיתות את הקבצים?')">{% csrf_token %}
+<p class="toolbar"><button type="button" id="select-orphans" class="quiet">בחירת כל הקבצים המיותרים</button> <button type="submit" class="danger" id="delete-selected" disabled>מחיקת הקבצים המסומנים</button></p>{% endif %}
+<table class="article-files">
+<thead><tr><th></th><th>קובץ</th><th>סוג</th><th>גודל</th><th>הועלה</th><th>בשימוש אצל</th><th></th></tr></thead>
+<tbody>{% for r in rows %}<tr{% if not r.uses %} class="orphan"{% endif %}>
+<td>{% if not r.uses %}<input type="checkbox" name="names" value="{{ r.name }}" class="orphan-box" aria-label="סימון {{ r.name }}">{% endif %}</td>
+<td dir="ltr"><a href="{% url 'article-file-open' %}?name={{ r.name|urlencode }}" target="_blank" rel="noopener">{{ r.name }}</a></td>
+<td>{{ r.what }}</td>
+<td>{{ r.size_mb }}MB</td>
+<td>{{ r.modified|date:"d.m.Y H:i" }}</td>
+<td>{% for kind, text, url in r.uses %}{{ kind }}: {% if url %}<a href="{{ url }}">{{ text }}</a>{% else %}{{ text }}{% endif %}{% if not forloop.last %}<br>{% endif %}{% empty %}<strong>יתום</strong>{% endfor %}</td>
+<td>{% if not r.uses %}<button class="danger" name="name" value="{{ r.name }}">מחיקה</button>{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="7">אין קובצי מאמרים או זיהוי בשרת.</td></tr>{% endfor %}</tbody></table>
+{% if orphans %}</form>{% endif %}
+{% if missing %}<h2>שורות שהקובץ שלהן חסר בדיסק</h2>
+<p>השורה מצביעה על קובץ שלא קיים בשרת (למשל אחרי החלפת מסד נתונים בלי תיקיית ה־media). יש להעלות אותו מחדש או לסלק את ההפניה.</p>
+<ul>{% for name, uses in missing %}<li dir="ltr">{{ name }} — {% for kind, text, url in uses %}{{ kind }}: {% if url %}<a href="{{ url }}">{{ text }}</a>{% else %}{{ text }}{% endif %}{% if not forloop.last %}; {% endif %}{% endfor %}</li>{% endfor %}</ul>{% endif %}
+<script>
+(function(){
+    var boxes = document.querySelectorAll('.orphan-box'), selectAll = document.getElementById('select-orphans'), del = document.getElementById('delete-selected');
+    if (!selectAll) return;
+    var refresh = function(){ del.disabled = !Array.prototype.some.call(boxes, function(b){ return b.checked; }); };
+    selectAll.addEventListener('click', function(){
+        var all = Array.prototype.every.call(boxes, function(b){ return b.checked; });
+        boxes.forEach(function(b){ b.checked = !all; }); refresh();
+    });
+    boxes.forEach(function(b){ b.addEventListener('change', refresh); });
+})();
+</script>

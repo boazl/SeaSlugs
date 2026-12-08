@@ -10,6 +10,7 @@ entity type at a time. Once all entity types have pages, that inline copy should
 with calls into this module too.
 """
 from .models import Sample, SpeciesArea, TaxonGenus, TaxonFamily, TaxonOrder, youtube_id
+from .photos import photo_url
 
 
 def area_samples(area):
@@ -147,8 +148,8 @@ def taxon_media(defining_sample):
         return None, None, None
     if not (defining_sample.image or defining_sample.video_url):
         return None, None, None
-    thumbnail = f'/observations/{defining_sample.pk}/photo/' if defining_sample.image else defining_sample.thumbnail
-    image_url = f'/observations/{defining_sample.pk}/photo/' if defining_sample.image else None
+    thumbnail = photo_url(defining_sample, thumb=True) if defining_sample.image else defining_sample.thumbnail
+    image_url = photo_url(defining_sample) if defining_sample.image else None
     video_id = youtube_id(defining_sample.video_url) if defining_sample.video_url else None
     return thumbnail, image_url, video_id
 

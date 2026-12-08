@@ -49,7 +49,9 @@ class ShareMetaTests(SeoFixture):
             sample.save_reviewed()
             area = SpeciesArea.objects.get(species=other)
             html = self.page(f'/species/{area.slug}/')
-            self.assertIn(f'<meta property="og:image" content="{BASE}/observations/{sample.pk}/photo/">', html)
+            sample.refresh_from_db()
+            # the full photo (not the gallery's small copy), at its current version (photos.py)
+            self.assertIn(f'<meta property="og:image" content="{BASE}/observations/{sample.pk}/photo/?v={sample.image_hash[:10]}">', html)
 
     def test_canonical_and_hreflang_follow_the_page_language(self):
         url = f'/species/{self.area.slug}/'

@@ -37,7 +37,7 @@ node -e "new Function(require('fs').readFileSync('dist/app.js','utf8'))"   # app
    `main` and auto-deploys to Render. Do not commit unless asked. Do not `git stash` or `git reset` his
    working tree. At the end, list the changed files and suggest a one-line commit description.
 2. **Code only travels through git.** The local and production databases are separate. Data moves only
-   through the admin transfer tools (`/admin/table-transfer/`, `/admin/images/`, `/admin/article-files/`).
+   through the admin transfer tools (`/admin/table-transfer/`, `/admin/images/`, `/admin/article-files/`, `/admin/identification-files/`).
    Tell Boaz what data he must transfer or set on the live site. Never suggest the cancelled "ZIP of
    observations and images" mechanism.
 3. **Never commit** `db.sqlite3`, `media/`, `backups/`, `.secret_key`, `.env`, `*.docx` or Google Docs

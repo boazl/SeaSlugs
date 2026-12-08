@@ -201,7 +201,7 @@ def files(sort=DEFAULT_SORT):
         if path.suffix.lower() not in ('.jpg','.jpeg','.png','.webp'): continue
         # the article library's own files (PDF first-page previews in articles/thumbs/) are no observation images:
         # they belong to their article and are managed on the article-files page -- never listed, never "redundant"
-        if path.relative_to(root).parts[0]==ARTICLE_FILES_DIR: continue
+        if path.relative_to(root).parts[0] in (ARTICLE_FILES_DIR,'cache'): continue   # cache/: the gallery's small copies (photos.py)
         name=path.relative_to(root).as_posix();refs=linked.get(name,[]);genera=identification.get(name,[])
         # redundant: this exact file is kept on disk for nothing -- either no sample ever
         # referenced it, or every sample that did has since been soft-deleted. A site image
