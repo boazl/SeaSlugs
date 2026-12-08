@@ -366,6 +366,12 @@ Counts are from the local DB on 2026-10-30. Table names are Django's defaults un
   - Migration `0129` (owner's decision, issue #38): observation #234 (Romblon) is Thuridilla gracilis, not the paper's
     sp. 4: it moves there without cf., joins T. gracilis's Philippines card, and its emptied card is deleted with a 301
     (historical_species_redirects.json); the paper's Thuridilla sp. 4 stays in the catalogue without observations.
+  - Migration `0143` (issues #46, #47): Coryphellina sp. 1 and Tenellia sp. 17 get their WoRMS family, superfamily
+    and order (Flabellinidae / Trinchesiidae, Fionoidea, Nudibranchia); the issues are fixed.
+  - Migration `0142` and `Sample.hand_over_gallery_image()`: deleting an observation whose photo a collection shows
+    (gallery_source) hands the collection the photo of another active species observation of the trip (none when there
+    is no other) -- a reference to a deleted observation's photo left it with no media and the samples transfer refused
+    it. `0142` repairs the Lady Elliot Island 1998 collection (trip Z1), which pointed at the deleted A. dactylomela.
   - Migration `0141` (owner's decision from the re-captioned photos, after `0137`): Romblon #67 is Goniodoridella
     unidonta again (its card back under its own address; `0137`'s redirect withdrawn), #66 is G. savignyi (its old photo
     was an Anilao 2023 picture, now an observation of its own, Goniodoridella sp., which keeps the sp. card), #65 is
