@@ -3,6 +3,7 @@ Google Drive folder (Videos/<path under home>, mirrored; secrets and the live SQ
 Sample.drive_video_id (filled from Drive's xattr, carried by table transfer) lets the live site -- where the Mac's
 files are unreachable -- show a manager Drive's player instead, without the red "no local copy" mark."""
 import io
+import os
 import tempfile
 from pathlib import Path
 from unittest.mock import patch
@@ -40,7 +41,8 @@ class CopyToDriveTests(DriveVideoBase):
     def test_videos_mirrored_in_home_structure(self):
         dest = Path(self.tmp.name) / 'drive'; dest.mkdir()
         stale = dest / 'Videos' / 'Old' / 'gone.mov'; stale.parent.mkdir(parents=True); stale.write_bytes(b'x')
-        with patch.object(Path, 'home', return_value=self.home), patch.dict('os.environ', {'HOME': str(self.home)}):
+        with patch.object(Path, 'home', return_value=self.home), patch.dict('os.environ', {'HOME': str(self.home)}), \
+             override_settings(BASE_DIR=Path(self.tmp.name)):
             call_command('copy_to_drive', dest=str(dest), videos_only=True, stdout=io.StringIO())
             self.assertEqual((dest / 'Videos' / 'Romblon Island' / 'Video Output' / 'Chromodoris kalawakan.mov').read_bytes(), b'video')
             self.assertFalse(stale.exists())
@@ -61,6 +63,66 @@ class CopyToDriveTests(DriveVideoBase):
         for gone in ('.env', '.secret_key', 'db.sqlite3-journal', '.venv', 'observations/old.py'):
             self.assertFalse((dest / gone).exists(), gone)
         self.assertTrue((dest / 'Invoice.pdf').exists())   # top-level files kept there by hand stay
+
+
+class CopyOnlyChangedFilesTests(DriveVideoBase):
+    """copy_to_drive copies only what changed: its record (.drive_copy_manifest.json in the site folder, never copied)
+    keeps each file's size and modification time at its last copy, so an unchanged file whose copy is still there is
+    skipped without reading the Drive copy -- whose details Google Drive may refuse for files kept online only
+    (OSError 35, "Resource deadlock avoided"), which used to make every run copy everything again. A changed file, a
+    file whose copy was removed and a file the record does not know are copied; the database backup is made only when
+    the database changed."""
+
+    def setUp(self):
+        super().setUp()
+        self.base = Path(self.tmp.name) / 'site'; (self.base / 'observations').mkdir(parents=True)
+        (self.base / 'manage.py').write_text('x')
+        self.dest = Path(self.tmp.name) / 'drive'; self.dest.mkdir()
+        self.db = Path(self.tmp.name) / 'db.sqlite3'; self.db.write_text('db')
+
+    def run_copy(self, **opts):
+        out = io.StringIO()
+        databases = {'default': {'NAME': str(self.db)}}
+        with patch.object(Path, 'home', return_value=self.home), patch.dict('os.environ', {'HOME': str(self.home)}), \
+             override_settings(BASE_DIR=self.base), \
+             patch('observations.management.commands.copy_to_drive.settings.DATABASES', databases), \
+             patch('observations.management.commands.copy_to_drive.backup_database', side_effect=lambda t: t.write_text('db')):
+            call_command('copy_to_drive', dest=str(self.dest), stdout=out, **opts)
+        return out.getvalue()
+
+    def test_second_run_copies_nothing_and_does_not_read_the_drive_copies(self):
+        first = self.run_copy()
+        self.assertIn('copied 3 files', first)       # manage.py, the video, the database backup
+        self.assertTrue((self.base / '.drive_copy_manifest.json').is_file())
+        self.assertFalse((self.dest / '.drive_copy_manifest.json').exists())
+        with patch.object(copy_to_drive.Command, 'same_copy', side_effect=AssertionError('read the Drive copy')):
+            self.assertIn('copied 0 files', self.run_copy())
+
+    def test_changed_or_removed_files_are_copied_again(self):
+        self.run_copy()
+        video = self.folder / 'Chromodoris kalawakan.mov'
+        video.write_bytes(b'new video'); os.utime(video, (video.stat().st_atime, video.stat().st_mtime + 10))
+        (self.dest / 'manage.py').unlink()
+        out = self.run_copy()
+        self.assertIn('copied 2 files', out)
+        self.assertEqual((self.dest / 'Videos' / 'Romblon Island' / 'Video Output' / 'Chromodoris kalawakan.mov').read_bytes(), b'new video')
+
+    def test_unknown_file_with_an_unreadable_drive_copy_is_copied_once(self):
+        target = self.dest / 'manage.py'; target.write_text('x')
+        real_stat = Path.stat
+        def stat(path, *args, **kwargs):
+            if str(path).startswith(str(self.dest)) and path.name == 'manage.py':
+                raise OSError(35, 'Resource deadlock avoided')
+            return real_stat(path, *args, **kwargs)
+        with patch.object(Path, 'stat', stat):
+            self.assertIn('copy ' + str(target), self.run_copy(site_only=True))
+            self.assertNotIn('copy ' + str(target), self.run_copy(site_only=True))
+
+    def test_database_backup_only_when_it_changed(self):
+        self.run_copy(site_only=True)
+        self.assertNotIn('backup', self.run_copy(site_only=True))
+        self.db.write_text('changed'); os.utime(self.db, (self.db.stat().st_atime, self.db.stat().st_mtime + 10))
+        self.assertIn('backup', self.run_copy(site_only=True))
 
 
 class DriveVideoDisplayTests(DriveVideoBase):
@@ -90,7 +152,7 @@ class DriveVideoDisplayTests(DriveVideoBase):
 
     def test_fill_ids_from_xattr(self):
         dest = Path(self.tmp.name) / 'drive'; dest.mkdir()
-        with patch.dict('os.environ', {'HOME': str(self.home)}), \
+        with patch.dict('os.environ', {'HOME': str(self.home)}), override_settings(BASE_DIR=Path(self.tmp.name)), \
              patch('observations.drive_videos.drive_id', return_value='1AbC-dEf_123456789'), \
              patch('observations.management.commands.fill_drive_video_ids.create_backup', return_value=Path('b.sqlite3')):
             call_command('copy_to_drive', dest=str(dest), videos_only=True, stdout=io.StringIO())

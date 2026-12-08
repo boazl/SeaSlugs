@@ -1,5 +1,6 @@
 # Copy the site and the observations' video files into Google Drive (SeaSlugs.org.il folder).
-# Safe to run again: unchanged files are skipped, an interrupted copy continues where it stopped.
+# Copies only what changed since the last run (the record is .drive_copy_manifest.json in the site folder);
+# an interrupted copy continues where it stopped.
 cd /Users/boazliebes/SeaSlugs
 source .venv/bin/activate
 set -e

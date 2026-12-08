@@ -56,10 +56,10 @@ class GoniodoridellaRomblonTests(TestCase):
         self.assertEqual((self.issue10.status, self.issue10.action_photo), ('decided', 'needed'))
         self.assertEqual(self.issue11.status, 'rejected')
 
-    def test_unidonta_url_redirects_to_savignyi(self):
+    def test_unidonta_url_is_not_redirected_any_more(self):
+        # migration 0141 moved the observation back to G. unidonta, under the card's own address
         from .species_redirects import HISTORICAL_SPECIES_REDIRECTS
-        old = 'goniodoridella-unidonta-phillipines-indo-pacific-south-china-sea'
-        self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[old][0], 'goniodoridella-savignyi-phillipines-indo-pacific-south-china-sea')
+        self.assertNotIn('goniodoridella-unidonta-phillipines-indo-pacific-south-china-sea', HISTORICAL_SPECIES_REDIRECTS)
 
     def test_aff_is_an_available_qualifier(self):
         # aff. ("close to") sits beside cf. in the qualifier table (seeded by migration 0043)
@@ -165,3 +165,51 @@ class JorunnaCfSp9Tests(TestCase):
         self.assertEqual(SpeciesArea.objects.get(slug=new).display_name, 'Jorunna cf. sp. 9')
         self.assertTrue(Species.objects.filter(pk=atagema.pk).exists())
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[old][0], new)
+
+
+class GoniodoridellaRomblonPhotosTests(TestCase):
+    """Migration 0141 (owner's decision from the re-captioned photos), after 0137: #67 is G. unidonta again, in place,
+    with its card back under the original address; #66 is G. savignyi and takes that card (0137's note goes); #65 is
+    "G. cf. geminae" with a note; the Goniodoridella sp. card stays for the Anilao observation; issue #10 is fixed with
+    the update recorded once. Runs once."""
+
+    def test_photos_decision(self):
+        m137 = import_module('observations.migrations.0137_goniodoridella_romblon_reviews')
+        m = import_module('observations.migrations.0141_goniodoridella_romblon_photos')
+        owner = User.objects.create_user('owner', password='x')
+        ph = Country.objects.create(name='פיליפינים', name_en='Phillipines')
+        sea = Sea.objects.create(name='ים סין הדרומי', name_en='Indo-Pacific - South China Sea')
+        trip = DiveTrip.objects.create(code='V', title='v', year=2026, month=1, country=ph,
+                                       region=Region.objects.create(name='Romblon', country=ph, sea=sea))
+        kw = dict(genus='Goniodoridella', family='Goniodorididae', order='Nudibranchia')
+        sp = {n: Species.objects.create(scientific_name=f'Goniodoridella {n}', species=n, **kw)
+              for n in ('savignyi', 'unidonta', 'geminae')}
+        samples = {}
+        for key, name, q in ((65, 'geminae', ''), (66, 'savignyi', 'cf.'), (67, 'unidonta', '')):
+            s = Sample(owner=owner, species=sp[name], trip=trip, video_url=f'https://youtu.be/3000000000{key - 60}',
+                       identification_qualifier=q)
+            s.save_reviewed(); samples[key] = s
+        Sample.objects.filter(pk=samples[65].pk).update(transfer_id=m.SAMPLE_65)
+        Sample.objects.filter(pk=samples[66].pk).update(transfer_id=m.SAMPLE_66, note_he=m137.OLD_NOTE_START + ' ...')
+        Sample.objects.filter(pk=samples[67].pk).update(transfer_id=m.SAMPLE_67)
+        issue = IdentificationIssue.objects.create(kind='range', status='decided', species=sp['savignyi'],
+                                                   transfer_id=m.ISSUE_10)
+        m137.forwards(apps, None)
+        unidonta = 'goniodoridella-unidonta-phillipines-indo-pacific-south-china-sea'
+        self.assertFalse(SpeciesArea.objects.filter(slug=unidonta).exists())
+        m.forwards(apps, None)
+        m.forwards(apps, None)
+        s65, s66, s67 = (Sample.objects.get(pk=samples[k].pk) for k in (65, 66, 67))
+        self.assertEqual((s67.species_id, s67.identification_qualifier), (sp['unidonta'].pk, ''))
+        self.assertEqual((s66.species_id, s66.identification_qualifier, s66.note_he), (sp['savignyi'].pk, '', ''))
+        self.assertEqual((s65.species_id, s65.identification_qualifier), (sp['geminae'].pk, 'cf.'))
+        self.assertIn('cf.', s65.note_he)
+        areas = dict(SpeciesArea.objects.values_list('slug', 'defining_sample_id'))
+        self.assertEqual(areas[unidonta], s67.pk)
+        self.assertEqual(areas['goniodoridella-savignyi-phillipines-indo-pacific-south-china-sea'], s66.pk)
+        self.assertEqual(areas['goniodoridella-geminae-phillipines-indo-pacific-south-china-sea'], s65.pk)
+        self.assertIn('goniodoridella-sp-phillipines-indo-pacific-south-china-sea', areas)
+        self.assertEqual(SpeciesArea.objects.get(slug='goniodoridella-geminae-phillipines-indo-pacific-south-china-sea').display_name,
+                         'Goniodoridella cf. geminae')
+        issue.refresh_from_db()
+        self.assertEqual((issue.status, issue.decision.count('מיגרציה 0141')), ('fixed', 1))

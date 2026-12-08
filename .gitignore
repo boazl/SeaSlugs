@@ -31,3 +31,7 @@ _to_delete/
 
 # The visitors-by-country database, downloaded by build.sh on every deploy (scripts/fetch_geoip.py).
 geoip/
+
+# copy_to_drive: the record of what was copied to Google Drive (per Mac).
+.drive_copy_manifest.json
+.drive_copy_manifest.json.part

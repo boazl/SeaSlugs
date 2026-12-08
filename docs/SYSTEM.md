@@ -366,6 +366,10 @@ Counts are from the local DB on 2026-10-30. Table names are Django's defaults un
   - Migration `0129` (owner's decision, issue #38): observation #234 (Romblon) is Thuridilla gracilis, not the paper's
     sp. 4: it moves there without cf., joins T. gracilis's Philippines card, and its emptied card is deleted with a 301
     (historical_species_redirects.json); the paper's Thuridilla sp. 4 stays in the catalogue without observations.
+  - Migration `0141` (owner's decision from the re-captioned photos, after `0137`): Romblon #67 is Goniodoridella
+    unidonta again (its card back under its own address; `0137`'s redirect withdrawn), #66 is G. savignyi (its old photo
+    was an Anilao 2023 picture, now an observation of its own, Goniodoridella sp., which keeps the sp. card), #65 is
+    "G. cf. geminae" with a note; issue #10 fixed.
   - Migration `0135` (issue #10): the Romblon Goniodoridella savignyi (#66) is marked cf. with a note on the species complex
     (Paz-Sedano et al. 2023).
   - Migration `0134` (issue #9): the Anilao "Hypselodoris carnea" (#240) is H. skyleri, joining its Philippines card;
@@ -956,7 +960,11 @@ never serves `MEDIA_ROOT` directly.** Every file goes through a view that checks
     author (cf./sp. N/variant/juv. as written, optional place word like "RedSea"); `.mov` wins over a second export.
   - **Live site:** `copy_to_drive` (launcher `_Copy SeaSlugs to Google Drive.command`) copies the site (without
     `.venv`, `.git`, `.env`, `.secret_key`; the DB as an online backup) and every local video to the Google Drive
-    folder `SeaSlugs.org.il`, videos under `Videos/<path under home>` (mirrored). Only `Videos` is shared
+    folder `SeaSlugs.org.il`, videos under `Videos/<path under home>` (mirrored). It copies only what changed: the
+    record `.drive_copy_manifest.json` (site folder, never copied or committed) keeps each file's size and modification
+    time at its last copy, so an unchanged file whose copy is there is skipped without reading the Drive copy (Drive
+    refuses the details of files kept online only -- OSError 35 -- which made every run copy everything again); unknown
+    files are compared with their copy (size, time within 2 s); the DB backup only when the DB changed. Only `Videos` is shared
     ("anyone with the link"). `fill_drive_video_ids` (launcher `_Fill Drive video ids.command`) reads each copy's
     Drive id (xattr `com.google.drivefs.item-id#S`) into `Sample.drive_video_id` (new ids replace old ones, ids of copies that are gone are emptied; also the page `/admin/drive-videos/`), which travels with the samples
     table. Where the Mac file is unreachable but a Drive id exists (status `drive`), a manager sees Drive's player
