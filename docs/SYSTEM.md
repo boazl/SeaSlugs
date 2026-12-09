@@ -970,7 +970,7 @@ never serves `MEDIA_ROOT` directly.** Every file goes through a view that checks
     record `.drive_copy_manifest.json` (site folder, never copied or committed) keeps each file's size and modification
     time at its last copy, so an unchanged file whose copy is there is skipped without reading the Drive copy (Drive
     refuses the details of files kept online only -- OSError 35 -- which made every run copy everything again); unknown
-    files are compared with their copy (size, time within 2 s); the DB backup only when the DB changed. Only `Videos` is shared
+    files are compared with their copy (size, time within 2 s); the DB backup only when the DB changed. Inside the site's sub-folders and inside `Videos` the copy mirrors the source (files no longer there are deleted; a video copy under an old file name too); a Drive folder or file whose details Drive refuses while it syncs (OSError 35) is skipped for that run, with a note, instead of stopping it. Only `Videos` is shared
     ("anyone with the link"). `fill_drive_video_ids` (launcher `_Fill Drive video ids.command`) reads each copy's
     Drive id (xattr `com.google.drivefs.item-id#S`) into `Sample.drive_video_id` (new ids replace old ones, ids of copies that are gone are emptied; also the page `/admin/drive-videos/`), which travels with the samples
     table. Where the Mac file is unreachable but a Drive id exists (status `drive`), a manager sees Drive's player

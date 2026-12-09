@@ -71,7 +71,7 @@ class CopyOnlyChangedFilesTests(DriveVideoBase):
     skipped without reading the Drive copy -- whose details Google Drive may refuse for files kept online only
     (OSError 35, "Resource deadlock avoided"), which used to make every run copy everything again. A changed file, a
     file whose copy was removed and a file the record does not know are copied; the database backup is made only when
-    the database changed."""
+    the database changed. A Drive folder whose details are refused is skipped for the run instead of stopping it."""
 
     def setUp(self):
         super().setUp()
@@ -117,6 +117,24 @@ class CopyOnlyChangedFilesTests(DriveVideoBase):
         with patch.object(Path, 'stat', stat):
             self.assertIn('copy ' + str(target), self.run_copy(site_only=True))
             self.assertNotIn('copy ' + str(target), self.run_copy(site_only=True))
+
+    def test_unreadable_drive_folder_does_not_stop_the_copy(self):
+        """A Drive folder whose details Google Drive refuses while it syncs (OSError 35) is left for the next run; the
+        copy goes on, and a video copy that no observation uses any more (an old file name) is deleted."""
+        stale = self.dest / 'observations' / 'old-staging'; stale.mkdir(parents=True)
+        old_video = self.dest / 'Videos' / 'Romblon Island' / 'Video Output' / 'Atagema sp. 12.mov'
+        old_video.parent.mkdir(parents=True); old_video.write_bytes(b'old')
+        real_is_dir = Path.is_dir
+        def is_dir(path):
+            if path == self.dest / 'observations':
+                raise OSError(35, 'Resource deadlock avoided')
+            return real_is_dir(path)
+        with patch.object(Path, 'is_dir', is_dir):
+            out = self.run_copy()
+        self.assertIn('not checked now', out)
+        self.assertTrue(stale.exists())
+        self.assertFalse(old_video.exists())
+        self.assertTrue((self.dest / 'Videos' / 'Romblon Island' / 'Video Output' / 'Chromodoris kalawakan.mov').is_file())
 
     def test_database_backup_only_when_it_changed(self):
         self.run_copy(site_only=True)

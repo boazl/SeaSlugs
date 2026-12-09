@@ -138,15 +138,29 @@ class Command(BaseCommand):
     def delete(self, path):
         self.deleted += 1; self.stdout.write(f'  delete {path}')
         if self.dry: return
-        if path.is_dir() and not path.is_symlink(): shutil.rmtree(path)
-        else: path.unlink()
+        try:
+            if path.is_dir() and not path.is_symlink(): shutil.rmtree(path)
+            else: path.unlink()
+        except FileNotFoundError:
+            pass
+        except OSError as error:                           # Drive refused (e.g. "Resource deadlock avoided"): next run
+            self.deleted -= 1; self.stdout.write(self.style.WARNING(f'  not deleted now ({error.strerror}): {path}'))
+            return
         key = self.key(path)
         for name in [k for k in self.files if k == key or k.startswith(key + '/')]: del self.files[name]
 
     def mirror_dir(self, target, keep):
         """Delete what is inside `target` but not in `keep` (names)."""
-        if not target.is_dir(): return
-        for entry in target.iterdir():
+        try:
+            if not target.is_dir(): return
+            entries = list(target.iterdir())
+        except OSError as error:
+            # Google Drive may refuse a folder's details while it syncs ("Resource deadlock avoided", errno 35):
+            # skip cleaning that folder this time instead of stopping the whole copy
+            if not isinstance(error, FileNotFoundError):
+                self.stdout.write(self.style.WARNING(f'  not checked now ({error.strerror}): {target}'))
+            return
+        for entry in entries:
             if entry.name not in keep and entry.name != '.DS_Store' and not entry.name.startswith('Icon'):
                 self.delete(entry)
 
@@ -189,6 +203,10 @@ class Command(BaseCommand):
                 for name in files:
                     path = Path(folder) / name
                     if path not in wanted and name != '.DS_Store': self.delete(path)
-                if Path(folder) != root and not self.dry and not any(Path(folder).iterdir()): Path(folder).rmdir()
+                if Path(folder) != root and not self.dry:
+                    try:
+                        if not any(Path(folder).iterdir()): Path(folder).rmdir()
+                    except OSError:
+                        pass                               # not readable now, or not empty: left for the next run
         for sample, source in missing:
             self.stdout.write(self.style.ERROR(f'  missing on the Mac: #{sample.pk} {sample.taxon_name or sample.title} ({source})'))
