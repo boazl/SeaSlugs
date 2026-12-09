@@ -166,7 +166,7 @@
   },
   {
     "old_slug": "sakuraeolis-sp-1-phillipines-indo-pacific",
-    "current_slug": "sakuraeolis-sp-1-phillipines-indo-pacific-south-china-sea",
+    "current_slug": "sakuraeolis-sp-phillipines-indo-pacific-south-china-sea",
     "sample_transfer_id": "77465b4c0b7948449d0cc5b36af29528"
   },
   {
@@ -223,5 +223,10 @@
     "old_slug": "atagema-sp-13-phillipines-indo-pacific-south-china-sea",
     "current_slug": "jorunna-sp-9-phillipines-indo-pacific-south-china-sea",
     "sample_transfer_id": "6ba228e9-c2ad-4cb3-b83d-dc9eb72d1f1c"
+  },
+  {
+    "old_slug": "sakuraeolis-sp-1-phillipines-indo-pacific-south-china-sea",
+    "current_slug": "sakuraeolis-sp-phillipines-indo-pacific-south-china-sea",
+    "sample_transfer_id": "77465b4c-0b79-4844-9d0c-c5b36af29528"
   }
 ]

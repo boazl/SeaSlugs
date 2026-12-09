@@ -52,11 +52,14 @@ class MappingValidationTests(SimpleTestCase):
         # (2026-11-29) the Romblon "Atagema sp. 13" is Jorunna cf. sp. 9 (migration 0140)
         jorunna9 = 'atagema-sp-13-phillipines-indo-pacific-south-china-sea'
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[jorunna9][0], 'jorunna-sp-9-phillipines-indo-pacific-south-china-sea')
-        self.assertEqual(len(set(HISTORICAL_SPECIES_REDIRECTS) - {MERGED, moved, geminus, elegans, gracilis, skyleri, jorunna,
+        # (2026-12-09) issue #44: the Romblon "Sakuraeolis sp. 1" juvenile is Sakuraeolis sp. juv. (migration 0144)
+        sakuraeolis = 'sakuraeolis-sp-1-phillipines-indo-pacific-south-china-sea'
+        self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[sakuraeolis][0], 'sakuraeolis-sp-phillipines-indo-pacific-south-china-sea')
+        self.assertEqual(len(set(HISTORICAL_SPECIES_REDIRECTS) - {MERGED, moved, geminus, elegans, gracilis, skyleri, jorunna, sakuraeolis,
                                                                   jorunna9}), 37)
         self.assertEqual(set(HISTORICAL_SPECIES_REDIRECTS) & {MERGED}, {MERGED})
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[moved][0], 'hexabranchus-sanguineus-sinai-red-sea-gulf-of-aqaba')
-        self.assertEqual(len(HISTORICAL_SPECIES_REDIRECTS), 45)
+        self.assertEqual(len(HISTORICAL_SPECIES_REDIRECTS), 46)
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[OLD][0], CURRENT)
         for stem in UNRESOLVED:
             self.assertNotIn(stem + '-phillipines-indo-pacific', HISTORICAL_SPECIES_REDIRECTS)
@@ -104,10 +107,13 @@ class SpeciesRedirectTests(TestCase):
         # the second one's verified sample then belongs to the destination that already exists.
         existing = SpeciesArea.objects.filter(slug=current).first()
         species = existing.species if existing else Species.objects.create(scientific_name=f'Redirectfixture species{index}')
-        sample = Sample(owner=self.owner, trip=self.trip, species=species,
-                        transfer_id=sample_id, video_url=f'https://youtu.be/{index:011d}')
-        sample.save_reviewed()
-        area = SpeciesArea.objects.get(species=species)
+        # ... and two sources can verify the same observation (an address renamed twice, e.g. Sakuraeolis sp. 1)
+        sample = Sample.objects.filter(transfer_id=sample_id).first()
+        if sample is None:
+            sample = Sample(owner=self.owner, trip=self.trip, species=species,
+                            transfer_id=sample_id, video_url=f'https://youtu.be/{index:011d}')
+            sample.save_reviewed()
+        area = SpeciesArea.objects.get(species=sample.species)
         if area.slug != current:
             area.slug = current
             area.save(update_fields=['slug'])
