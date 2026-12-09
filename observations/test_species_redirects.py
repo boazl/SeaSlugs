@@ -55,11 +55,18 @@ class MappingValidationTests(SimpleTestCase):
         # (2026-12-09) issue #44: the Romblon "Sakuraeolis sp. 1" juvenile is Sakuraeolis sp. juv. (migration 0144)
         sakuraeolis = 'sakuraeolis-sp-1-phillipines-indo-pacific-south-china-sea'
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[sakuraeolis][0], 'sakuraeolis-sp-phillipines-indo-pacific-south-china-sea')
-        self.assertEqual(len(set(HISTORICAL_SPECIES_REDIRECTS) - {MERGED, moved, geminus, elegans, gracilis, skyleri, jorunna, sakuraeolis,
+        # (2026-12-09) migration 0147: 13 cards renamed in place take an address after their current name
+        from importlib import import_module
+        renamed = dict(import_module('observations.migrations.0147_species_addresses_by_current_name').RENAMES)
+        for old, new in renamed.items():
+            self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[old][0], new)
+        self.assertEqual(HISTORICAL_SPECIES_REDIRECTS['thecacera-sp-8-phillipines-indo-pacific'][0],
+                         'thecacera-pikachu-phillipines-indo-pacific-south-china-sea')      # no chain
+        self.assertEqual(len(set(HISTORICAL_SPECIES_REDIRECTS) - set(renamed) - {MERGED, moved, geminus, elegans, gracilis, skyleri, jorunna, sakuraeolis,
                                                                   jorunna9}), 37)
         self.assertEqual(set(HISTORICAL_SPECIES_REDIRECTS) & {MERGED}, {MERGED})
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[moved][0], 'hexabranchus-sanguineus-sinai-red-sea-gulf-of-aqaba')
-        self.assertEqual(len(HISTORICAL_SPECIES_REDIRECTS), 46)
+        self.assertEqual(len(HISTORICAL_SPECIES_REDIRECTS), 59)
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[OLD][0], CURRENT)
         for stem in UNRESOLVED:
             self.assertNotIn(stem + '-phillipines-indo-pacific', HISTORICAL_SPECIES_REDIRECTS)

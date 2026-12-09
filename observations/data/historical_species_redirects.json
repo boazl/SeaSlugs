@@ -16,7 +16,7 @@
   },
   {
     "old_slug": "thecacera-sp-8-phillipines-indo-pacific",
-    "current_slug": "thecacera-sp-8-phillipines-indo-pacific-south-china-sea",
+    "current_slug": "thecacera-pikachu-phillipines-indo-pacific-south-china-sea",
     "sample_transfer_id": "c5191ccdb105496f9f67a883a4f9abe3"
   },
   {
@@ -228,5 +228,70 @@
     "old_slug": "sakuraeolis-sp-1-phillipines-indo-pacific-south-china-sea",
     "current_slug": "sakuraeolis-sp-phillipines-indo-pacific-south-china-sea",
     "sample_transfer_id": "77465b4c-0b79-4844-9d0c-c5b36af29528"
+  },
+  {
+    "old_slug": "aegires-sp-7-phillipines-indo-pacific-south-china-sea",
+    "current_slug": "aegires-sp-12-phillipines-indo-pacific-south-china-sea",
+    "sample_transfer_id": "7363005f-e75b-41a8-9e5d-37cc6a736a48"
+  },
+  {
+    "old_slug": "eubranchus-sp-26-phillipines-indo-pacific-south-china-sea",
+    "current_slug": "longibranchus-putnami-phillipines-indo-pacific-south-china-sea",
+    "sample_transfer_id": "81e137b7-46dc-44b3-ba4f-0c5991ac96eb"
+  },
+  {
+    "old_slug": "haminoea-sp-5-phillipines-indo-pacific-south-china-sea",
+    "current_slug": "liloa-sp-9-phillipines-indo-pacific-south-china-sea",
+    "sample_transfer_id": "c193dc93-50bb-4cb9-8341-2965645c357c"
+  },
+  {
+    "old_slug": "marionia-sp-24-phillipines-indo-pacific-south-china-sea",
+    "current_slug": "marioniopsis-sp-22-phillipines-indo-pacific-south-china-sea",
+    "sample_transfer_id": "c1255b28-b1cc-4ccd-ab21-30b61f7b2e57"
+  },
+  {
+    "old_slug": "marionia-sp-6-phillipines-indo-pacific-south-china-sea",
+    "current_slug": "marioniopsis-sp-11-phillipines-indo-pacific-south-china-sea",
+    "sample_transfer_id": "9c294827-2160-40d3-aa45-e1c3481728c3"
+  },
+  {
+    "old_slug": "tritonia-sp-4-phillipines-indo-pacific-south-china-sea",
+    "current_slug": "marioniopsis-sp-6-phillipines-indo-pacific-south-china-sea",
+    "sample_transfer_id": "d63640da-dbdf-45a4-8d29-a624cacd9f20"
+  },
+  {
+    "old_slug": "tritonia-sp-3-phillipines-indo-pacific-south-china-sea",
+    "current_slug": "marioniopsis-sp-23-phillipines-indo-pacific-south-china-sea",
+    "sample_transfer_id": "fb77de9e-4273-4f25-b566-32997bc393f6"
+  },
+  {
+    "old_slug": "dermatobranchus-sp-6-phillipines-indo-pacific-south-china-sea",
+    "current_slug": "armina-sp-10-phillipines-indo-pacific-south-china-sea",
+    "sample_transfer_id": "94da6fb0-968d-47b1-a48b-5e523de1c7b5"
+  },
+  {
+    "old_slug": "goniodoridella-sp-8-phillipines-indo-pacific-south-china-sea",
+    "current_slug": "murphydoris-cobbi-phillipines-indo-pacific-south-china-sea",
+    "sample_transfer_id": "dfb15fca-0564-4ca7-8ecf-a57330b8548e"
+  },
+  {
+    "old_slug": "thecacera-sp-8-phillipines-indo-pacific-south-china-sea",
+    "current_slug": "thecacera-pikachu-phillipines-indo-pacific-south-china-sea",
+    "sample_transfer_id": "c5191ccd-b105-496f-9f67-a883a4f9abe3"
+  },
+  {
+    "old_slug": "tenellia-minor-phillipines-indo-pacific-south-china-sea",
+    "current_slug": "phestilla-minor-phillipines-indo-pacific-south-china-sea",
+    "sample_transfer_id": "3c251fff-22df-4efc-9f3a-4fed48830497"
+  },
+  {
+    "old_slug": "thuridilla-ratna-solomon-islands-pacific-ocen-solomon-sea",
+    "current_slug": "thuridilla-sp-7-solomon-islands-pacific-ocen-solomon-sea",
+    "sample_transfer_id": "f83b17d0-9348-4d7d-af8b-b1ba5955602d"
+  },
+  {
+    "old_slug": "phyllidia-rueppelii-papua-new-guinea-png-pacific-ocen-bismarck-sea",
+    "current_slug": "phyllidia-picta-papua-new-guinea-png-pacific-ocen-bismarck-sea",
+    "sample_transfer_id": "16e732cb-7d99-4ac3-b40f-4aa35657f265"
   }
 ]
