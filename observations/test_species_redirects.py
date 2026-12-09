@@ -66,11 +66,17 @@ class MappingValidationTests(SimpleTestCase):
         elysia = dict(import_module('observations.migrations.0149_elysia_grandifolia_pacific_marginata').RENAMES)
         for old, new in elysia.items():
             self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[old][0], new)
-        self.assertEqual(len(set(HISTORICAL_SPECIES_REDIRECTS) - set(renamed) - set(elysia) - {MERGED, moved, geminus, elegans, gracilis, skyleri, jorunna, sakuraeolis,
+        # (2026-12-09) issue #16: "Discodorid sp. A" (#218) was the photo of #6 Jorunna cf. sp. 8 (migration 0150)
+        discodorid = 'discodorid-sp-phillipines-indo-pacific-south-china-sea'
+        self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[discodorid][0], 'jorunna-sp-8-phillipines-indo-pacific-south-china-sea')
+        # (2026-12-09) task #88: the Papua New Guinea "Coryphellina sp. 1" is Coryphellina flamma (migration 0152)
+        flamma = 'coryphellina-sp-1-papua-new-guinea-png-pacific-ocen-bismarck-sea'
+        self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[flamma][0], 'coryphellina-flamma-papua-new-guinea-png-pacific-ocen-bismarck-sea')
+        self.assertEqual(len(set(HISTORICAL_SPECIES_REDIRECTS) - set(renamed) - set(elysia) - {flamma, discodorid, MERGED, moved, geminus, elegans, gracilis, skyleri, jorunna, sakuraeolis,
                                                                   jorunna9}), 37)
         self.assertEqual(set(HISTORICAL_SPECIES_REDIRECTS) & {MERGED}, {MERGED})
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[moved][0], 'hexabranchus-sanguineus-sinai-red-sea-gulf-of-aqaba')
-        self.assertEqual(len(HISTORICAL_SPECIES_REDIRECTS), 61)
+        self.assertEqual(len(HISTORICAL_SPECIES_REDIRECTS), 63)
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[OLD][0], CURRENT)
         for stem in UNRESOLVED:
             self.assertNotIn(stem + '-phillipines-indo-pacific', HISTORICAL_SPECIES_REDIRECTS)

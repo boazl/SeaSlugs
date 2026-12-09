@@ -303,5 +303,15 @@
     "old_slug": "elysia-grandifolia-timor-leste-timor-sea",
     "current_slug": "elysia-marginata-timor-leste-timor-sea",
     "sample_transfer_id": "cfbb23a6-81f5-4585-a72f-eb6aea40a3c4"
+  },
+  {
+    "old_slug": "discodorid-sp-phillipines-indo-pacific-south-china-sea",
+    "current_slug": "jorunna-sp-8-phillipines-indo-pacific-south-china-sea",
+    "sample_transfer_id": "2293570a-956f-4db4-b03e-a7ffc4f9eeb7"
+  },
+  {
+    "old_slug": "coryphellina-sp-1-papua-new-guinea-png-pacific-ocen-bismarck-sea",
+    "current_slug": "coryphellina-flamma-papua-new-guinea-png-pacific-ocen-bismarck-sea",
+    "sample_transfer_id": "4594b056-bb17-4971-a78b-9d019b6aad8b"
   }
 ]
