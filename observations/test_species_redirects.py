@@ -62,11 +62,15 @@ class MappingValidationTests(SimpleTestCase):
             self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[old][0], new)
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS['thecacera-sp-8-phillipines-indo-pacific'][0],
                          'thecacera-pikachu-phillipines-indo-pacific-south-china-sea')      # no chain
-        self.assertEqual(len(set(HISTORICAL_SPECIES_REDIRECTS) - set(renamed) - {MERGED, moved, geminus, elegans, gracilis, skyleri, jorunna, sakuraeolis,
+        # (2026-12-09) issue #13: the Pacific "Elysia grandifolia" cards are Elysia marginata (migration 0149)
+        elysia = dict(import_module('observations.migrations.0149_elysia_grandifolia_pacific_marginata').RENAMES)
+        for old, new in elysia.items():
+            self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[old][0], new)
+        self.assertEqual(len(set(HISTORICAL_SPECIES_REDIRECTS) - set(renamed) - set(elysia) - {MERGED, moved, geminus, elegans, gracilis, skyleri, jorunna, sakuraeolis,
                                                                   jorunna9}), 37)
         self.assertEqual(set(HISTORICAL_SPECIES_REDIRECTS) & {MERGED}, {MERGED})
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[moved][0], 'hexabranchus-sanguineus-sinai-red-sea-gulf-of-aqaba')
-        self.assertEqual(len(HISTORICAL_SPECIES_REDIRECTS), 59)
+        self.assertEqual(len(HISTORICAL_SPECIES_REDIRECTS), 61)
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[OLD][0], CURRENT)
         for stem in UNRESOLVED:
             self.assertNotIn(stem + '-phillipines-indo-pacific', HISTORICAL_SPECIES_REDIRECTS)

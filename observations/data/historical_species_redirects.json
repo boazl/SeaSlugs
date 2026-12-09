@@ -293,5 +293,15 @@
     "old_slug": "phyllidia-rueppelii-papua-new-guinea-png-pacific-ocen-bismarck-sea",
     "current_slug": "phyllidia-picta-papua-new-guinea-png-pacific-ocen-bismarck-sea",
     "sample_transfer_id": "16e732cb-7d99-4ac3-b40f-4aa35657f265"
+  },
+  {
+    "old_slug": "elysia-grandifolia-phillipines-indo-pacific-south-china-sea",
+    "current_slug": "elysia-marginata-phillipines-indo-pacific-south-china-sea",
+    "sample_transfer_id": "4f7270ae-2961-4762-87f3-ff5c43dc1596"
+  },
+  {
+    "old_slug": "elysia-grandifolia-timor-leste-timor-sea",
+    "current_slug": "elysia-marginata-timor-leste-timor-sea",
+    "sample_transfer_id": "cfbb23a6-81f5-4585-a72f-eb6aea40a3c4"
   }
 ]
