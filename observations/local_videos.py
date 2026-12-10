@@ -182,6 +182,30 @@ def match_trip(samples, folder):
     return matches, unmatched, ambiguous, unused
 
 
+def pending_local_files():
+    """The observations with a YouTube video and no local file name yet (non-deleted), and what matching would do:
+    {'matches': [(sample, file name)] -- a file of that name is in the trip's Mac folder,
+     'no_file': [sample] -- the trip's folder is there but holds no file of that name (or several),
+     'no_folder': [sample] -- the trip has no Mac folder set, or it is not reachable here}.
+    Only trips whose folder is set are matched (the same names as match_trip / match_local_videos); a trip without a
+    folder gets one in /admin/local-videos/ or with `match_local_videos`. Used by /admin/drive-videos/, whose Drive
+    id scan only sees observations that have a local file name."""
+    from .models import Sample
+    samples = (Sample.objects.filter(deleted_at__isnull=True, trip__isnull=False, local_video_file='').exclude(video_url='')
+               .select_related('trip', 'species').order_by('trip__code', 'pk'))
+    by_trip = {}
+    for sample in samples: by_trip.setdefault(sample.trip, []).append(sample)
+    result = {'matches': [], 'no_file': [], 'no_folder': []}
+    for trip, group in by_trip.items():
+        folder = trip_folder(trip)
+        if folder is None or not folder.is_dir():
+            result['no_folder'] += group; continue
+        matches, unmatched, ambiguous, _unused = match_trip(group, folder)
+        result['matches'] += matches
+        result['no_file'] += unmatched + [sample for sample, _names in ambiguous]
+    return result
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # Phase 3: showing the local copy to a manager (gallery marks, the observation page's local player)
 # ---------------------------------------------------------------------------------------------------------------

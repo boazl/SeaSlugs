@@ -27,8 +27,11 @@ def _videos(trip):
 @staff_member_required
 def local_videos(request):
     if not request.user.is_superuser: raise PermissionDenied
-    trips = list(DiveTrip.objects.filter(samples__deleted_at__isnull=True).exclude(samples__video_url='').distinct()
-                 .order_by('-year', '-month', 'code'))
+    # the trips that have at least one live observation with a YouTube video (the samples are matched in one
+    # subquery: a filter() + exclude() on the relation listed trips with no observations at all and left out every
+    # trip that also had one observation without a video)
+    with_video = Sample.objects.filter(deleted_at__isnull=True).exclude(video_url='').values('trip_id')
+    trips = list(DiveTrip.objects.filter(pk__in=with_video).order_by('-year', '-month', 'code'))
     summary = []
     for trip in trips:
         found = statuses(_videos(trip))

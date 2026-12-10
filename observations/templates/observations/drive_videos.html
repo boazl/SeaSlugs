@@ -5,6 +5,16 @@
 אחרי העדכון יש להעביר את טבלת התצפיות (samples) לאתר החי.</p>
 {% if unavailable %}<p><strong style="color:#ff3b3b">תיקיית Google Drive לא נמצאת במחשב הזה</strong> (<span dir="ltr">{{ root }}</span>). הכלי פועל רק במק, כש-Google Drive פועל.</p>
 {% else %}
+{% with p=pending %}{% if p.matches or p.no_file or p.no_folder %}<h2>סרטונים בלי שם קובץ מקומי</h2>
+<p class="helptext">הסריקה של Drive רואה רק תצפיות שיש להן שם קובץ מקומי. לתצפיות האלה יש קישור YouTube אבל עדיין אין קובץ משויך.</p>
+{% if p.matches %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="match"><p><button>שיוך {{ p.matches|length }} קבצים מתיקיות המסעות במק</button></p></form>
+<ul>{% for sample, name in p.matches %}<li><a href="{% url 'observation-edit' sample.pk %}">#{{ sample.pk }}</a> {{ sample.taxon_label|default:sample.title }} [{{ sample.trip.code }}] ← <bdi dir="ltr">{{ name }}</bdi></li>{% endfor %}</ul>{% endif %}
+{% if p.no_file %}<h3>אין בתיקיית המסע קובץ בשם המתאים ({{ p.no_file|length }})</h3><p class="helptext">אפשר לבחור את הקובץ ידנית בכלי <a href="{% url 'local-videos' %}">הסרטונים המקומיים</a>.</p>
+<ul>{% for sample in p.no_file %}<li><a href="{% url 'local-videos' %}?trip={{ sample.trip.code|urlencode }}">#{{ sample.pk }}</a> {{ sample.taxon_label|default:sample.title }} [{{ sample.trip.code }}]</li>{% endfor %}</ul>{% endif %}
+{% if p.no_folder %}<h3>למסע אין תיקייה במק ({{ p.no_folder|length }})</h3><p class="helptext">יש להגדיר את התיקייה בכלי <a href="{% url 'local-videos' %}">הסרטונים המקומיים</a>, או להריץ את ‎_Match local videos.command.</p>
+<ul>{% regroup p.no_folder by trip as by_trip %}{% for group in by_trip %}<li><a href="{% url 'local-videos' %}?trip={{ group.grouper.code|urlencode }}">{{ group.grouper.title }} [{{ group.grouper.code }}]</a> — {{ group.list|length }}</li>{% endfor %}</ul>{% endif %}
+<hr>{% endif %}{% endwith %}
+<h2>מזהי Google Drive</h2>
 <p>ללא שינוי: {{ same }} · מזהה חדש: {{ groups.update|length }} · עותק שנמחק: {{ groups.clear|length }} · ממתינים להעלאה ל-Drive: {{ groups.waiting|length }} · ללא עותק ב-Drive: {{ groups.missing|length }}</p>
 {% if changes %}<form method="post">{% csrf_token %}<p><button>עדכון {{ changes }} מזהים (עדכון שהשתנו, מחיקת שנמחקו)</button></p></form>{% else %}<p><strong>כל המזהים מעודכנים.</strong></p>{% endif %}
 {% if groups.update %}<h2>מזהה חדש ב-Drive ({{ groups.update|length }})</h2>{% include 'observations/_drive_video_rows.html' with rows=groups.update %}{% endif %}
