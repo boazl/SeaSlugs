@@ -46,6 +46,11 @@
     function watch(item) {
         try {
             new YT.Player(item.iframe, { events: {
+                // a player asked to start by itself (a species page opened with ?play): start it muted -- the
+                // only way browsers let a video start without a click
+                onReady: function (e) {
+                    if (/[?&]autoplay=1/.test(item.iframe.src)) { try { e.target.mute(); e.target.playVideo(); } catch (_) {} }
+                },
                 onError: function () { swap(item.iframe, item.image, item.alt); },
                 // a "youtube-playing" event on the player when it starts playing (the observation pages count a
                 // view of the video: ratings.py, _species_lightbox.html)

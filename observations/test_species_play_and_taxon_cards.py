@@ -35,7 +35,7 @@ class SpeciesPlayFlagTests(TestCase):
         self.assertFalse('enablejsapi=1&amp;autoplay=1' in page)
 
     def test_play_starts_the_video_muted(self):
-        for query in ('?play', '?play=1'):
+        for query in ('?play', '?play=1', '?Play=1', '?PLAY'):
             page = self.client.get(self.url + query).content.decode()
             self.assertIn('enablejsapi=1&amp;autoplay=1&amp;mute=1&amp;playsinline=1', page)
 
@@ -43,6 +43,11 @@ class SpeciesPlayFlagTests(TestCase):
         page = self.client.get(self.url).content.decode()
         self.assertIn('id="species-share-play-link"', page)
         self.assertIn('?play=1</a>', page)
+
+
+    def test_the_player_script_starts_a_muted_video(self):
+        js = (Path(settings.BASE_DIR) / 'dist' / 'youtube-fallback.js').read_text(encoding='utf-8')
+        self.assertIn('e.target.mute(); e.target.playVideo();', js)
 
 
 class GalleryTaxonCardTests(TestCase):

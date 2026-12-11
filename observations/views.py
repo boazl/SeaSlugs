@@ -317,7 +317,7 @@ def species_page(request, slug):
         'info': info, 'size_short': size_short, 'depth_short': depth_short, 'sources': sources,
         'image_url': image_url, 'video_id': video_id, 'thumbnail': thumbnail,
         # ?play (e.g. a link shared on Facebook): the main video starts by itself. Browsers allow that only muted.
-        'autoplay': 'play' in request.GET and bool(video_id),
+        'autoplay': any(key.lower() == 'play' for key in request.GET) and bool(video_id),   # ?play, ?play=1, ?Play=1
         'taxon_order': order_obj, 'taxon_family': family_obj, 'taxon_genus': genus_obj,
         'gallery_url': gallery_up_url('genus', genus_obj.pk) if genus_obj else gallery_up_url('family', family_obj.pk) if family_obj
                        else gallery_up_url('order', area.species.order or ''),
