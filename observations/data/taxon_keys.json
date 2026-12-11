@@ -1,0 +1,2679 @@
+{
+"orders": [
+{
+"k": "acte",
+"pk": 12,
+"lat": "Acteonoidea",
+"he": "קונחינניות",
+"en": "Acteon shells",
+"sh": {
+"he": "קונכייה חיצונית מפותחת",
+"en": "Well-developed external shell"
+}
+},
+{
+"k": "ceph",
+"pk": 2,
+"lat": "Cephalaspidea",
+"he": "מגן ראש",
+"en": "Headshield slugs",
+"sh": {
+"he": "מגן ראש לחרישה בחול",
+"en": "Headshield for ploughing sand"
+}
+},
+{
+"k": "aply",
+"pk": 1,
+"lat": "Aplysiida",
+"he": "ארנבי ים",
+"en": "Sea hares",
+"sh": {
+"he": "מחושים דמויי אוזן; צמחוניים",
+"en": "Ear-like rhinophores; herbivores"
+}
+},
+{
+"k": "saco",
+"pk": 18,
+"lat": "Sacoglossa",
+"he": "עלעליות",
+"en": "Sap-sucking slugs",
+"sh": {
+"he": "מוצצות את תוכן תאי האצות",
+"en": "Suck the contents of algal cells"
+}
+},
+{
+"k": "ptero",
+"pk": 19,
+"lat": "Pteropoda",
+"he": "חינניות המצולה – פרפרי ים ומלאכי ים",
+"en": "Pteropods – sea butterflies and sea angels",
+"sh": {
+"he": "רגל שהפכה לכנפיים; פלנקטוניים",
+"en": "Foot turned into wings; planktonic"
+}
+},
+{
+"k": "runc",
+"pk": 6,
+"lat": "Runcinida",
+"he": "חינניות מקצוע",
+"en": "Runcinid slugs",
+"sh": {
+"he": "זעירות; ללא מחושים",
+"en": "Minute; no tentacles"
+}
+},
+{
+"k": "acoch",
+"pk": 20,
+"lat": "Acochlidiimorpha",
+"old": "Acochlidiacea",
+"he": "חסרי קונכיה",
+"en": "Acochlidians",
+"sh": {
+"he": "זעירים, בין גרגרי חול",
+"en": "Minute, between sand grains"
+}
+},
+{
+"k": "rhodo",
+"pk": 21,
+"lat": "Mesoneura",
+"old": "Rhodopemorpha",
+"he": "דמויי תולעת",
+"en": "Worm-like slugs",
+"sh": {
+"he": "דמויי תולעת; ללא איברים חיצוניים",
+"en": "Worm-like; no external organs"
+}
+},
+{
+"k": "pleu",
+"pk": 5,
+"lat": "Pleurobranchida",
+"he": "ימני זים",
+"en": "Side-gilled slugs",
+"sh": {
+"he": "זים יחיד בצד ימין",
+"en": "Single gill on the right side"
+}
+},
+{
+"k": "nudi",
+"pk": 4,
+"lat": "Nudibranchia",
+"he": "חשופיות",
+"en": "Nudibranchs",
+"sh": {
+"he": "ללא קונכייה; זימים חשופים",
+"en": "No shell; exposed gills"
+}
+},
+{
+"k": "umbr",
+"pk": 7,
+"lat": "Umbraculida",
+"he": "מטריה",
+"en": "Umbrella slugs",
+"sh": {
+"he": "קונכייה שטוחה כמטרייה",
+"en": "Flat, umbrella-like shell"
+}
+}
+],
+"dor": [
+[
+"Chromodoridoidea",
+29,
+"חשופיות נדן – קשוטות",
+"Chromodorid dorids",
+6,
+"Chromodoris, Hypselodoris, Goniobranchus, Hexabranchus",
+"chromo",
+0
+],
+[
+"Doridoidea",
+32,
+"חשופיות נדן – דורידיות",
+"Doridid dorids",
+2,
+"Doris, Jorunna, Platydoris",
+"dorid",
+0
+],
+[
+"Onchidoridoidea",
+39,
+"גלויי זים – מגובששים",
+"Onchidorid dorids",
+6,
+"Goniodoris, Okenia, Trapania, Aegires",
+"onchi",
+0
+],
+[
+"Polyceroidea",
+45,
+"גלויי זים – רב־קרניים",
+"Polycerid dorids",
+1,
+"Polycera, Nembrotha, Tambja, Gymnodoris",
+"poly",
+0
+],
+[
+"Phyllidioidea",
+42,
+"חסרי שן",
+"Phyllidioid dorids",
+3,
+"Phyllidia, Phyllidiella, Dendrodoris",
+"phyll",
+0
+],
+[
+"Bathydoridoidea",
+27,
+"חשופיות זר – עומק",
+"Deep-sea dorids",
+1,
+"Bathydoris",
+"bathy",
+1
+]
+],
+"cla": [
+[
+"Fionoidea",
+35,
+"חשופיות אונות – פיוניות",
+"Fionoid aeolids",
+19,
+"Flabellina, Coryphellina, Trinchesia, Eubranchus",
+"fiono",
+1
+],
+[
+"Aeolidioidea",
+23,
+"חשופיות אונות – אאולידיות",
+"Aeolidioid aeolids",
+7,
+"Facelina, Phyllodesmium, Aeolidia, Glaucus",
+"aeol",
+1
+],
+[
+"Embletonioidea",
+34,
+"חשופיות אונות – אמבלטוניות",
+"Embletonia aeolids",
+1,
+"Embletonia",
+"emblet",
+1
+],
+[
+"Dendronotoidea",
+31,
+"חשופיות אילן – מסועפות",
+"Dendronotid nudibranchs",
+8,
+"Doto, Melibe, Bornella, Dendronotus",
+"dendro",
+1
+],
+[
+"Tritonioidea",
+48,
+"חשופיות אילן – ציציות",
+"Tritoniid nudibranchs",
+1,
+"Tritonia, Marionia",
+"triton",
+1
+],
+[
+"Arminoidea",
+26,
+"חשופיות מגן – מפוספסות",
+"Arminid nudibranchs",
+1,
+"Armina, Dermatobranchus",
+"armin",
+1
+],
+[
+"Proctonotoidea",
+46,
+"חשופיות מגן – כרבולתיות",
+"Proctonotid nudibranchs",
+7,
+"Janolus",
+"procto",
+1
+],
+[
+"Heterodoridoidea",
+37,
+"חשופיות מגן – הטרודוריות",
+"Heterodoris nudibranchs",
+2,
+"Heterodoris, Doridomorpha",
+"hetero",
+1
+]
+],
+"oth": [
+[
+"Doridoxoidea",
+33,
+"דורידוקסואידאה – ללא תת־סדרה",
+"Doridoxoidea – no sub-order",
+1,
+"Doridoxa",
+"doridoxa",
+0
+],
+[
+"Heroidae",
+0,
+"הרואידים – משפחה ללא על־משפחה",
+"Heroidae – family without a superfamily",
+1,
+"Hero",
+"hero",
+0
+]
+],
+"keys": [
+{
+"k": "acte",
+"src": "Gosliner, Valdés & Behrens, 2026 (key to the major groups; family accounts); WoRMS",
+"c": [
+[
+1,
+"צמרת מוגבהת; קונכייה צבעונית לרוב, עם חריצים או שורות נקודות ספירליים; שני זיזים אחוריים של מגן הראש מכסים חלק מהקונכייה",
+"Raised spire; shell usually coloured, with spiral grooves or rows of punctures; two posterior headshield lobes cover part of the shell",
+"Acteonidae",
+"קונכייה נפוחה עם צמרת שקועה, מעוטרת בקווים, פסים או רשת; טורפות תולעים ממשפחת Cirratulidae",
+"Inflated shell with a sunken spire, ornamented with lines, bands or a network; predators of cirratulid worms",
+"Aplustridae"
+]
+]
+},
+{
+"k": "ceph",
+"src": "Oskars, Bouchet & Malaquias, 2015; Gosliner, Valdés & Behrens, 2026 (family accounts)",
+"c": [
+[
+1,
+"בחיה החיה לא נראית קונכייה (פנימית או חסרה)",
+"No shell visible in the living animal (internal or absent)",
+2,
+"קונכייה נראית מבחוץ, לפחות בחלקה",
+"Shell visible from outside, at least in part",
+7
+],
+[
+2,
+"זעירות, דמויות תולעת וחסרות צבע, בין גרגרי החול; קונכייה זעירה בקצה האחורי או חסרה",
+"Minute, worm-like and colourless, between sand grains; a tiny shell at the rear or none",
+"Philinoglossidae",
+"גוף רגיל",
+"Ordinary body",
+3
+],
+[
+3,
+"כנפיים (פרפודיה) גדולות שבעזרתן החיה שוחה; לרבות סיפון אחורי",
+"Large parapodia used for swimming; many with a posterior siphon",
+"Gastropteridae",
+"הכנפיים אינן משמשות לשחייה",
+"Parapodia not used for swimming",
+4
+],
+[
+4,
+"זיז מוארך ומחודד בצד ימין; קצה הרגל האחורי מוארך ומתחדד; קטנות",
+"An elongate, pointed appendage on the right side; rear of the foot long and tapering; small",
+"Colpodaspididae",
+"אין זיז כזה",
+"No such appendage",
+5
+],
+[
+5,
+"מגן ראש רחב עם צרורות של זיפי חישה; בקצה האחורי זוג \"זנבות\" המגינים על הזים; טורפות, רבות צבעוניות",
+"Broad headshield with tufts of sensory bristles; a pair of posterior \"tails\" sheltering the gill; predators, many colourful",
+"Aglajidae",
+"אחרת; לרוב לבנות, חופרות בחול",
+"Otherwise; mostly white sand burrowers",
+6
+],
+[
+6,
+"תפוצה אנטארקטית ✱",
+"Antarctic distribution ✱",
+"Antarctophilinidae · Newnesiidae",
+"מחוץ לאנטארקטיקה; לבנות לרוב, קונכייה פנימית רחבה ✱",
+"Outside Antarctica; mostly white, with a broad internal shell ✱",
+"Philinidae · Laonidae · Philinorbidae"
+],
+[
+7,
+"קונכייה דקה, מכוסה בחלקה בכנפיים או באונות המעטפת; החיה אינה נכנסת כולה לקונכייה; צמחוניות",
+"Thin shell partly covered by the parapodia or mantle lobes; the animal cannot withdraw completely; herbivores",
+"Haminoeidae",
+"החיה יכולה להיסוג לקונכייה",
+"The animal can withdraw into the shell",
+8
+],
+[
+8,
+"קונכייה כדורית, עבה ומנומרת; צמחוניות, פעילות בלילה בחול בוצי",
+"Globose, solid, mottled shell; herbivores, active at night on muddy sand",
+"Bullidae",
+"אחרת",
+"Otherwise",
+9
+],
+[
+9,
+"קונכייה גדולה עם פסים ספירליים לכל אורכה; מגן ראש מוגדל, בלי עיניים נראות",
+"Large shell with spiral bands along its whole length; enlarged headshield with no visible eyes",
+"Scaphandridae",
+"אחרת",
+"Otherwise",
+10
+],
+[
+10,
+"קונכייה נפוחה ומרובעת, רחבה מלפנים, עם רשת של ריבועים לבנים",
+"Inflated, squarish shell, wider in front, with a network of white squares",
+"Colinatydidae",
+"אחרת",
+"Otherwise",
+11
+],
+[
+11,
+"קונכייה קטנה, עבה וגלילית, לבנה עם פסים ספירליים חומים",
+"Small, thick, cylindrical shell, white with brown spiral bands",
+"Mnestiidae",
+"אחרת",
+"Otherwise",
+12
+],
+[
+12,
+"קונכייה לבנה ומבריקה; הצמרת בולטת מעבר לגלגל הגוף",
+"Shiny white shell; the spire projects beyond the body whorl",
+"Tornatinidae",
+"אחרת",
+"Otherwise",
+13
+],
+[
+13,
+"קונכייה דמוית כישור, מתחדדת לקצה בצמרת ⚠",
+"Spindle-shaped shell tapering to a point at the apex ⚠",
+"Rhizoridae",
+"אחרת",
+"Otherwise",
+14
+],
+[
+14,
+"קונכייה כדורית ודקה עם טבור; מים קרים ⚠",
+"Thin, globose shell with an umbilicus; cold water ⚠",
+"Diaphanidae · Notodiaphanidae",
+"קונכייה גלילית־סגלגלה, לרוב לבנה; מופרדות לפי שיננית ולוחות הקורקבן ✱",
+"Cylindrical-oval shell, mostly white; separated by the radula and gizzard plates ✱",
+"Cylichnidae · Retusidae · Eoscaphandridae · Alacuppidae"
+]
+]
+},
+{
+"k": "aply",
+"src": "Gosliner, Valdés & Behrens, 2026 (key to the major groups)",
+"c": [
+[
+1,
+"מגן ראש וקונכייה חיצונית דקה הנראית בגב",
+"A headshield and a thin external shell visible on the back",
+"Akeridae",
+"שני זוגות מחושים (מחושי ריח ומחושי פה), כנפיים בצדי הגוף וקונכייה פנימית או חסרה; גדולות, לרוב מפרישות דיו סגול",
+"Two pairs of tentacles (rhinophores and oral tentacles), parapodia on the sides and an internal or no shell; large, often releasing purple ink",
+"Aplysiidae"
+]
+]
+},
+{
+"k": "saco",
+"src": "Gosliner, Valdés & Behrens, 2026 (family accounts); Krug et al., 2015",
+"c": [
+[
+1,
+"יש קונכייה חיצונית",
+"External shell present",
+2,
+"אין קונכייה",
+"No shell",
+5
+],
+[
+2,
+"קונכייה דו־שסתומית – שתי קשוות כמו צדפה; על אצות Caulerpa",
+"Shell of two valves, like a clam; on Caulerpa algae",
+"Juliidae",
+"קונכייה אחת",
+"A single shell",
+3
+],
+[
+3,
+"קונכייה סגלגלה המכסה רק את מרכז הגוף; זנב ארוך ועבה",
+"Oval shell covering only the middle of the body; a long, thick tail",
+"Oxynoidae",
+"הקונכייה מכסה את רוב הגוף; מגן ראש מחולק לשתי אונות",
+"The shell covers most of the body; headshield divided into two lobes",
+4
+],
+[
+4,
+"הקונכייה מצטמצמת מאחור לסיפון צר",
+"The shell narrows behind into a slender siphon",
+"Volvatellidae",
+"קונכייה גלילית ושקופה, בלי סיפון",
+"Cylindrical, translucent shell without a siphon",
+"Cylindrobullidae"
+],
+[
+5,
+"זוג כנפיים (פרפודיה) מוארכות; אין צרטות",
+"A pair of elongate parapodia; no cerata",
+"Plakobranchidae",
+"צרטות על הגב, או גב חלק בלי כנפיים",
+"Cerata on the back, or a smooth back without parapodia",
+6
+],
+[
+6,
+"מחושים מפוצלים עמוק ופחוסים; צרטות שטוחות דמויות עלה, נושרות בקלות",
+"Deeply split, flattened rhinophores; flat, leaf-like cerata, shed easily",
+"Caliphyllidae",
+"מחושים פשוטים",
+"Simple rhinophores",
+7
+],
+[
+7,
+"העיניים קרובות מאוד זו לזו בין המחושים, או עיניים גדולות מאחורי המחושים",
+"Eyes very close together between the rhinophores, or large eyes behind them",
+"Costasiellidae",
+"העיניים רגילות",
+"Eyes ordinary",
+8
+],
+[
+8,
+"קצה הרגל הקדמי מעוגל או עם שתי אונות פה בולטות לצדדים",
+"Front edge of the foot rounded or with two oral lobes projecting sideways",
+"Hermaeidae",
+"מחושים ארוכים, לעתים עם חריץ בצד; צרטות כדוריות עד דקות, או חסרות",
+"Long rhinophores, sometimes with a lateral groove; cerata globular to slender, or absent",
+"Limapontiidae"
+]
+]
+},
+{
+"k": "ptero",
+"src": "Vidal-Miralles et al., 2025; WoRMS",
+"c": [
+[
+1,
+"קונכייה ג'לטינית־סחוסית או חסרה; חיות גדולות ושקופות",
+"Gelatinous-cartilaginous shell or none; large, transparent animals",
+"Cymbuliidae",
+"קונכייה גירית (ארגוניט)",
+"Calcareous (aragonite) shell",
+2
+],
+[
+2,
+"קונכייה נפוחה או כדורית, לעתים עם קוצים בצדדים",
+"Inflated or globular shell, sometimes with lateral spines",
+"Cavoliniidae",
+"קונכייה ישרה, חרוטית או דמוית מחט",
+"Straight, conical or needle-like shell",
+3
+],
+[
+3,
+"קונכייה דמוית מחט, עגולה בחתך וחלקה",
+"Needle-like shell, round in cross-section and smooth",
+"Creseidae",
+"קונכייה בצורה אחרת",
+"Shell otherwise",
+4
+],
+[
+4,
+"קונכייה דמוית סיגר או בקבוק; החלק הצעיר נשבר והקצה נאטם במחיצה",
+"Cigar- or bottle-shaped shell; the juvenile part breaks off and the end is sealed by a septum",
+"Cuvierinidae",
+"קונכייה פירמידלית ופחוסה, עם רכסים בצדדים",
+"Pyramidal, flattened shell with lateral keels",
+"Cliidae"
+]
+]
+},
+{
+"k": "runc",
+"src": "Gosliner, Valdés & Behrens, 2026 (Ilbiidae account); Araujo et al., 2022",
+"c": [
+[
+1,
+"חריץ אופייני לאורך הרגל; זים מצומצם",
+"A characteristic furrow in the foot; reduced gill",
+"Ilbiidae",
+"אין חריץ ברגל; זימים קטנים מתחת לרכס האחורי של הגב",
+"No furrow in the foot; small gills beneath the rear ridge of the back",
+"Runcinidae"
+]
+]
+},
+{
+"k": "acoch",
+"src": "WoRMS; Jörger et al., 2010; Neusser et al., 2011",
+"c": [
+[
+1,
+"מים מתוקים או מליחים, בנחלים של איים טרופיים; יותר מסנטימטר",
+"Fresh or brackish water, in streams of tropical islands; over a centimetre",
+"Strubelliidae",
+"בין גרגרי חול ימי ומליח; מילימטרים ספורים",
+"Between marine and brackish sand grains; a few millimetres",
+"Pseudunelidae"
+]
+]
+},
+{
+"k": "pleu",
+"src": "Gosliner, Valdés & Behrens, 2026 (family accounts)",
+"c": [
+[
+1,
+"ללא קונכייה; מצחייה קדמית רחבה; המעטפת אינה מכסה את הצדדים",
+"No shell; broad oral veil; the mantle does not cover the sides",
+"Pleurobranchaeidae",
+"קונכייה פנימית מצומצמת; מעטפת גדולה המכסה את רוב הגוף",
+"Reduced internal shell; large mantle covering most of the body",
+2
+],
+[
+2,
+"רוב המינים (Berthella, Berthellina, Pleurobranchus)",
+"Most species (Berthella, Berthellina, Pleurobranchus)",
+"Pleurobranchidae",
+"Quijote – מופרד רק לפי אנטומיה וגנטיקה ✱ ⚠",
+"Quijote – separated only by anatomy and genetics ✱ ⚠",
+"Quijotidae"
+]
+]
+},
+{
+"k": "umbr",
+"src": "Gosliner, Valdés & Behrens, 2026 (family accounts)",
+"c": [
+[
+1,
+"גוף רחב ומגובשש; קונכייה שטוחה כצלחית המכסה רק את מרכזו",
+"Broad, warty body; a flat, limpet-like shell covering only its centre",
+"Umbraculidae",
+"גוף חלק, לרוב צהוב; קונכייה חרוטית המכסה את רוב הגוף; על ספוגים",
+"Smooth, often yellow body; a conical shell covering most of it; on sponges",
+"Tylodinidae"
+]
+]
+},
+{
+"k": "nudi",
+"src": "Gosliner, Valdés & Behrens, 2026 (key to the major groups; family accounts); Korshunova, Fletcher & Martynov, 2025; Pola, Hallas & Gosliner, 2019",
+"c": [
+[
+1,
+"פי הטבעת על הגב או מתחתיו בקצה האחורי, לרוב מוקף בזר זימים; זוג מחושים אחד על הראש (Doridina)",
+"Anus on or below the back at the rear, often surrounded by a wreath of gills; one pair of tentacles on the head (Doridina)",
+2,
+"פי הטבעת בצד הגוף; צרטות, רכסי אורך או זיזים על הגב, אף פעם לא זר זימים (Cladobranchia)",
+"Anus on the side of the body; cerata, longitudinal ridges or appendages on the back, never a wreath of gills (Cladobranchia)",
+20
+],
+[
+2,
+"אין זימים על הגב; הזימים מתחת לשולי המעטפת",
+"No gills on the back; gills beneath the mantle edge",
+3,
+"זימים על הגב",
+"Gills on the back",
+5
+],
+[
+3,
+"זימים לאורך שני הצדדים מתחת למעטפת; גוף קשה ובו פקעות, לרוב צבעוניות; אין שיננית",
+"Gills along both sides under the mantle; tough body with tubercles, usually colourful; no radula",
+"Phyllidiidae",
+"זימים רק מאחור או בצד ימין",
+"Gills only at the rear or on the right side",
+4
+],
+[
+4,
+"קטנות ושטוחות; זימים מאחור מתחת למעטפת, ובה חריץ בקצה האחורי",
+"Small and flat; gills at the rear under the mantle, which is notched behind",
+"Corambidae",
+"זים משני בצד ימין מתחת למעטפת; נדירות, מים קרים ⚠",
+"A secondary gill on the right side under the mantle; rare, cold water ⚠",
+"Doridoxidae"
+],
+[
+5,
+"מעטפת רחבה המכוסה כולה בפטמות מוארכות או חרוטיות; קטנות, בעיקר במים ממוזגים; ניזונות מטחבנים",
+"Broad mantle covered all over with elongate or conical papillae; small, mostly in temperate water; feed on bryozoans",
+6,
+"אחרת",
+"Otherwise",
+7
+],
+[
+6,
+"רוב המינים (Onchidoris, Acanthodoris); הזימים אינם נסוגים לכיס ⚠",
+"Most species (Onchidoris, Acanthodoris); gills do not withdraw into a pocket ⚠",
+"Onchidorididae",
+"הזימים והמחושים נסוגים לכיס (Diaphorodoris, Calycidoris); או סוגים של מים קרים ✱",
+"Gills and rhinophores withdraw into pockets (Diaphorodoris, Calycidoris); or cold-water genera ✱",
+"Calycidorididae · Akiodorididae"
+],
+[
+7,
+"הזימים נסוגים לכיס בגב",
+"Gills withdraw into a pocket in the back",
+8,
+"הזימים אינם נסוגים לכיס",
+"Gills do not withdraw into a pocket",
+14
+],
+[
+8,
+"גדולות מאוד (עד 40 ס\"מ); כל זים נסוג לכיס משלו; שוליים אדומים מגלים; שוחות",
+"Very large (to 40 cm); each gill withdraws into its own pocket; red, undulating margin; swim",
+"Hexabranchidae",
+"כל הזימים נסוגים לכיס משותף אחד",
+"All gills withdraw into one shared pocket",
+9
+],
+[
+9,
+"מחושי הפה מצומצמים ומאוחים, כך שנראה שאין כאלה; אין שיננית ✱",
+"Oral tentacles reduced and fused, so that there seem to be none; no radula ✱",
+"Dendrodorididae · Mandeliidae",
+"מחושי פה ברורים",
+"Distinct oral tentacles",
+10
+],
+[
+10,
+"מעטפת קשיחה (מחטים גיריות) עם פקעות או מרקם קטיפתי",
+"Rigid mantle (calcareous spicules) with tubercles or a velvety texture",
+11,
+"מעטפת חלקה ורכה, או עם פקעות בודדות",
+"Smooth, soft mantle, or with scattered tubercles",
+12
+],
+[
+11,
+"מחושי פה גליליים או חרוטיים (נראים מלמטה)",
+"Oral tentacles cylindrical or conical (seen from below)",
+"Discodorididae",
+"מחושי פה דמויי אוזן",
+"Ear-shaped oral tentacles",
+"Dorididae"
+],
+[
+12,
+"פקעות גדולות ומוארכות בולטות על כל הגב",
+"Conspicuous, large, elongate tubercles all over the back",
+"Cadlinellidae",
+"אחרת",
+"Otherwise",
+13
+],
+[
+13,
+"גב חלק, לרוב צבעים עזים ודוגמה בולטת; בלוטות מעטפת לאורך השוליים",
+"Smooth back, usually brightly coloured and patterned; mantle glands along the edge",
+"Chromodorididae",
+"גב עם פקעות או גבשושיות; מופרדות בעיקר לפי השיננית ✱ ⚠",
+"Back with tubercles or pustules; separated mainly by the radula ✱ ⚠",
+"Cadlinidae · Actinocyclidae · Showajidaiidae"
+],
+[
+14,
+"גדולות, במים עמוקים (מתחת ל־200 מ')",
+"Large, in deep water (below 200 m)",
+"Bathydorididae",
+"במים רדודים",
+"In shallow water",
+15
+],
+[
+15,
+"גוף קשיח עם פקעות גדולות; מחושים חלקים (לא עלעליים); מעט זימים מוגנים באונות",
+"Rigid body with large tubercles; smooth (not lamellate) rhinophores; few gills sheltered by lobes",
+"Aegiridae",
+"גוף רך; מחושים עלעליים לרוב",
+"Soft body; rhinophores usually lamellate",
+16
+],
+[
+16,
+"שורת זיזים (\"מחושי מצחייה\") לאורך קצה הראש, ולרוב זיזים מחוץ לזימים",
+"A row of velar tentacles along the front of the head, and usually appendages beside the gills",
+"Polyceridae",
+"גוף מוארך; שולי מעטפת בולטים, או מצומצמים עם זיזים בצדדים, ליד המחושים והזימים",
+"Elongate body; a prominent mantle edge, or a reduced one with papillae along the sides, beside the rhinophores and gills",
+"Goniodorididae"
+],
+[
+20,
+"גוף שטוח וסגלגל דמוי דוריס, בלי מחושי פה, בלי זימים ובלי צרטות",
+"Flat, oval, dorid-like body without oral tentacles, gills or cerata",
+21,
+"אחרת",
+"Otherwise",
+22
+],
+[
+21,
+"במים רדודים, על אלמוגים שמהם הן ניזונות; בורחות מהאור",
+"Shallow water, on the corals they eat; move away from light",
+"Doridomorphidae",
+"במים עמוקים ✱ ⚠",
+"In deep water ✱ ⚠",
+"Heterodorididae"
+],
+[
+22,
+"רכסי אורך על הגב; עלי נשימה בין המעטפת לרגל; מצחייה קדמית; על קרקעית חולית",
+"Longitudinal ridges on the back; respiratory leaves between the mantle and the foot; an oral veil; on sand",
+"Arminidae",
+"אחרת",
+"Otherwise",
+23
+],
+[
+23,
+"צרטות גם לפני המחושים, סביב הראש (Proctonotoidea)",
+"Cerata also in front of the rhinophores, around the head (Proctonotoidea)",
+40,
+"אחרת",
+"Otherwise",
+24
+],
+[
+24,
+"אין נדני מחושים ואין מחושי פה; פרגוד פה דו־אוני; זעירות, מעט צרטות",
+"No rhinophoral sheaths and no oral tentacles; a bilobed oral veil; minute, few cerata",
+"Embletoniidae",
+"אחרת",
+"Otherwise",
+25
+],
+[
+25,
+"זוג מחושי פה וצרטות פשוטות בשורות או בקבוצות על הגב, לרוב עם שקי צריבה בקצה (חשופיות אונות)",
+"A pair of oral tentacles and simple cerata in rows or clusters, usually with stinging sacs at the tip (aeolids)",
+30,
+"אחרת",
+"Otherwise",
+26
+],
+[
+26,
+"מחושים בתוך נדנים עם כתר פטמות; ציציות זימים מסועפות לאורך שולי הגב; ניזונות מאלמוגים רכים",
+"Rhinophores in sheaths with a crown of papillae; branched gill tufts along the edge of the back; feed on octocorals",
+"Tritoniidae",
+"אחרת",
+"Otherwise",
+27
+],
+[
+27,
+"ברדס פה ענק עם שוליים של פטמות, ללכידת טרף",
+"A huge oral hood fringed with papillae, for catching prey",
+"Tethydidae",
+"אין ברדס פה",
+"No oral hood",
+28
+],
+[
+28,
+"פלגיות, שקופות ופחוסות, ללא רגל",
+"Pelagic, transparent and flattened, without a foot",
+"Phylliroidae",
+"בנטיות",
+"Benthic",
+29
+],
+[
+29,
+"צרטות דמויות אשכול ענבים; נדני מחושים דמויי גביע; על הידרואידים",
+"Cerata like bunches of grapes; cup-shaped rhinophoral sheaths; on hydroids",
+"Dotidae",
+"אחרת",
+"Otherwise",
+50
+],
+[
+50,
+"שני זוגות של אונות גדולות ושטוחות על הגב, עם ציציות זימים; על אצות וצמחי ים",
+"Two pairs of large, flat lobes on the back bearing gill tufts; on algae and seagrasses",
+"Scyllaeidae",
+"אחרת",
+"Otherwise",
+51
+],
+[
+51,
+"זיזים אונתיים לאורך שולי הגב, ברצף או בקבוצות",
+"Lobed appendages along the edge of the back, continuous or in groups",
+"Lomanotidae",
+"אחרת",
+"Otherwise",
+52
+],
+[
+52,
+"מחושים \"דמויי דוכן\" עם נדן אונתי; זיזים צדדיים דמויי כף יד",
+"\"Pulpit-like\" rhinophores with a lobed sheath; hand-shaped lateral appendages",
+"Hancockiidae",
+"אחרת",
+"Otherwise",
+53
+],
+[
+53,
+"זיזים דמויי אצבע בצדדים, ומסועפים בבסיסם; נדני מחושים עם זיזים",
+"Finger-like lateral appendages with branched gills at their base; rhinophoral sheaths with processes",
+"Bornellidae",
+"זיזי גב מסועפים כעץ",
+"Tree-like branched dorsal appendages",
+54
+],
+[
+54,
+"נדני מחושים עם כתר מסועף; בעיקר במים ממוזגים וקרים",
+"Rhinophoral sheaths with a branched crown; mostly in temperate and cold water",
+"Dendronotidae",
+"צרטות מסועפות ללא שקי צריבה ⚠",
+"Branched cerata without stinging sacs ⚠",
+"Heroidae"
+],
+[
+30,
+"פלגיות, צפות הפוכות על פני המים, כחולות",
+"Pelagic, floating upside down at the surface, blue",
+"Glaucidae",
+"בנטיות",
+"Benthic",
+31
+],
+[
+31,
+"המחושים עלעליים ויוצאים מבסיס משותף; צרטות צפופות, לא בקבוצות",
+"Lamellate rhinophores arising from a common base; cerata dense, not in clusters",
+"Babakinidae",
+"המחושים נפרדים",
+"Rhinophores separate",
+32
+],
+[
+32,
+"גוף רחב; צרטות רבות; ניזונות משושנות ים, רבות עם אצות סימביוטיות",
+"Broad body; numerous cerata; feed on sea anemones, many with symbiotic algae",
+33,
+"גוף מוארך יותר",
+"Body more elongate",
+34
+],
+[
+33,
+"רוב המינים (Aeolidia, Baeolidia, Spurilla, Cerberilla)",
+"Most species (Aeolidia, Baeolidia, Spurilla, Cerberilla)",
+"Aeolidiidae",
+"מעט סוגים ✱",
+"A few genera ✱",
+"Pleurolidiidae"
+],
+[
+34,
+"צרטות על בסיסים מוגבהים",
+"Cerata on raised stalks",
+35,
+"הצרטות אינן על בסיסים מוגבהים",
+"Cerata not on raised stalks",
+36
+],
+[
+35,
+"מחושים טבעתיים או פטמתיים (Flabellina, Coryphellina); סוגים קרובים לפי שיננית ✱",
+"Annulate or papillate rhinophores (Flabellina, Coryphellina); related genera by the radula ✱",
+"Flabellinidae · Samlidae · Flabellinopsidae · Apataidae",
+"מחושים חלקים (Unidentia)",
+"Smooth rhinophores (Unidentia)",
+"Piseinotecidae"
+],
+[
+36,
+"דמויות תולעת, בין גרגרי החול; ללא מחושים",
+"Worm-like, between sand grains; no tentacles",
+"Pseudovermidae",
+"אחרת",
+"Otherwise",
+37
+],
+[
+37,
+"שולי מעטפת ברורים; אצל Fiona קפל קרומי לאורך הצרטות, על עצמים צפים",
+"A distinct mantle edge; in Fiona a membranous fold along the cerata, on floating objects",
+"Fionidae",
+"אין שולי מעטפת",
+"No mantle edge",
+38
+],
+[
+38,
+"צרטות נפוחות, לעתים עם פקעות (שיננית בת שלוש שורות ✱)",
+"Swollen cerata, sometimes with tubercles (three-row radula ✱)",
+"Eubranchidae",
+"צרטות דקות",
+"Slender cerata",
+39
+],
+[
+39,
+"מעט מאוד צרטות, אחת בכל שורה ⚠",
+"Very few cerata, one per row ⚠",
+"Tergipedidae",
+"כמה צרטות בכל שורה; מופרדות לפי לסתות, שיננית ומערכת רבייה ✱",
+"Several cerata per row; separated by jaws, radula and reproductive system ✱",
+"Trinchesiidae · Cuthonidae · Cuthonellidae · Facelinidae · Myrrhinidae · Hantazuidae · Abronicidae · Murmaniidae · Cumanotidae · Magallanidae · Notaeolidiidae · Xenocratenidae · Pinufiidae"
+],
+[
+40,
+"קרונקל (איבר מסועף דמוי כרבולת) בין המחושים",
+"A caruncle (a branched, crest-like organ) between the rhinophores",
+"Janolidae",
+"אין קרונקל",
+"No caruncle",
+41
+],
+[
+41,
+"פרגוד פה; ניזונות מטחבנים",
+"An oral veil; feed on bryozoans",
+"Madrellidae",
+"אין פרגוד פה",
+"No oral veil",
+42
+],
+[
+42,
+"צרטות רחבות ושטוחות דמויות עלה; צפון האוקיינוס השקט ⚠",
+"Broad, flat, leaf-like cerata; North Pacific ⚠",
+"Dironidae",
+"סוגים נדירים, רובם במים קרים ✱ ⚠",
+"Rare genera, mostly in cold water ✱ ⚠",
+"Proctonotidae · Curnonidae · Lemindidae · Goniaeolididae"
+]
+]
+}
+],
+"gkeys": {
+"Plakobranchidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"גוף שטוח וקטן, הכנפיים מצומצמות או מאוחות; על אצות Halimeda ⚠",
+"Small, flat body, parapodia reduced or fused; on Halimeda ⚠",
+"Bosellia",
+"כנפיים מפותחות",
+"Well-developed parapodia",
+2
+],
+[
+2,
+"גוף פחוס; הכנפיים מכסות את הגב, ובפנים רכסי אורך רבים; על קרקעית חולית",
+"Flattened body; parapodia cover the back, with many longitudinal ridges inside; on sand",
+"Plakobranchus",
+"אחרת",
+"Otherwise",
+3
+],
+[
+3,
+"לרוב צבעים עזים ופסים; כנפיים נמוכות ⚠",
+"Usually bright colours and bands; low parapodia ⚠",
+"Thuridilla",
+"לרוב ירוקות; שולי הכנפיים גליים לעתים קרובות; Elysiobranchus לפי אנטומיה ✱",
+"Usually green; parapodial edges often wavy; Elysiobranchus by anatomy ✱",
+"Elysia · Elysiobranchus"
+]
+]
+},
+"Costasiellidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"העיניים קרובות מאוד זו לזו, בין המחושים",
+"Eyes very close together, between the rhinophores",
+"Costasiella",
+"עיניים גדולות מאחורי המחושים",
+"Large eyes behind the rhinophores",
+"Panderevela"
+]
+]
+},
+"Gastropteridae": {
+"src": "Gosliner, Valdés & Behrens, 2026; Gosliner, 1989",
+"c": [
+[
+1,
+"כדורים גדולים בתוך הכנפיים",
+"Large spheres inside the parapodia",
+"Enotepteron",
+"אין כדורים",
+"No spheres",
+2
+],
+[
+2,
+"סיפון דמוי משפך עם רכס פנימי; גוף רחב יחסית; ניזונות מספוגים",
+"Funnel-shaped siphon with an internal crest; relatively broad body; feed on sponges",
+"Sagaminopteron",
+"אחרת",
+"Otherwise",
+3
+],
+[
+3,
+"גוף קטן ושק קרביים מעוגל; סיפון עם רכס אמצעי",
+"Small body and rounded visceral mass; siphon with a medial ridge",
+"Siphopteron",
+"מופרדות לפי מספר השיניים בשיננית ✱",
+"Separated by the number of radular teeth ✱",
+"Gastropteron · Gasteropteron · Africanopteron"
+]
+]
+},
+"Colpodaspididae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"זיז מוארך בצד ימין; המעטפת מכסה את הקונכייה; הסוג הנפוץ",
+"Elongate appendage on the right; the notum covers the shell; the common genus",
+"Colpodaspis",
+"מופרד לפי אנטומיה ✱ ⚠",
+"Separated by anatomy ✱ ⚠",
+"Colobocephalus"
+]
+]
+},
+"Aplysiidae": {
+"src": "Gosliner, Valdés & Behrens, 2026; Rudman, Sea Slug Forum (Notarchus)",
+"c": [
+[
+1,
+"קצה אחורי קטוע לדיסק שטוח ומשופע; גדולות",
+"Rear end truncated into a flat, oblique disc; large",
+"Dolabella",
+"אחרת",
+"Otherwise",
+2
+],
+[
+2,
+"גוף מכוסה פטמות מסועפות רבות, מראה \"שעיר\"",
+"Body covered with many branched papillae, a shaggy look",
+"Bursatella",
+"אחרת",
+"Otherwise",
+3
+],
+[
+3,
+"קטנות ודקות, עם פטמות קטנות רבות; לעתים בקווי אורך; ניזונות מכחוליות",
+"Small and slender, with many small papillae, often lined; feed on cyanobacteria",
+"Stylocheilus",
+"אחרת",
+"Otherwise",
+4
+],
+[
+4,
+"גוף שטוח עם סוליה רחבה; הכנפיים קטנות או מאוחות ✱ ⚠",
+"Flat body with a broad sole; parapodia small or fused ✱ ⚠",
+"Dolabrifera · Petalifera · Phyllaplysia · Phycophila",
+"כנפיים גדולות",
+"Large parapodia",
+5
+],
+[
+5,
+"הכנפיים מאוחות כמעט לגמרי לשק עם פתח קטן; שוחות בהזרמת מים",
+"Parapodia almost completely fused into a sac with a small opening; swim by jet propulsion",
+"Notarchus",
+"הכנפיים חופשיות",
+"Parapodia free",
+6
+],
+[
+6,
+"רוב המינים",
+"Most species",
+"Aplysia",
+"מופרדות לפי אנטומיה ✱ ⚠",
+"Separated by anatomy ✱ ⚠",
+"Syphonota · Paraplysia · Floribella · Limondinia"
+]
+]
+},
+"Pleurobranchidae": {
+"src": "Gosliner, Valdés & Behrens, 2026; Reef Life Survey (Berthellina citrina)",
+"c": [
+[
+1,
+"מעטפת מכוסה פקעות; גדולות",
+"Mantle covered with tubercles; large",
+"Pleurobranchus",
+"מעטפת חלקה",
+"Smooth mantle",
+2
+],
+[
+2,
+"כשהן מוטרדות הן משילות את המעטפת לאורך שלושה קווי שבר",
+"When disturbed they shed the mantle along three fracture lines",
+"Tomoberthella",
+"אחרת",
+"Otherwise",
+3
+],
+[
+3,
+"מים עמוקים או קרים ✱ ⚠",
+"Deep or cold water ✱ ⚠",
+"Bathyberthella · Boreoberthella · Pleurehdera",
+"במים רדודים וחמים",
+"Shallow, warm water",
+4
+],
+[
+4,
+"צבע אחיד, צהוב עד כתום, עם נקודות בלוטה לבנות",
+"Uniform yellow to orange, with white gland spots",
+"Berthellina",
+"לרוב עם כתמים לבנים; נבדלות בקונכייה הפנימית ✱",
+"Usually with white spots; differ in the internal shell ✱",
+"Berthella"
+]
+]
+},
+"Aegiridae": {
+"src": "Gosliner, Valdés & Behrens, 2026; Fahey & Gosliner, 2004",
+"c": [
+[
+1,
+"גדולות (מעל 4 ס\"מ), גוף חלק יחסית, הזימים מוגנים בשלוש אונות גדולות; לפי המהדורה השלישית Notodoris אינו נבדל מ־Aegires ⚠",
+"Large (over 4 cm), fairly smooth body, gills sheltered by three large lobes; the 3rd edition finds Notodoris not distinct from Aegires ⚠",
+"Notodoris",
+"קטנות יותר; גוף מכוסה פקעות מעוגלות",
+"Smaller; body covered with rounded tubercles",
+"Aegires"
+]
+]
+},
+"Calycidorididae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"קטנות; בים התיכון ובהודו־פסיפי",
+"Small; Mediterranean and Indo-Pacific",
+"Diaphorodoris",
+"מים קרים בצפון ⚠",
+"Cold northern water ⚠",
+"Calycidoris"
+]
+]
+},
+"Dendrodorididae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"גוף קשיח, עם מחטים גיריות; מגוון יותר במים ממוזגים",
+"Rigid body with calcareous spicules; more diverse in temperate water",
+"Doriopsilla",
+"גוף רך",
+"Soft body",
+2
+],
+[
+2,
+"רוב המינים",
+"Most species",
+"Dendrodoris",
+"מופרד לפי אנטומיה ✱ ⚠",
+"Separated by anatomy ✱ ⚠",
+"Cariopsilla"
+]
+]
+},
+"Phyllidiidae": {
+"src": "Gosliner, Valdés & Behrens, 2026; Brunckhorst, 1993",
+"c": [
+[
+1,
+"פקעות כדוריות על גבעול, שנושרות בקלות",
+"Spherical, stalked tubercles that are easily shed",
+"Ceratophyllidia",
+"אחרת",
+"Otherwise",
+2
+],
+[
+2,
+"רשת רכסים חלקים על הגב",
+"A network of smooth ridges on the back",
+"Reticulidia",
+"אחרת",
+"Otherwise",
+3
+],
+[
+3,
+"פקעות מקובצות או מאוחות לרכסים, לרוב על רקע ורוד או שחור; מחושי פה נפרדים",
+"Tubercles grouped or fused into ridges, often on a pink or black ground; oral tentacles separate",
+"Phyllidiella",
+"אחרת",
+"Otherwise",
+4
+],
+[
+4,
+"בינוניות עד גדולות; פקעות גדולות, לעתים ברכסי אורך; מחושי פה נפרדים",
+"Medium to large; large tubercles, sometimes in longitudinal ridges; oral tentacles separate",
+"Phyllidia",
+"קטנות עד בינוניות, לרוב שטוחות וחלקות יחסית עם פקעות קטנות; מחושי פה מאוחים ✱",
+"Small to medium, usually flat and fairly smooth with small tubercles; oral tentacles fused ✱",
+"Phyllidiopsis"
+]
+]
+},
+"Goniodorididae": {
+"src": "Gosliner, Valdés & Behrens, 2026; Paz-Sedano et al., 2024",
+"c": [
+[
+1,
+"זוג זיזים מעוקלים ליד המחושים וזוג ליד הזימים; גוף מוארך",
+"A pair of curved appendages beside the rhinophores and a pair beside the gills; elongate body",
+"Trapania",
+"אחרת",
+"Otherwise",
+2
+],
+[
+2,
+"מראה פשוט: שולי מעטפת מצומצמים ומחושים חלקים",
+"Simple look: reduced mantle edge and smooth rhinophores",
+"Murphydoris",
+"מחושים עלעליים",
+"Lamellate rhinophores",
+3
+],
+[
+3,
+"שולי מעטפת מצומצמים; פטמות בולטות בצדדים, על הגב או ליד הזימים",
+"Reduced mantle edge; conspicuous papillae on the sides, the back or near the gills",
+4,
+"שולי מעטפת בולטים או רכס על הגב ✱ ⚠",
+"A prominent mantle edge or a dorsal ridge ✱ ⚠",
+"Goniodoris · Goniodoridella · Spahria · Lophodoris"
+],
+[
+4,
+"מגוון גדול של פטמות; הסוג הגדול",
+"Very varied papillae; the large genus",
+"Okenia",
+"מופרדות לפי גנטיקה ושיננית ✱",
+"Separated by genetics and the radula ✱",
+"Bermudella · Ancula · Ceratodoris · Pelagella · Naisdoris · Cargoa"
+]
+]
+},
+"Arminidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"עלי נשימה בין המעטפת לרגל; קצה המעטפת הקדמי שלם מאחורי המחושים; רכסי אורך על הגב",
+"Respiratory leaves between the mantle and the foot; the front edge of the mantle complete behind the rhinophores; longitudinal ridges",
+"Armina",
+"אחרת",
+"Otherwise",
+2
+],
+[
+2,
+"קטנות יותר, לרוב עם פקעות או רכסים ופרגוד פה בולט ⚠",
+"Smaller, usually with tubercles or ridges and a prominent oral veil ⚠",
+"Dermatobranchus",
+"סוגים נדירים, לפי אנטומיה ✱",
+"Rare genera, by anatomy ✱",
+"Atthila · Histiomena · Pleurophyllidiella · Pleurophyllidiopsis"
+]
+]
+},
+"Dendronotidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"גוף רחב; הארכה דמוית חוט יוצאת מנדני המחושים; טרופיות",
+"Wide body; a filament-like extension from the rhinophoral sheaths; tropical",
+"Pseudobornella",
+"אחרת",
+"Otherwise",
+2
+],
+[
+2,
+"מים ממוזגים וקרים; כתר מסועף על נדני המחושים",
+"Temperate and cold water; a branched crown on the rhinophoral sheaths",
+"Dendronotus",
+"סוג טרופי שהוגדר לאחרונה ✱ ⚠",
+"A recently described tropical genus ✱ ⚠",
+"Cabangus"
+]
+]
+},
+"Dotidae": {
+"src": "Gosliner, Valdés & Behrens, 2026; Shipman & Gosliner, 2015",
+"c": [
+[
+1,
+"גוף מוארך מאוד, פי כמה מרוחבו; מוסווה על ענפי הידרואידים",
+"Very elongate body, several times longer than wide; camouflaged on hydroid branches",
+"Kabeiro",
+"גוף קצר",
+"Short body",
+2
+],
+[
+2,
+"צרטות דמויות אשכול ענבים; הסוג הגדול",
+"Cerata like bunches of grapes; the large genus",
+"Doto",
+"סוגים נדירים ✱ ⚠",
+"Rare genera ✱ ⚠",
+"Caecinella · Miesea · Timorella"
+]
+]
+},
+"Myrrhinidae": {
+"src": "Gosliner, Valdés & Behrens, 2026; Martynov et al., 2019",
+"c": [
+[
+1,
+"צרטות בלי שקי צריבה, לעתים קרובות שטוחות; לרוב עם אצות סימביוטיות; על אלמוגים רכים",
+"Cerata without stinging sacs, often flattened; usually with symbiotic algae; on octocorals",
+"Phyllodesmium",
+"צרטות עם שקי צריבה; מופרדות לפי מחושים, שיננית ומערכת רבייה ✱",
+"Cerata with stinging sacs; separated by rhinophores, radula and reproductive system ✱",
+"Dondice · Godiva · Hermissenda · Nanuca · Nemesignis"
+]
+]
+},
+"Tethydidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"גדולות מאוד; ברדס פה רחב כדיסקה; מעט צרטות גדולות ושטוחות; הים התיכון והאטלנטי ⚠",
+"Very large; a broad, disc-like oral hood; a few large, flat cerata; Mediterranean and Atlantic ⚠",
+"Tethys",
+"מינים רבים, רובם טרופיים; ברדס עם פטמות ארוכות",
+"Many, mostly tropical species; hood with long papillae",
+"Melibe"
+]
+]
+},
+"Chromodorididae": {
+"src": "Gosliner, Valdés & Behrens, 2026; Johnson & Gosliner, 2012",
+"c": [
+[
+1,
+"באוקיינוס האטלנטי, בים התיכון או במזרח האוקיינוס השקט ⚠",
+"In the Atlantic, the Mediterranean or the eastern Pacific ⚠",
+2,
+"בהודו־פסיפי",
+"In the Indo-Pacific",
+3
+],
+[
+2,
+"רובם כחולים עם קווי אורך צהובים או לבנים ⚠",
+"Mostly blue with yellow or white longitudinal lines ⚠",
+"Felimare",
+"מופרדים לפי שיננית ✱ ⚠",
+"Separated by the radula ✱ ⚠",
+"Felimida · Tyrinna · Berlanguella"
+],
+[
+3,
+"גוף מוארך וקשיח עם \"קרן\" מוגבהת מאחורי הזימים",
+"Elongate, rigid body with a raised \"horn\" behind the gills",
+"Ceratosoma",
+"אחרת",
+"Otherwise",
+4
+],
+[
+4,
+"גוף משתנה, לעתים מאונה מאוד, עם הגבהה באמצע הגב מאחורי הזימים",
+"Variable, often strongly lobed body with a mid-dorsal elevation behind the gills",
+"Miamira",
+"אחרת",
+"Otherwise",
+5
+],
+[
+5,
+"שולי מעטפת רחבים וגליים מאוד; ענפי הזימים בספירלה כפולה ✱",
+"Broad, strongly undulating mantle edge; gill branches in a double spiral ✱",
+"Glossodoris · Doriprismatica · Ardeadoris",
+"אחרת",
+"Otherwise",
+6
+],
+[
+6,
+"פקעות פשוטות או מורכבות על הגב",
+"Simple or compound tubercles on the back",
+"Mexichromis",
+"גב חלק",
+"Smooth back",
+7
+],
+[
+7,
+"בלוטות המעטפת רק בקצוות או חסרות; גוף מוארך וגבוה, קטן",
+"Mantle glands only at the ends or absent; elongate, high body, small",
+"Thorunna",
+"אחרת",
+"Otherwise",
+8
+],
+[
+8,
+"גוף גבוה יחסית; לרוב מחושים וזימים אדומים או כתומים",
+"Relatively high body; rhinophores and gills often red or orange",
+"Hypselodoris",
+"אחרת",
+"Otherwise",
+9
+],
+[
+9,
+"לרוב דוגמה של קווי אורך שחורים",
+"Usually a pattern of black longitudinal lines",
+"Chromodoris",
+"אחרת",
+"Otherwise",
+10
+],
+[
+10,
+"גוף סגלגל; בלוטות מסוגים אחרים סביב שולי המעטפת, שלעתים מתנפנפים",
+"Ovoid body; different glands around the mantle edge, which often flaps",
+"Goniobranchus",
+"קטנים; לפי שיננית ✱",
+"Small; by the radula ✱",
+"Verconia · Chromolaichma · Diversidoris"
+]
+]
+},
+"Discodorididae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"גוף קשיח עם רשת רכסים חדים ופקעות; לרוב בצבעים בולטים",
+"Rigid body with a network of sharp ridges and tubercles; often brightly coloured",
+"Halgerda",
+"אחרת",
+"Otherwise",
+2
+],
+[
+2,
+"גוף שטוח מאוד, קשה ועורי",
+"Very flat, hard, leathery body",
+"Platydoris",
+"אחרת",
+"Otherwise",
+3
+],
+[
+3,
+"גב קטיפתי, מכוסה קריופילידיה (פקעות עם כתר מחטים)",
+"Velvety back covered with caryophyllidia (tubercles with a crown of spicules)",
+4,
+"פקעות פשוטות או רכסים",
+"Simple tubercles or ridges",
+5
+],
+[
+4,
+"אדומות או כתומות, על ספוגים אדומים",
+"Red or orange, on red sponges",
+"Rostanga",
+"מופרדים לפי שיננית ומערכת רבייה ✱",
+"Separated by the radula and reproductive system ✱",
+"Jorunna · Taringa"
+],
+[
+5,
+"גדולות; פקעות גדולות, לעתים במעגלים או מכוסות קריופילידיה, ולעתים גומות או רכס באמצע הגב",
+"Large; large tubercles, sometimes in rings or covered by caryophyllidia, and sometimes pits or a mid-dorsal ridge",
+"Asteronotus · Atagema",
+"אחרת; מופרדים בעיקר לפי אנטומיה ✱",
+"Otherwise; separated mainly by anatomy ✱",
+"Discodoris · Peltodoris · Sebadoris · Hoplodoris · Thordisa · Tayuva · Diaulula · Geitodoris · Paradoris · Carminodoris · Alloiodoris · Anisodoris · Aporodoris · Avaldesia · Baptodoris · Dictyodoris · Discodorid · Gargamella · Hiatodoris · Nirva · Nophodoris · Otinodoris · Peronodoris · Phialodoris · Sclerodoris · Thorybopus · Trippa"
+]
+]
+},
+"Dorididae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"הסוג הנפוץ באזורים החמים ובים התיכון",
+"The common genus in warm seas and the Mediterranean",
+"Doris",
+"סוגים בעיקר של מים ממוזגים וקרים ✱",
+"Genera mainly of temperate and cold water ✱",
+"Aphelodoris · Archidoris · Artachaea · Austrodoris · Conualevia · Doriopsis · Goslineria · Homoiodoris · Pharodoris · Staurodoris"
+]
+]
+},
+"Polyceridae": {
+"src": "Gosliner, Valdés & Behrens, 2026; Pola et al., 2014",
+"c": [
+[
+1,
+"גוף חלק ומוארך בלי זיזים ליד הזימים; טורפות חינניות אחרות",
+"Smooth, elongate body without appendages beside the gills; prey on other sea slugs",
+"Gymnodoris",
+"אחרת",
+"Otherwise",
+2
+],
+[
+2,
+"זוג זיזים ליד הזימים עם כדורים זוהרים; זנב עם רכס; שוחות",
+"A pair of appendages beside the gills bearing luminous knobs; a crested tail; swim",
+"Plocamopherus",
+"אחרת",
+"Otherwise",
+3
+],
+[
+3,
+"זיזי מצחייה וזיזים צדדיים מסועפים",
+"Branched velar and lateral appendages",
+"Kaloplocamus",
+"אחרת",
+"Otherwise",
+4
+],
+[
+4,
+"גוף ארוך וחלק, בלי זיזי מצחייה; טורפות אצטלנים או חשופיות",
+"Long, smooth body without velar tentacles; prey on ascidians or nudibranchs",
+5,
+"זיזי מצחייה בקצה הראש",
+"Velar tentacles at the front of the head",
+6
+],
+[
+5,
+"גדולות; ניזונות מאצטלנים",
+"Large; feed on ascidians",
+"Nembrotha",
+"מחושי פה ארוכים אצל Roboastra; לפי שיננית ✱",
+"Long oral tentacles in Roboastra; by the radula ✱",
+"Tambja · Roboastra · Martadoris · Tyrannodoris"
+],
+[
+6,
+"נדן המחושים עם דש אחורי; זיזים ארוכים ליד הזימים",
+"Rhinophoral sheaths with a posterior flap; long appendages beside the gills",
+"Thecacera",
+"אחרת",
+"Otherwise",
+7
+],
+[
+7,
+"זיזי מצחייה דמויי אצבע וזיזים ליד הזימים; ניזונות מטחבנים",
+"Finger-like velar tentacles and appendages beside the gills; feed on bryozoans",
+"Polycera",
+"סוגים בעיקר של מים ממוזגים וקרים ✱",
+"Genera mainly of temperate and cold water ✱",
+"Colga · Crimora · Elfdaliana · Greilada · Heteroplocamus · Holoplocamus · Joubiniopsis · Kalinga · Kankelibranchus · Lamellana · Lecithophorus · Limacia · Palio · Paliolla · Paliota · Polycerella · Triopa · Triopha · Vayssierea"
+]
+]
+},
+"Onchidorididae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"גוף שטוח וסגלגל מכוסה פקעות מוארכות; מעט מינים טרופיים ⚠",
+"Flat, oval body covered with elongate tubercles; a few tropical species ⚠",
+"Idaliadoris",
+"סוגים של מים ממוזגים וקרים ✱",
+"Temperate and cold-water genera ✱",
+"Acanthodoris · Acanthomira · Adalaria · Atalodoris · Knoutsodonta · Onchidoris · Onchimira"
+]
+]
+},
+"Akiodorididae": {
+"src": "WoRMS",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Akiodoris",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Armodoris · Doridunculus · Echinocorambe · Prodoridunculus"
+]
+]
+},
+"Cadlinidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"טרופיות; לרוב צבעוניות, על ספוגים",
+"Tropical; often colourful, on sponges",
+"Aldisa",
+"מים ממוזגים וקרים ✱",
+"Temperate and cold water ✱",
+"Cadlina · Inuda"
+]
+]
+},
+"Actinocyclidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"גוף רך, חלק או עם פקעות נמוכות; ניזונות מספוגים חסרי מחטים",
+"Soft body, smooth or with low tubercles; feed on sponges without spicules",
+"Hallaxa",
+"מופרד לפי אנטומיה ✱ ⚠",
+"Separated by anatomy ✱ ⚠",
+"Actinocyclus"
+]
+]
+},
+"Bathydorididae": {
+"src": "WoRMS",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Bathydoris",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Prodoris"
+]
+]
+},
+"Corambidae": {
+"src": "WoRMS",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Corambe",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Loy"
+]
+]
+},
+"Facelinidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"צרטות בלי שקי צריבה; ניזונות מביצי חינניות",
+"Cerata without stinging sacs; feed on sea-slug eggs",
+"Favorinus",
+"אחרת",
+"Otherwise",
+2
+],
+[
+2,
+"גוף ארוך; צרטות בקבוצות על גבעולים; עם אצות סימביוטיות ⚠",
+"Long body; cerata in clusters on stalks; with symbiotic algae ⚠",
+"Pteraeolidia",
+"אחרת",
+"Otherwise",
+3
+],
+[
+3,
+"מופרדים לפי שיננית ומערכת רבייה; צורת המחושים משתנה גם בתוך סוג ✱",
+"Separated by the radula and reproductive system; rhinophore shape varies even within a genus ✱",
+"Facelina · Cratena · Facelinopsis",
+"מופרדים לפי שיננית ומערכת רבייה ✱",
+"Separated by the radula and reproductive system ✱",
+"Caloria · Sakuraeolis · Noumeaella · Phidiana · Acanthopsole · Adfacelina · Algarvia · Amanda · Anetarca · Antonietta · Austraeolis · Bajaeolis · Burnaia · Dicata · Echinopsole · Emarcusia · Hermosita · Hervia · Herviella · Janssonius · Jason · Learchis · Moridilla · Myja · Palisa · Pauleo · Pruvotfolia · Setoeolis"
+]
+]
+},
+"Flabellinidae": {
+"src": "Gosliner, Valdés & Behrens, 2026; Korshunova et al., 2017 (Edmundsella)",
+"c": [
+[
+1,
+"מחושים מכוסים בצפיפות בפטמות; צרטות בקבוצות על הגבהות נמוכות",
+"Densely papillate rhinophores; cerata in clusters on low elevations",
+"Coryphellina",
+"אחרת",
+"Otherwise",
+2
+],
+[
+2,
+"מחושים חלקים או טבעתיים; צרטות על גבעולים מורכבים",
+"Smooth or annulate rhinophores; cerata on compound stalks",
+"Flabellina",
+"אחרת",
+"Otherwise",
+3
+],
+[
+3,
+"מחושים חלקים; צרטות על הגבהות נמוכות, לא על גבעולים; האטלנטי והים התיכון",
+"Smooth rhinophores; cerata on low elevations, not on stalks; Atlantic and Mediterranean",
+"Edmundsella",
+"סוגים של מים קרים ✱",
+"Cold-water genera ✱",
+"Borealea · Calma · Calmella · Carronella · Chlamylla · Coryphella · Fjordia · Gulenia · Himatina · Itaxia · Launsina · Microchlamylla · Occidenthella · Orienthella · Paracoryphella · Paraflabellina · Polaria · Ziminella"
+]
+]
+},
+"Eubranchidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"צרטות נפוחות, לעתים עם פקעות; הסוג הגדול",
+"Swollen cerata, sometimes with tubercles; the large genus",
+"Eubranchus",
+"אחרת",
+"Otherwise",
+2
+],
+[
+2,
+"סוג שהוגדר ב־2025 ✱",
+"A genus defined in 2025 ✱",
+"Longibranchus",
+"מופרדים לפי אנטומיה ✱",
+"Separated by anatomy ✱",
+"Aenigmastyletus · Amphorina · Annulorhina · Capellinia · Eubranchopsis · Galvinella · Leostyletus · Nudibranchus"
+]
+]
+},
+"Aeolidiidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"מחושי פה ארוכים מאוד; חופרות בחול",
+"Very long oral tentacles; burrow in sand",
+"Cerberilla",
+"אחרת",
+"Otherwise",
+2
+],
+[
+2,
+"מחושים פטמתיים ⚠",
+"Papillate rhinophores ⚠",
+"Baeolidia",
+"אחרת",
+"Otherwise",
+3
+],
+[
+3,
+"מחושים עלעליים; צרטות מעוקלות ⚠",
+"Lamellate rhinophores; curved cerata ⚠",
+"Spurilla",
+"מופרדים לפי אנטומיה ✱",
+"Separated by anatomy ✱",
+"Aeolidia · Aeolidiella · Aeolidiopsis · Anteaeolidiella · Berghia · Bulbaeolidia · Limenandra · Novaeolidiella · Zeusia"
+]
+]
+},
+"Trinchesiidae": {
+"src": "Gosliner, Valdés & Behrens, 2026; Kim et al., 2024",
+"c": [
+[
+1,
+"על אלמוגים קשים, שמהם הן ניזונות",
+"On the stony corals they eat",
+"Phestilla",
+"ניזונות מהידרואידים; מופרדים לפי אנטומיה ✱",
+"Feed on hydroids; separated by anatomy ✱",
+"Tenellia · Trinchesia · Catriona · Diaphoreolis · Rubramoena · Selva · Zelentia"
+]
+]
+},
+"Tritoniidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"עם לוחות בקיבה (Marioniinae) ✱",
+"With stomach plates (Marioniinae) ✱",
+"Marionia · Marioniopsis",
+"בלי לוחות בקיבה ✱",
+"Without stomach plates ✱",
+"Tritonia · Tritoniopsis · Tritonidoxa · Marianina · Candiella · Duvaucelia · Myrella · Paratritonia · Tochuina · Tritonicula · Tritoniella"
+]
+]
+},
+"Fionidae": {
+"src": "Korshunova, Fletcher & Martynov, 2025",
+"c": [
+[
+1,
+"פלגיות, על עצמים צפים; קפל קרומי לאורך הצרטות",
+"Pelagic, on floating objects; a membranous fold along the cerata",
+"Fiona",
+"בנטיות ✱",
+"Benthic ✱",
+"Subcuthona · Tergiposacca · Zatteria"
+]
+]
+},
+"Piseinotecidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"מחושים חלקים; דומות ל־Flabellinidae",
+"Smooth rhinophores; resemble Flabellinidae",
+"Unidentia",
+"מופרדים לפי אנטומיה ✱",
+"Separated by anatomy ✱",
+"Piseinotecus · Pacifia · Phetia"
+]
+]
+},
+"Janolidae": {
+"src": "Pola, Hallas & Gosliner, 2019",
+"c": [
+[
+1,
+"צרטות חלקות; האטלנטי, הים התיכון ומזרח האוקיינוס השקט",
+"Smooth cerata; Atlantic, Mediterranean and eastern Pacific",
+"Antiopella",
+"אחרת",
+"Otherwise",
+2
+],
+[
+2,
+"הסוג הגדול; קרונקל בין המחושים",
+"The large genus; a caruncle between the rhinophores",
+"Janolus",
+"מופרדים לפי אנטומיה ✱",
+"Separated by anatomy ✱",
+"Bonisa · Galeojanolus"
+]
+]
+},
+"Scyllaeidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"שני זוגות אונות גדולות; על אצות צפות",
+"Two pairs of large lobes; on floating algae",
+"Scyllaea",
+"מופרדים לפי אנטומיה ✱",
+"Separated by anatomy ✱",
+"Notobryon · Crosslandia"
+]
+]
+},
+"Phylliroidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"גוף גבוה ופחוס כעלה",
+"Tall body, flattened like a leaf",
+"Phylliroe",
+"גוף צר ומוארך יותר ✱ ⚠",
+"Narrower, more elongate body ✱ ⚠",
+"Cephalopyge · Pleuropyge"
+]
+]
+},
+"Glaucidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"צרטות בשורות ארוכות על שלוש־ארבע \"זרועות\" בכל צד",
+"Cerata in long rows on three or four \"arms\" on each side",
+"Glaucus",
+"צרטות קצרות וצפופות יותר ⚠",
+"Shorter, more crowded cerata ⚠",
+"Glaucilla"
+]
+]
+},
+"Samlidae": {
+"src": "Gosliner, Valdés & Behrens, 2026; Ekimova et al., 2026",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Samla",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Luisella"
+]
+]
+},
+"Flabellinopsidae": {
+"src": "Korshunova et al., 2017",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Flabellinopsis",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Baenopsis"
+]
+]
+},
+"Apataidae": {
+"src": "Korshunova, Fletcher & Martynov, 2025",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Apata",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Tularia"
+]
+]
+},
+"Madrellidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Madrella",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Eliotia"
+]
+]
+},
+"Murmaniidae": {
+"src": "Korshunova, Fletcher & Martynov, 2025",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Murmania",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Guyvalvoria"
+]
+]
+},
+"Cuthonellidae": {
+"src": "Korshunova, Fletcher & Martynov, 2025",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Cuthonella",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Cratenopsis"
+]
+]
+},
+"Cuthonidae": {
+"src": "Korshunova, Fletcher & Martynov, 2025",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Cuthona",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Bohuslania"
+]
+]
+},
+"Curnonidae": {
+"src": "WoRMS",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Curnon",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Pseudotritonia"
+]
+]
+},
+"Proctonotidae": {
+"src": "Pola, Hallas & Gosliner, 2019",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Proctonotus",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Caldukia"
+]
+]
+},
+"Pleurolidiidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Pleurolidia",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Protaeolidiella"
+]
+]
+},
+"Aglajidae": {
+"src": "Gosliner, Valdés & Behrens, 2026; Zamora-Silva & Malaquias, 2018 (Tubulophilinopsis, Mariaglaja)",
+"c": [
+[
+1,
+"\"זנב\" אחורי שמאלי ארוך בהרבה מהימני",
+"Left posterior \"tail\" much longer than the right",
+2,
+"זנבות קצרים או שווים",
+"Short or equal tails",
+3
+],
+[
+2,
+"הסוג הגדול",
+"The large genus",
+"Chelidonura",
+"סוגים שהופרדו מ־Chelidonura, ובהם Biuve, מהגר לים התיכון ✱",
+"Genera split from Chelidonura, including the Mediterranean migrant Biuve ✱",
+"Biuve · Mariaglaja · Camachoaglaja"
+],
+[
+3,
+"גוף רחב ורך; כנפיים גדולות",
+"Broad, soft body; large parapodia",
+"Philinopsis",
+"אחרת",
+"Otherwise",
+4
+],
+[
+4,
+"גוף מוארך; מגן ראש עם הגבהה קדמית דמוית כרבולת; עיניים בולטות; אונות זנב קצרות ושוות",
+"Elongate body; headshield with a crest-like frontal elevation; conspicuous eyes; short, equal tail lobes",
+"Tubulophilinopsis",
+"מופרדים לפי אנטומיה ✱",
+"Separated by anatomy ✱",
+"Odontoglaja · Aglaja · Aglaona · Mannesia · Melanochlamys · Nakamigawaia · Navanax · Niparaya · Philinissima · Spinoaglaja · Spinophallus"
+]
+]
+},
+"Haminoeidae": {
+"src": "Gosliner, Valdés & Behrens, 2026; Oskars et al., 2019",
+"c": [
+[
+1,
+"קונכייה שטוחה כלוחית על אחורי הגוף; ירוקות; סלעי גאות ושפל",
+"A flat, plate-like shell on the rear of the body; green; intertidal rocks",
+"Smaragdinella",
+"אחרת",
+"Otherwise",
+2
+],
+[
+2,
+"קונכייה שקופה שצבע הגוף נראה דרכה; כתמים בולטים",
+"Translucent shell through which the body colour shows; conspicuous spots",
+"Lamprohaminoea",
+"אחרת",
+"Otherwise",
+3
+],
+[
+3,
+"גוף מוארך; הקונכייה כמעט מכוסה ⚠",
+"Elongate body; the shell almost covered ⚠",
+"Phanerophthalmus",
+"מופרדים לפי שיננית, קורקבן וקונכייה ✱",
+"Separated by radula, gizzard and shell ✱",
+"Haminoea · Diniatys · Liloa · Haminoeid · Aliculastrum · Atys · Bakawan · Bullacta · Confettiella · Cylichnatys · Haloa · Haminella · Papawera · Roxaniella · Vellicolla · Weinkauffia"
+]
+]
+},
+"Philinidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"קונכייה עם קוצים מוארכים בקצה האחורי",
+"Shell with elongate spines at the rear",
+"Spiniphiline",
+"אחרת",
+"Otherwise",
+2
+],
+[
+2,
+"טרופיות צבעוניות",
+"Colourful tropical species",
+"Hermania",
+"רובן לבנות ✱",
+"Mostly white ✱",
+"Philine · Globophiline · Megistostoma · Praephiline · Spiraphiline · Yokoyamaia"
+]
+]
+},
+"Scaphandridae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Scaphander",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Alicula · Damoniella · Ellipsoscapha · Hamineobulla · Kaitoa · Maoriscaphander · Mirascapha · Nipponoscaphander · Priscaphander · Sabatia · Taita"
+]
+]
+},
+"Cylichnidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Cylichna",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Bogasonia · Cylichnania · Cylichnella · Cylichnoides · Decorifer · Eocylichna · Mamillocylichna · Paracteocina · Semiretusa · Sphaerocylichna · Toledonia · Truncacteocina"
+]
+]
+},
+"Retusidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Retusa",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Osorattis · Pyrunculus · Relichna · Spissitydeus"
+]
+]
+},
+"Philinoglossidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Philinoglossa",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Abavopsis · Pluscula · Sapha"
+]
+]
+},
+"Rhizoridae": {
+"src": "WoRMS",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Volvulella",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Rhizorus · Volvula"
+]
+]
+},
+"Alacuppidae": {
+"src": "Oskars, Bouchet & Malaquias, 2015",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Alacuppa",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Mimatys · Roxania"
+]
+]
+},
+"Antarctophilinidae": {
+"src": "WoRMS",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Antarctophiline",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Waegelea"
+]
+]
+},
+"Bullidae": {
+"src": "Gosliner, Valdés & Behrens, 2026; Malaquias & Reid, 2008",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Bulla",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Acrocolpus"
+]
+]
+},
+"Eoscaphandridae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Eoscaphander",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Pseudocylichna"
+]
+]
+},
+"Laonidae": {
+"src": "WoRMS",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Laona",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Retusophiline"
+]
+]
+},
+"Newnesiidae": {
+"src": "WoRMS",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Newnesia",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Hocius"
+]
+]
+},
+"Philinorbidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Philinorbis",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Pseudophiline"
+]
+]
+},
+"Acteonidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"הסוג הנפוץ במים רדודים טרופיים ✱",
+"The common genus of shallow tropical water ✱",
+"Pupa",
+"אחרת",
+"Otherwise",
+2
+],
+[
+2,
+"הסוג הטיפוסי; קונכייה עם חריצים ספירליים ✱",
+"The type genus; shell with spiral grooves ✱",
+"Acteon",
+"מופרדים לפי שיננית וקונכייה; רבים במים עמוקים ✱",
+"Separated by radula and shell; many in deep water ✱",
+"Acteonina · Bulimactaeon · Callostracon · Colostracon · Crenilabium · Hemiauricula · Inopinodon · Japonactaeon · Lanayrella · Maxacteon · Metactaeon · Mysouffa · Neactaeonina · Nucleopsis · Obrussena · Ongleya · Ovulactaeon · Pitharella · Pseudactaeon · Punctacteon · Rapturella · Ravniella · Rictaxis · Tenuiactaeon · Tornatellaea · Triploca · Volvaria · Wangacteon"
+]
+]
+},
+"Aplustridae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"קונכייה קטנה עם קווים ספירליים אדומים דקים וקווים מעוקלים ביניהם",
+"Small shell with fine red spiral lines and curved lines between them",
+"Bullina",
+"אחרת",
+"Otherwise",
+2
+],
+[
+2,
+"גוף רחב, אדמדם, עם שוליים לבנים מסולסלים; קונכייה עם קווים או פסים ספירליים כהים רבים",
+"Broad, reddish body with ruffled white edges; shell with many dark spiral lines or bands",
+"Hydatina",
+"אחרת",
+"Otherwise",
+3
+],
+[
+3,
+"קונכייה לבנה עם קווים ספירליים וגליים אדומים; שולי הגוף עם פס צהוב־כתום ופס כחול או ירוק",
+"White shell with red spiral and wavy lines; body edge with a yellow-orange band and a blue or green band",
+"Micromelo",
+"מופרדים לפי קונכייה ואנטומיה ✱",
+"Separated by shell and anatomy ✱",
+"Aplustrum · Espinosina · Parvaplustrum · Rictaxiella · Sulcoactaeon"
+]
+]
+},
+"Limapontiidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"בלי צרטות ⚠",
+"No cerata ⚠",
+"Limapontia",
+"יש צרטות",
+"Cerata present",
+2
+],
+[
+2,
+"מחושים פשוטים וצרטות רבות ✱",
+"Simple rhinophores and many cerata ✱",
+"Stiliger · Ercolania · Placida",
+"מופרדים לפי אנטומיה ✱",
+"Separated by anatomy ✱",
+"Alderella · Alderia · Alderiopsis · Calliopaea · Kerryclarkella · Olea · Sacoproteus · Swennenia"
+]
+]
+},
+"Juliidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"מינים חיים, ירוקים, על אצות Caulerpa ✱",
+"Living species, green, on Caulerpa ✱",
+"Julia · Edenttellina",
+"סוגים מאובנים בעיקר ✱ ⚠",
+"Mainly fossil genera ✱ ⚠",
+"Berthelinia · Candinia · Gougerotia · Hemiplicatula · Namnetia · Saintia"
+]
+]
+},
+"Hermaeidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"צרטות מוארכות עד כישוריות עם ענפי בלוטת העיכול נראים",
+"Elongate to spindle-shaped cerata with visible digestive-gland branches",
+"Hermaea",
+"צרטות רחבות ושטוחות דמויות עלה ✱ ⚠",
+"Broad, flat, leaf-like cerata ✱ ⚠",
+"Caliphylla · Polybranchia · Aplysiopsis · Mourgona · Sohgenia"
+]
+]
+},
+"Oxynoidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"פטמות צדדיות סביב הקונכייה, המשמשות גם לשחייה",
+"Lateral papillae around the shell, also used for swimming",
+"Lobiger",
+"אחרת",
+"Otherwise",
+2
+],
+[
+2,
+"הסוג הנפוץ; זנב ארוך",
+"The common genus; long tail",
+"Oxynoe",
+"מופרדים לפי אנטומיה ✱",
+"Separated by anatomy ✱",
+"Lophopleurella · Roburnella"
+]
+]
+},
+"Volvatellidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"הקונכייה מצטמצמת מאחור לסיפון צר",
+"The shell narrows behind into a slender siphon",
+"Volvatella",
+"בלי סיפון",
+"No siphon",
+"Ascobulla"
+]
+]
+},
+"Cavoliniidae": {
+"src": "WoRMS",
+"c": [
+[
+1,
+"קונכייה נפוחה עם קוצים בצדדים ⚠",
+"Inflated shell with lateral spines ⚠",
+"Cavolinia",
+"מופרד לפי צורת הקונכייה ✱ ⚠",
+"Separated by shell shape ✱ ⚠",
+"Diacria"
+]
+]
+},
+"Runcinidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"ארוכות יחסית (עד 15 מ\"מ), כהות אחידות",
+"Relatively long (to 15 mm), uniformly dark",
+"Metaruncina",
+"זעירות; מופרדים לפי אנטומיה ✱",
+"Minute; separated by anatomy ✱",
+"Runcina · Edmundsina · Ildica · Karukerina · Lapinura · Pseudoilbia · Pseudoruncina · Rfemsia · Runcinella · Runcinida · Ticoina"
+]
+]
+},
+"Ilbiidae": {
+"src": "Gosliner, Valdés & Behrens, 2026; Araujo et al., 2022",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Ilbia",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Fofinha"
+]
+]
+},
+"Pleurobranchaeidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"גוף פחוס עם מצחייה קדמית גדולה מאוד; על חול",
+"Flattened body with a very large oral veil; on sand",
+"Euselenops",
+"אחרת",
+"Otherwise",
+2
+],
+[
+2,
+"קוץ בגב הרגל מאחור",
+"A spur on the back of the foot behind",
+"Pleurobranchaea",
+"מופרד לפי אנטומיה ✱",
+"Separated by anatomy ✱",
+"Pleurobranchella"
+]
+]
+},
+"Umbraculidae": {
+"src": "Gosliner, Valdés & Behrens, 2026",
+"c": [
+[
+1,
+"הסוג העיקרי במשפחה",
+"The main genus of the family",
+"Umbraculum",
+"מופרדים לפי אנטומיה פנימית ✱",
+"Separated by internal anatomy ✱",
+"Spiricella"
+]
+]
+}
+},
+"icons": {
+"dor": "<ellipse cx=\"31\" cy=\"25\" rx=\"26\" ry=\"10\" fill=\"currentColor\"/><path d=\"M9 17 l-3 -9 M15 17 l1 -9\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.6\"/><g stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2\"><path d=\"M48 18 l3-9\"/><path d=\"M48 18 l8-5\"/><path d=\"M48 18 l-3-9\"/><path d=\"M48 18 l9 1\"/><path d=\"M48 18 l-7-6\"/></g>",
+"chromo": "<ellipse cx=\"31\" cy=\"25\" rx=\"26\" ry=\"10\" fill=\"currentColor\"/><path d=\"M9 17 l-3 -9 M15 17 l1 -9\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.6\"/><ellipse cx=\"31\" cy=\"25\" rx=\"26\" ry=\"10\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.6\" opacity=\".8\"/><g stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2\"><path d=\"M48 18 l3-9\"/><path d=\"M48 18 l8-5\"/><path d=\"M48 18 l-3-9\"/><path d=\"M48 18 l9 1\"/><path d=\"M48 18 l-7-6\"/></g>",
+"dorid": "<ellipse cx=\"31\" cy=\"25\" rx=\"26\" ry=\"10\" fill=\"currentColor\"/><path d=\"M9 17 l-3 -9 M15 17 l1 -9\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.6\"/><circle cx=\"14\" cy=\"22\" r=\"1.5\" fill=\"#ffffff\" opacity=\".85\"/><circle cx=\"22\" cy=\"22\" r=\"1.5\" fill=\"#ffffff\" opacity=\".85\"/><circle cx=\"30\" cy=\"22\" r=\"1.5\" fill=\"#ffffff\" opacity=\".85\"/><circle cx=\"38\" cy=\"22\" r=\"1.5\" fill=\"#ffffff\" opacity=\".85\"/><circle cx=\"20\" cy=\"28\" r=\"1.5\" fill=\"#ffffff\" opacity=\".85\"/><circle cx=\"28\" cy=\"28\" r=\"1.5\" fill=\"#ffffff\" opacity=\".85\"/><circle cx=\"36\" cy=\"28\" r=\"1.5\" fill=\"#ffffff\" opacity=\".85\"/><circle cx=\"44\" cy=\"28\" r=\"1.5\" fill=\"#ffffff\" opacity=\".85\"/><g stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2\"><path d=\"M48 18 l3-9\"/><path d=\"M48 18 l8-5\"/><path d=\"M48 18 l-3-9\"/><path d=\"M48 18 l9 1\"/><path d=\"M48 18 l-7-6\"/></g>",
+"onchi": "<ellipse cx=\"31\" cy=\"25\" rx=\"26\" ry=\"10\" fill=\"currentColor\"/><path d=\"M9 17 l-3 -9 M15 17 l1 -9\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.6\"/><path d=\"M12 21 l1.5 -3 l1.5 3z\" fill=\"#ffffff\" opacity=\".85\"/><path d=\"M18 21 l1.5 -3 l1.5 3z\" fill=\"#ffffff\" opacity=\".85\"/><path d=\"M24 21 l1.5 -3 l1.5 3z\" fill=\"#ffffff\" opacity=\".85\"/><path d=\"M30 21 l1.5 -3 l1.5 3z\" fill=\"#ffffff\" opacity=\".85\"/><path d=\"M36 21 l1.5 -3 l1.5 3z\" fill=\"#ffffff\" opacity=\".85\"/><path d=\"M42 21 l1.5 -3 l1.5 3z\" fill=\"#ffffff\" opacity=\".85\"/><path d=\"M15 27 l1.5 -3 l1.5 3z\" fill=\"#ffffff\" opacity=\".85\"/><path d=\"M21 27 l1.5 -3 l1.5 3z\" fill=\"#ffffff\" opacity=\".85\"/><path d=\"M27 27 l1.5 -3 l1.5 3z\" fill=\"#ffffff\" opacity=\".85\"/><path d=\"M33 27 l1.5 -3 l1.5 3z\" fill=\"#ffffff\" opacity=\".85\"/><path d=\"M39 27 l1.5 -3 l1.5 3z\" fill=\"#ffffff\" opacity=\".85\"/><g stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2\"><path d=\"M49 18 l3-9\"/><path d=\"M49 18 l8-5\"/><path d=\"M49 18 l-3-9\"/><path d=\"M49 18 l9 1\"/><path d=\"M49 18 l-7-6\"/></g>",
+"poly": "<ellipse cx=\"31\" cy=\"25\" rx=\"26\" ry=\"10\" fill=\"currentColor\"/><path d=\"M9 17 l-3 -9 M15 17 l1 -9\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.6\"/><g stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2\"><path d=\"M46 18 l3-9\"/><path d=\"M46 18 l8-5\"/><path d=\"M46 18 l-3-9\"/><path d=\"M46 18 l9 1\"/><path d=\"M46 18 l-7-6\"/></g><path d=\"M54 18 l3-6 M40 18 l-2-6 M6 22 l-4-3 M6 28 l-4 1\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.4\"/>",
+"phyll": "<ellipse cx=\"31\" cy=\"25\" rx=\"26\" ry=\"10\" fill=\"currentColor\"/><path d=\"M9 17 l-3 -9 M15 17 l1 -9\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.6\"/><circle cx=\"12\" cy=\"21\" r=\"2.6\" fill=\"#ffffff\" opacity=\".85\"/><circle cx=\"20\" cy=\"21\" r=\"2.6\" fill=\"#ffffff\" opacity=\".85\"/><circle cx=\"28\" cy=\"21\" r=\"2.6\" fill=\"#ffffff\" opacity=\".85\"/><circle cx=\"36\" cy=\"21\" r=\"2.6\" fill=\"#ffffff\" opacity=\".85\"/><circle cx=\"44\" cy=\"21\" r=\"2.6\" fill=\"#ffffff\" opacity=\".85\"/><circle cx=\"16\" cy=\"28\" r=\"2.6\" fill=\"#ffffff\" opacity=\".85\"/><circle cx=\"24\" cy=\"28\" r=\"2.6\" fill=\"#ffffff\" opacity=\".85\"/><circle cx=\"32\" cy=\"28\" r=\"2.6\" fill=\"#ffffff\" opacity=\".85\"/><circle cx=\"40\" cy=\"28\" r=\"2.6\" fill=\"#ffffff\" opacity=\".85\"/>",
+"bathy": "<ellipse cx=\"31\" cy=\"25\" rx=\"26\" ry=\"10\" fill=\"currentColor\"/><path d=\"M9 17 l-3 -9 M15 17 l1 -9\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.6\"/><g stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2\"><path d=\"M48 18 l3-9\"/><path d=\"M48 18 l8-5\"/><path d=\"M48 18 l-3-9\"/><path d=\"M48 18 l9 1\"/><path d=\"M48 18 l-7-6\"/></g><path d=\"M4 38 q5-3 10 0 t10 0 t10 0 t10 0 t10 0 t10 0\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"1.4\" opacity=\".7\"/>",
+"aeol": "<path d=\"M3 32 Q32 24 61 32 Q32 38 3 32Z\" fill=\"currentColor\"/><path d=\"M6 29 l-4-9 M10 28 l0-10\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.4\"/><ellipse cx=\"16\" cy=\"19\" rx=\"2.4\" ry=\"8\" fill=\"currentColor\"/><ellipse cx=\"21\" cy=\"19\" rx=\"2.4\" ry=\"8\" fill=\"currentColor\"/><ellipse cx=\"26\" cy=\"19\" rx=\"2.4\" ry=\"8\" fill=\"currentColor\"/><ellipse cx=\"31\" cy=\"19\" rx=\"2.4\" ry=\"8\" fill=\"currentColor\"/><ellipse cx=\"36\" cy=\"19\" rx=\"2.4\" ry=\"8\" fill=\"currentColor\"/><ellipse cx=\"41\" cy=\"19\" rx=\"2.4\" ry=\"8\" fill=\"currentColor\"/><ellipse cx=\"46\" cy=\"19\" rx=\"2.4\" ry=\"8\" fill=\"currentColor\"/><ellipse cx=\"51\" cy=\"19\" rx=\"2.4\" ry=\"8\" fill=\"currentColor\"/>",
+"fiono": "<path d=\"M3 32 Q32 24 61 32 Q32 38 3 32Z\" fill=\"currentColor\"/><path d=\"M6 29 l-4-9 M10 28 l0-10\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.4\"/><path d=\"M18 29 v-6\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2\"/><ellipse cx=\"15\" cy=\"16\" rx=\"2.2\" ry=\"7\" fill=\"currentColor\"/><ellipse cx=\"21\" cy=\"16\" rx=\"2.2\" ry=\"7\" fill=\"currentColor\"/><path d=\"M28 29 v-6\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2\"/><ellipse cx=\"25\" cy=\"16\" rx=\"2.2\" ry=\"7\" fill=\"currentColor\"/><ellipse cx=\"31\" cy=\"16\" rx=\"2.2\" ry=\"7\" fill=\"currentColor\"/><path d=\"M38 29 v-6\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2\"/><ellipse cx=\"35\" cy=\"16\" rx=\"2.2\" ry=\"7\" fill=\"currentColor\"/><ellipse cx=\"41\" cy=\"16\" rx=\"2.2\" ry=\"7\" fill=\"currentColor\"/><path d=\"M48 29 v-6\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2\"/><ellipse cx=\"45\" cy=\"16\" rx=\"2.2\" ry=\"7\" fill=\"currentColor\"/><ellipse cx=\"51\" cy=\"16\" rx=\"2.2\" ry=\"7\" fill=\"currentColor\"/>",
+"dendro": "<path d=\"M3 32 Q32 24 61 32 Q32 38 3 32Z\" fill=\"currentColor\"/><path d=\"M6 29 l-4-9 M10 28 l0-10\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.4\"/><path d=\"M18 29 v-10 M18 22 l-5-6 M18 22 l5-6 M18 18 l-3-7 M18 18 l3-7\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2\"/><path d=\"M32 29 v-10 M32 22 l-5-6 M32 22 l5-6 M32 18 l-3-7 M32 18 l3-7\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2\"/><path d=\"M46 29 v-10 M46 22 l-5-6 M46 22 l5-6 M46 18 l-3-7 M46 18 l3-7\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2\"/>",
+"triton": "<path d=\"M3 32 Q32 24 61 32 Q32 38 3 32Z\" fill=\"currentColor\"/><path d=\"M6 29 l-4-9 M10 28 l0-10\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.4\"/><path d=\"M14 28 l-2-6 M14 28 l2-6 M14 28 v-7\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"1.8\"/><path d=\"M24 28 l-2-6 M24 28 l2-6 M24 28 v-7\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"1.8\"/><path d=\"M34 28 l-2-6 M34 28 l2-6 M34 28 v-7\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"1.8\"/><path d=\"M44 28 l-2-6 M44 28 l2-6 M44 28 v-7\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"1.8\"/><path d=\"M54 28 l-2-6 M54 28 l2-6 M54 28 v-7\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"1.8\"/>",
+"emblet": "<path d=\"M14 32 Q32 27 50 32 Q32 36 14 32Z\" fill=\"currentColor\"/><ellipse cx=\"26\" cy=\"22\" rx=\"2.4\" ry=\"5\" fill=\"currentColor\"/><ellipse cx=\"32\" cy=\"22\" rx=\"2.4\" ry=\"5\" fill=\"currentColor\"/><ellipse cx=\"38\" cy=\"22\" rx=\"2.4\" ry=\"5\" fill=\"currentColor\"/>",
+"armin": "<ellipse cx=\"32\" cy=\"25\" rx=\"28\" ry=\"9\" fill=\"currentColor\"/><path d=\"M10 19 Q32 17 56 19\" stroke=\"#fff\" stroke-width=\"1.3\" fill=\"none\" opacity=\".75\"/><path d=\"M10 23 Q32 21 56 23\" stroke=\"#fff\" stroke-width=\"1.3\" fill=\"none\" opacity=\".75\"/><path d=\"M10 27 Q32 25 56 27\" stroke=\"#fff\" stroke-width=\"1.3\" fill=\"none\" opacity=\".75\"/><path d=\"M10 31 Q32 29 56 31\" stroke=\"#fff\" stroke-width=\"1.3\" fill=\"none\" opacity=\".75\"/><path d=\"M4 21 q-1 -4 3 -5\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.4\"/>",
+"procto": "<path d=\"M3 32 Q32 24 61 32 Q32 38 3 32Z\" fill=\"currentColor\"/><path d=\"M6 29 l-4-9 M10 28 l0-10\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.4\"/><ellipse cx=\"4\" cy=\"20\" rx=\"2.4\" ry=\"7\" fill=\"currentColor\"/><ellipse cx=\"9\" cy=\"20\" rx=\"2.4\" ry=\"7\" fill=\"currentColor\"/><ellipse cx=\"17\" cy=\"20\" rx=\"2.4\" ry=\"7\" fill=\"currentColor\"/><ellipse cx=\"23\" cy=\"20\" rx=\"2.4\" ry=\"7\" fill=\"currentColor\"/><ellipse cx=\"29\" cy=\"20\" rx=\"2.4\" ry=\"7\" fill=\"currentColor\"/><ellipse cx=\"35\" cy=\"20\" rx=\"2.4\" ry=\"7\" fill=\"currentColor\"/><ellipse cx=\"41\" cy=\"20\" rx=\"2.4\" ry=\"7\" fill=\"currentColor\"/><ellipse cx=\"47\" cy=\"20\" rx=\"2.4\" ry=\"7\" fill=\"currentColor\"/><ellipse cx=\"53\" cy=\"20\" rx=\"2.4\" ry=\"7\" fill=\"currentColor\"/><path d=\"M11 18 q2 -5 4 0\" stroke=\"#fff\" stroke-width=\"1.6\" fill=\"none\"/>",
+"hetero": "<ellipse cx=\"32\" cy=\"25\" rx=\"27\" ry=\"11\" fill=\"currentColor\"/><path d=\"M9 17 l-3 -9 M15 17 l1 -9\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.6\"/>",
+"doridoxa": "<ellipse cx=\"31\" cy=\"25\" rx=\"26\" ry=\"10\" fill=\"currentColor\"/><path d=\"M9 17 l-3 -9 M15 17 l1 -9\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.6\"/><path d=\"M24 34 q4 4 8 0 q4 4 8 0\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2\"/>",
+"hero": "<path d=\"M3 32 Q32 24 61 32 Q32 38 3 32Z\" fill=\"currentColor\"/><path d=\"M6 29 l-4-9 M10 28 l0-10\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.4\"/><path d=\"M18 29 v-7 M18 23 l-4-5 M18 23 l4-5 M14 18 l-2-4 M22 18 l2-4\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2\"/><path d=\"M32 29 v-7 M32 23 l-4-5 M32 23 l4-5 M28 18 l-2-4 M36 18 l2-4\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2\"/><path d=\"M46 29 v-7 M46 23 l-4-5 M46 23 l4-5 M42 18 l-2-4 M50 18 l2-4\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2\"/>",
+"acte": "<path d=\"M10 34 Q32 30 54 34 Q32 39 10 34Z\" fill=\"currentColor\" opacity=\".55\"/><ellipse cx=\"32\" cy=\"20\" rx=\"18\" ry=\"13\" fill=\"currentColor\"/><path d=\"M15 12 Q32 14 49 12\" stroke=\"#fff\" stroke-width=\"1.4\" fill=\"none\" opacity=\".8\"/><path d=\"M15 17 Q32 19 49 17\" stroke=\"#fff\" stroke-width=\"1.4\" fill=\"none\" opacity=\".8\"/><path d=\"M15 22 Q32 24 49 22\" stroke=\"#fff\" stroke-width=\"1.4\" fill=\"none\" opacity=\".8\"/><path d=\"M15 27 Q32 29 49 27\" stroke=\"#fff\" stroke-width=\"1.4\" fill=\"none\" opacity=\".8\"/>",
+"ceph": "<path d=\"M4 26 Q8 16 26 17 L46 19 Q56 21 58 28 L60 34 L52 30 L50 35 Q30 34 8 32 Q3 30 4 26Z\" fill=\"currentColor\"/><path d=\"M6 24 Q16 19 26 21\" stroke=\"#fff\" stroke-width=\"1.5\" fill=\"none\" opacity=\".8\"/>",
+"aply": "<path d=\"M6 30 Q10 14 30 12 Q52 12 58 30 Q32 36 6 30Z\" fill=\"currentColor\"/><ellipse cx=\"13\" cy=\"9\" rx=\"3\" ry=\"6\" transform=\"rotate(-20 13 9)\" fill=\"currentColor\"/><ellipse cx=\"21\" cy=\"8\" rx=\"3\" ry=\"6\" transform=\"rotate(15 21 8)\" fill=\"currentColor\"/><path d=\"M6 29 l-4 3\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.4\"/><path d=\"M28 14 Q38 22 50 16\" stroke=\"#fff\" stroke-width=\"1.4\" fill=\"none\" opacity=\".7\"/>",
+"saco": "<path d=\"M6 28 Q32 22 60 30 Q32 36 6 28Z\" fill=\"currentColor\"/><path d=\"M14 26 Q20 12 26 22 Q32 10 38 22 Q44 12 50 25\" fill=\"currentColor\" opacity=\".8\"/><path d=\"M7 25 l-3 -9 M13 25 l1 -9\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.6\"/>",
+"ptero": "<path d=\"M32 38 L27 12 Q32 8 37 12Z\" fill=\"currentColor\"/><ellipse cx=\"18\" cy=\"12\" rx=\"13\" ry=\"6\" transform=\"rotate(-15 18 12)\" fill=\"currentColor\" opacity=\".6\"/><ellipse cx=\"46\" cy=\"12\" rx=\"13\" ry=\"6\" transform=\"rotate(15 46 12)\" fill=\"currentColor\" opacity=\".6\"/>",
+"runc": "<ellipse cx=\"32\" cy=\"27\" rx=\"16\" ry=\"7\" fill=\"currentColor\"/><path d=\"M38 21 Q44 20 47 25\" stroke=\"#fff\" stroke-width=\"1.4\" fill=\"none\"/><circle cx=\"24\" cy=\"26\" r=\"1.2\" fill=\"#ffffff\" opacity=\".85\"/><circle cx=\"30\" cy=\"26\" r=\"1.2\" fill=\"#ffffff\" opacity=\".85\"/><circle cx=\"36\" cy=\"26\" r=\"1.2\" fill=\"#ffffff\" opacity=\".85\"/>",
+"acoch": "<path d=\"M4 32 Q20 28 34 31 Q20 35 4 32Z\" fill=\"currentColor\"/><path d=\"M30 31 Q40 14 56 20 Q60 26 50 30 Q40 33 30 31Z\" fill=\"currentColor\" opacity=\".75\"/><path d=\"M6 30 l-3-5 M9 30 l1-6\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"1.8\"/>",
+"rhodo": "<path d=\"M4 26 Q14 14 24 24 T44 22 T60 20\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"4.5\"/>",
+"pleu": "<path d=\"M6 30 Q10 12 32 11 Q56 12 58 30 Q32 35 6 30Z\" fill=\"currentColor\"/><path d=\"M24 30 l5 6 M30 30 l2 7 M36 30 l-1 7 M42 30 l-4 6\" stroke=\"#fff\" stroke-width=\"1.6\" opacity=\".85\"/><path d=\"M8 21 l-3 -9 M14 21 l1 -9\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.6\"/>",
+"umbr": "<path d=\"M4 33 Q32 26 60 33 Q32 39 4 33Z\" fill=\"currentColor\"/><ellipse cx=\"32\" cy=\"22\" rx=\"20\" ry=\"8\" fill=\"currentColor\" opacity=\".7\"/><ellipse cx=\"32\" cy=\"21\" rx=\"12\" ry=\"4.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.3\" opacity=\".7\"/><ellipse cx=\"32\" cy=\"20\" rx=\"5\" ry=\"2\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.3\" opacity=\".7\"/>",
+"nudi": "<ellipse cx=\"31\" cy=\"25\" rx=\"26\" ry=\"10\" fill=\"currentColor\"/><path d=\"M9 17 l-3 -9 M15 17 l1 -9\" stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2.6\"/><g stroke=\"currentColor\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"2\"><path d=\"M48 18 l3-9\"/><path d=\"M48 18 l8-5\"/><path d=\"M48 18 l-3-9\"/><path d=\"M48 18 l9 1\"/><path d=\"M48 18 l-7-6\"/></g>"
+}
+}

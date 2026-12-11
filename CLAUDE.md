@@ -26,7 +26,7 @@ source .venv/bin/activate
 python manage.py runserver 127.0.0.1:8000
 python manage.py check
 python manage.py makemigrations --check --dry-run
-python manage.py test observations                      # ~1,000 tests
+python manage.py test observations                      # ~1,700 tests
 python manage.py test observations.test_genus_page      # one module
 node -e "new Function(require('fs').readFileSync('dist/app.js','utf8'))"   # app.js syntax check
 ```
@@ -61,6 +61,10 @@ node -e "new Function(require('fs').readFileSync('dist/app.js','utf8'))"   # app
    photo / video ratings and views (`MediaRating`, the six rating fields on `Sample`, `ratings.py`) are
    written separately on the Mac and on the live site and never transfer. The owner's own visits and logins are never
    counted (superusers, `ACTIVITY_EXCLUDED_USERNAMES`, the `exclude_analytics` cookie).
+10. **Backups:** the whole site folder is copied to the Google Drive folder `SeaSlugs.org.il` (`copy_to_drive`,
+   `_Copy SeaSlugs to Google Drive.command`). Once a month a scheduled task checks the copy with
+   `scripts/drive_backup_check.py` and updates the project's description files (`docs/SYSTEM.md` §8.1). Keep the
+   script's exclusions equal to `copy_to_drive`'s.
 
 ## Domain rules (details in `docs/SYSTEM.md` §6)
 

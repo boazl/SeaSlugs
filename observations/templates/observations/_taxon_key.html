@@ -1,0 +1,13 @@
+{# A dichotomous key (see taxon_keys.build_key): numbered couplets, each lead going on to a couplet or to taxa. #}
+<section class="species-section taxon-key" id="{{ key.anchor }}">
+    <h2>{{ key.title }}</h2>
+    <p class="key-help">{{ key.help }}</p>
+    <p class="key-legend"><span><span class="key-anatomy">✱</span> {{ key.anatomy }}</span> <span><span class="key-unverified">⚠</span> {{ key.unverified }}</span></p>
+    <ol class="key-couplets">
+        {% for c in key.couplets %}<li class="key-couplet" id="{{ c.anchor }}"><span class="key-n">{{ c.n }}</span><div>
+            {% for lead in c.leads %}<div class="key-lead"><span class="key-ab">{{ lead.label }}</span><span class="key-text">{{ lead.text }}</span>
+                <span class="key-go">{% if lead.target.jump %}<a class="key-jump" href="#{{ lead.target.anchor }}">{% if lang == 'en' %}→{% else %}←{% endif %} {{ lead.target.jump }}</a>{% else %}{% for t in lead.target.taxa %}{% if not forloop.first %} · {% endif %}{% if t.url %}<a class="key-taxon" href="{{ t.url }}" dir="ltr">{{ t.name }}</a>{% else %}<span class="key-taxon" dir="ltr">{{ t.name }}</span>{% endif %}{% endfor %}{% endif %}</span></div>{% endfor %}
+        </div></li>{% endfor %}
+    </ol>
+    {% if key.source %}<p class="key-source">{{ key.based_on }}: {{ key.source }}</p>{% endif %}
+</section>

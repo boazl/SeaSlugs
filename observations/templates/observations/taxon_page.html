@@ -77,6 +77,7 @@ gtag('config', 'G-CPGTC09P2P');</script>
         .species-share a{color:var(--accent);word-break:break-all}
         .species-share button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:13px;cursor:pointer}
     </style>
+    {% if taxon_key or taxon_tree %}{% include 'observations/_taxon_key_style.html' %}{% endif %}
 </head>
 
 <body>
@@ -127,6 +128,7 @@ gtag('config', 'G-CPGTC09P2P');</script>
             <p class="species-lead">{{ description|linebreaksbr }}</p>
         </section>
         {% endif %}
+        {% if taxon_tree %}{% include 'observations/_taxon_tree.html' with tree=taxon_tree %}{% endif %}
         {% include 'observations/_articles_section.html' %}
         {% if identification %}
         <section class="info-card">
@@ -134,6 +136,8 @@ gtag('config', 'G-CPGTC09P2P');</script>
             <p>{{ identification|linebreaksbr }}</p>
         </section>
         {% endif %}
+
+        {% if taxon_key %}{% include 'observations/_taxon_key.html' with key=taxon_key %}{% endif %}
 
         {% if children %}
         <section class="species-section">

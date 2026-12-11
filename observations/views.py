@@ -590,7 +590,44 @@ def _taxon_page(request, rank, obj, areas, children, parent, parent_url, trail=(
         # superfamily's page offers no "edit observation": saving it would change the whole order's page, not this one.
         'edit_url': None if below_order else taxon_edit_url(request, getattr(Sample.Kind, rank.upper()), obj),
         'taxon_admin_url': taxon_admin_url(request.user, obj),
+        **_taxon_keys_context(rank, obj, lang),
     })
+
+
+def _rows_with_pages(gallery):
+    """pks of the orders-table rows that have a public page, from one gallery list (order_row_areas' rule,
+    without rebuilding the gallery for every row)."""
+    bases = order_base_rows()
+    pks = set()
+    for row in TaxonOrder.objects.all():
+        mine = [a for a in gallery if a.taxon_order and a.taxon_order.name == row.name]
+        if row.rank == TaxonOrder.Rank.SUPERFAMILY:
+            mine = [a for a in mine if a.taxon_family and a.taxon_family.superfamily == row.superfamily]
+        elif not (bases.get(row.name) is not None and bases[row.name].pk == row.pk):
+            mine = [a for a in mine if a.taxon_order.pk == row.pk]
+        if mine:
+            pks.add(row.pk)
+    return pks
+
+
+def _taxon_keys_context(rank, obj, lang):
+    """The key to families on an order's own page, the key to genera on a family page, and the sea-slug tree
+    on the Nudibranchia page (taxon_keys.py; data in observations/data/taxon_keys.json)."""
+    from .taxon_keys import build_key, family_key_couplets, gallery_names, genus_key_couplets, order_tree
+    is_base_order = rank == 'order' and not obj.sub_order and not obj.superfamily
+    if not (is_base_order or rank == 'family'):
+        return {}
+    gallery = gallery_areas()
+    families, genera = gallery_names(gallery)
+    if rank == 'family':
+        return {'taxon_key': build_key(genus_key_couplets(obj.name), 'genus', genera, lang, 'key')}
+    context = {'taxon_key': build_key(family_key_couplets(obj.name), 'family', families, lang, 'key')}
+    if obj.name == 'Nudibranchia':
+        with_pages = _rows_with_pages(gallery)
+        suffix = '?lang=en' if lang == 'en' else ''
+        rows = {(r.name, r.sub_order, r.superfamily): r for r in TaxonOrder.objects.all()}
+        context['taxon_tree'] = order_tree(lang, rows, lambda r: reverse('order-page', args=[r.pk]) + suffix if r.pk in with_pages else '', families)
+    return context
 
 
 def _child_list(areas, attr, url_name, lang):

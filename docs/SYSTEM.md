@@ -176,8 +176,9 @@ observations/
   templates/observations/  page templates (base.html, species_page, genus_page, taxon_page, form,
                      list, trips, trips_manage, images, transfer, releases, db_replace,
                      article_files, articles, article_page, folder_import, home_text_edit …)
-  test_*.py, tests.py   ~1,000 tests (§14)
+  test_*.py, tests.py   ~1,700 tests (§14)
 scripts/publish.py   the reviewed publish script
+scripts/drive_backup_check.py   monthly check that the Google Drive copy equals the site folder (§8.1)
 *.command            macOS double-click launchers (publish, release manager, migrations, ref links)
 docs/                notes on removed taxon texts; this file
 ```
@@ -585,7 +586,7 @@ Counts are from the local DB on 2026-10-30. Table names are Django's defaults un
 | `/species/<slug>/` | Species-in-area page: hero video or photo, facts, all observations of that SpeciesArea, articles, note, share link. An extra observation's card ("תצפיות נוספות") opens its edit page for a visitor who may edit it (manager: any; owner: their own), with "צפייה בתמונה" / "צפייה בסרטון" links for the lightbox; for everyone else the card opens the photo or video on the page. |
 | `/genus/<name>/` | Genus page: description, identification text, identification file (preview of a chosen PDF page in a box; the box opens the PDF at that page; he/en file with fallback), species cards, sources.  Species cards are one per species like the gallery (`gallery_data.group_area_cards`): the Mediterranean card, else the one with the most observations, with an "N areas" button that opens the others (also on family / order pages). |
 | `/trip/<code>/` | Dive-trip page (`trip_page.py`, keyed by the permanent `DiveTrip.code`): the trip's collection observation -- video, photo, for managers the local / Google Drive copy and an edit button -- the trip's place, date, description and articles, then one card per species observed on the trip (a species is observed at most once per trip, so no count), each linking to that observation on its species page (`#obs-<pk>`). 404 without a published collection observation that the gallery shows. The gallery's collection card and the trips page's video card open it; listed in the sitemap. |
-| `/family/<name>/`, `/order/<pk>/` | Taxon pages (template `taxon_page.html`). An order's base-row page holds the whole order. Old Nudibranchia group pages `/order/14,16,17` → 301. |
+| `/family/<name>/`, `/order/<pk>/` | Taxon pages (template `taxon_page.html`). An order's base-row page holds the whole order. Old Nudibranchia group pages `/order/14,16,17` → 301. An order's own page shows a dichotomous key to its families, a family page a key to its genera, and the Nudibranchia page the sea-slug tree (every order, then Doridina / Cladobranchia with their superfamilies and icons) -- `taxon_keys.py`, data `observations/data/taxon_keys.json`. A name in a key or the tree links only to a page that exists. ✱ = the split rests on internal anatomy, ⚠ = not yet confirmed in the literature. |
 | `/genus/<name>/identification/[<lang>/]`, `…/<lang>/preview.jpg` | Identification file stream and its page preview |
 | `/articles/`, `/articles/<slug>/`, `/articles/<slug>/<lang>.pdf` and `.jpg` | Article library |
 | `/observations/` | Members' listing (filters, sort). Owners also see their pending observations; managers see everything. |
@@ -985,6 +986,32 @@ never serves `MEDIA_ROOT` directly.** Every file goes through a view that checks
 - **Tests** use a throw-away `MEDIA_ROOT` (set in settings when `argv[1]=='test'`). Never let tests write
   into `media/`.
 
+### 8.1 Backups and the monthly Google Drive copy (`scripts/drive_backup_check.py`, `test_drive_backup_check.py`)
+
+- **Where the site is kept.** Code: GitHub (`boazl/SeaSlugs`). Live data: Render's disk (`/var/data`), with a
+  verified backup before each deploy (§2). Mac: the site folder, its `backups/` and a full copy of the folder in
+  Google Drive, folder `SeaSlugs.org.il` in "My Drive"
+  (`~/Library/CloudStorage/GoogleDrive-boaz.liebes@mail.huji.ac.il/האחסון שלי/SeaSlugs.org.il`).
+- **What the Drive copy holds.** Everything in the site folder except `.venv`, `.git` (in GitHub), `__pycache__`,
+  `*.pyc`, `.DS_Store`, the copy record, and the secrets `.env` / `.secret_key` (these two are in no backup).
+  `db.sqlite3` is a verified online backup. `Videos/` holds the observations' video files (§8, `copy_to_drive`).
+  Documents kept by hand at the top of the Drive folder (invoices, the project document) are left alone.
+- **Monthly check.** On the 1st of every month, a Claude scheduled task (on the Mac through the desktop app) runs
+  `python3 scripts/drive_backup_check.py <site> <drive> --apply`. The script uses only the standard library,
+  needs no Django and uses the same exclusions as `copy_to_drive` (the test enforces this). It reports and copies
+  every missing file and every file that differs (size, or time beyond 2 s), with times kept so a later
+  `copy_to_drive` skips them. It writes each file under a temporary name and renames it over the old copy, because
+  Drive refuses to rewrite an online-only file in place (errno 35). A file Drive still refuses is reported and left
+  for the next run. It writes a fresh verified DB backup when the Mac DB is newer, and lists the leftovers:
+  files in Drive's site sub-folders that the site no longer has. The task removes leftovers (`--delete`) only after
+  the owner approves. The same run updates the project's description files in the claude.ai project
+  ("SeaSlugs.org.il": `claude/CLAUDE.md`, and this file split in three parts `claude/SYSTEM.md`,
+  `claude/SYSTEM-part2.md`, `claude/SYSTEM-part3.md`) from `CLAUDE.md` and this file. Videos are copied only
+  by `_Copy SeaSlugs to Google Drive.command`.
+- **By hand at any time:** `_Copy SeaSlugs to Google Drive.command` (site + videos) or the script above.
+- **The live site's own data** (rule 9 data, members' uploads made on the live site) is not in the Drive copy until it
+  is transferred to the Mac. For a full copy of the live data, download the ZIP from `/admin/releases/` on the live site.
+
 ## 9. Management tools
 
 ### 9.1 Django admin (`/admin/`, staff)
@@ -1198,7 +1225,7 @@ make all text go through `|t:lang`, and add an English translation.
 
 ## 14. Tests
 
-Run everything: `python manage.py test observations` (about 1,000 tests, 1–3 minutes). Single module:
+Run everything: `python manage.py test observations` (about 1,700 tests, 2–4 minutes). Single module:
 `python manage.py test observations.test_genus_page`.
 
 - Settings switch tests to a temporary `MEDIA_ROOT` and plain static storage.
@@ -1239,6 +1266,7 @@ Catalogue of test modules (test count) and what each guards:
 | `test_species_redirects` | 20 | Historical 301 redirects |
 | `test_species_admin` | 17 | Editable species changelist |
 | `test_order_page_whole_order` | 17 | Order page holds the whole order; back-to-gallery `?up=` links |
+| `test_taxon_keys` | 11 | Keys to families / genera and the sea-slug tree on the taxon pages; links only to existing pages; one language per page; data-file consistency; migration 0154 (WoRMS renames Acochlidiacea → Acochlidiimorpha and Rhodopemorpha → Mesoneura, Hebrew names, texts filled only where blank) |
 | `test_folder_import` | 16 | Folder import |
 | `test_folder_import_photographer` | 10 | Folder import: new observations under the trip's photographer (owner / code letter / site owner / chosen), the trip's collection observation with a chosen imported photo, one collection per trip |
 | `test_photo_credit` | 11 | Photographer tracking (credit / white / green frame, server cards and catalog viewer, app.js photoCredit) and the photographer filter's species / collections / exclusive boxes |
@@ -1289,6 +1317,7 @@ Catalogue of test modules (test count) and what each guards:
 | `test_trip_picker_tools` | 3 | The import tools pick the trip like the observation form (filters, labels, add-trip link, no library trips) |
 | `test_video_import` | 13 | Video import: matching and guesses, required YouTube link, save/create/copy to Drive, all-or-nothing, duplicates; an observation whose recorded file is gone from the folder (renamed species) is matched by name again |
 | `test_backup_retention` | 4 | Automatic backups pruned: 7 days, at least the newest 5, hand-made ones kept; releases page summary |
+| `test_drive_backup_check` | 8 | Monthly Drive check: missing/different/leftover files, same exclusions as `copy_to_drive`, copy keeps times through a temporary name, a refused file (errno 35) reported without stopping, verified DB backup, leftovers removed only with `--delete` |
 | `test_drive_video_matching` | 4 | Local-videos trip list (trips with a video, not empty trips); drive-videos page matches unnamed video observations, then the scan finds their copies |
 | `test_drive_video_ids` | 6 | Drive id rescan: same/update/clear/waiting/missing, page and command save, nothing without the Drive folder |
 | `test_video_check` | 12 | YouTube video check: status mapping, scan lists only problems, remove link / delete / update rules |
