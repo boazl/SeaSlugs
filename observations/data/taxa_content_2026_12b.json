@@ -1,0 +1,233 @@
+[
+ {
+  "name": "Nudibranchia",
+  "sub_order": "Doridina",
+  "superfamily": "",
+  "description_he": "חשופיות הזר הן אחת משתי השושלות של החשופיות. יש להן מעטפת גב רחבה, זוג מחושי ריח (רינופורים) וזר של זימים נוצתיים סביב פי הטבעת על אחורי הגב; אצל Phyllidiidae ו־Corambidae הזימים מתחת לשולי המעטפת. רובן ניזונות מספוגים, טחבנים או אצטלנים.",
+  "description_en": "Dorids are one of the two lineages of nudibranchs. They have a broad mantle, a pair of rhinophores and a wreath of feathery gills around the anus on the rear of the back; in Phyllidiidae and Corambidae the gills lie under the mantle edge. Most feed on sponges, bryozoans or ascidians."
+ },
+ {
+  "name": "Nudibranchia",
+  "sub_order": "Cladobranchia",
+  "superfamily": "",
+  "description_he": "חשופיות האונות הן השושלת השנייה של החשופיות. בלוטת העיכול שלהן מסתעפת אל זיזי הגב – צרטות, זיזים מסועפים או ציציות זימים – ופי הטבעת בצד הגוף. רבות מהן אוגרות בקצות הצרטות תאים צורבים מהטרף, בעיקר הידרואידים, אלמוגים רכים ושושנות ים.",
+  "description_en": "Cladobranchs are the second lineage of nudibranchs. Their digestive gland branches into the dorsal appendages – cerata, branched processes or gill tufts – and the anus is on the side of the body. Many keep stinging cells from their prey, mainly hydroids, soft corals and sea anemones, at the tips of the cerata."
+ },
+ {
+  "name": "Nudibranchia",
+  "sub_order": "Doridina",
+  "superfamily": "Chromodoridoidea",
+  "description_he": "על־משפחה של חשופיות זר שהזימים שלהן נסוגים לכיס, ובה המשפחה הגדולה של חינניות הים בהודו־פסיפי, Chromodorididae. רובן בעלות גב חלק וצבעים עזים, וניזונות מספוגים.",
+  "description_en": "A superfamily of dorids whose gills retract into a pocket, including the largest Indo-Pacific sea-slug family, Chromodorididae. Most have a smooth back and bright colours, and feed on sponges."
+ },
+ {
+  "name": "Nudibranchia",
+  "sub_order": "Doridina",
+  "superfamily": "Doridoidea",
+  "description_he": "חשופיות זר עם מעטפת קשיחה המכוסה פקעות או קריופילידיה וזימים הנסוגים לכיס (Discodorididae, Dorididae). הן ניזונות מספוגים, ורבות מוסוות היטב עליהם.",
+  "description_en": "Dorids with a rigid mantle covered with tubercles or caryophyllidia and gills that retract into a pocket (Discodorididae, Dorididae). They feed on sponges, and many are well camouflaged on them."
+ },
+ {
+  "name": "Nudibranchia",
+  "sub_order": "Doridina",
+  "superfamily": "Onchidoridoidea",
+  "description_he": "חשופיות זר קטנות, רובן בעלות פטמות או זיזים על הגב והזימים בדרך כלל אינם נסוגים לכיס (Goniodorididae, Onchidorididae, Aegiridae). רובן ניזונות מטחבנים, מאצטלנים או מספוגים גיריים.",
+  "description_en": "Small dorids, most with papillae or appendages on the back and gills that usually do not retract into a pocket (Goniodorididae, Onchidorididae, Aegiridae). Most feed on bryozoans, ascidians or calcareous sponges."
+ },
+ {
+  "name": "Nudibranchia",
+  "sub_order": "Doridina",
+  "superfamily": "Polyceroidea",
+  "description_he": "חשופיות זר שהזימים שלהן אינם נסוגים, לרוב עם שורת זיזים לאורך קצה הראש וזיזים ליד הזימים (Polyceridae). חלקן טורפות אצטלנים (Nembrotha) או חשופיות אחרות (Gymnodoris).",
+  "description_en": "Dorids with non-retractile gills, usually with velar tentacles along the front of the head and appendages beside the gills (Polyceridae). Some prey on ascidians (Nembrotha) or other nudibranchs (Gymnodoris)."
+ },
+ {
+  "name": "Nudibranchia",
+  "sub_order": "Doridina",
+  "superfamily": "Phyllidioidea",
+  "description_he": "חשופיות זר חסרות שיננית, הניזונות ממציצה של ספוגים (Phyllidiidae, Dendrodorididae). רבות מהן אוגרות או מייצרות חומרי הגנה רעילים.",
+  "description_en": "Dorids without a radula that feed by sucking sponges (Phyllidiidae, Dendrodorididae). Many store or make toxic defensive compounds."
+ },
+ {
+  "name": "Nudibranchia",
+  "sub_order": "Doridina",
+  "superfamily": "Bathydoridoidea",
+  "description_he": "חשופיות זר גדולות ממים עמוקים, הנחשבות לשושלת קדומה בתוך חשופיות הזר (Bathydoris).",
+  "description_en": "Large dorids from deep water, regarded as an early lineage within the dorids (Bathydoris)."
+ },
+ {
+  "name": "Nudibranchia",
+  "sub_order": "",
+  "superfamily": "Doridoxoidea",
+  "description_he": "על־משפחה קטנה ונדירה ממים קרים, עם זים משני בצד ימין מתחת למעטפת. מיקומה בעץ החשופיות שנוי במחלוקת (Doridoxa).",
+  "description_en": "A small, rare cold-water superfamily with a secondary gill on the right side under the mantle. Its place in the nudibranch tree is disputed (Doridoxa)."
+ },
+ {
+  "name": "Nudibranchia",
+  "sub_order": "Cladobranchia",
+  "superfamily": "Fionoidea",
+  "description_he": "חשופיות אונות קטנות, לרוב עם צרטות בשורות ושקי צריבה בקצותיהן, הניזונות בעיקר מהידרואידים (Flabellinidae, Trinchesiidae, Eubranchidae). מחקרים מולקולריים חילקו אותן לכ־20 משפחות.",
+  "description_en": "Small aeolids, usually with cerata in rows and stinging sacs at their tips, feeding mainly on hydroids (Flabellinidae, Trinchesiidae, Eubranchidae). Molecular studies have divided them into about 20 families."
+ },
+ {
+  "name": "Nudibranchia",
+  "sub_order": "Cladobranchia",
+  "superfamily": "Aeolidioidea",
+  "description_he": "חשופיות אונות שרבות מהן גדולות יחסית, עם צרטות רבות; ניזונות מהידרואידים, משושנות ים ומאלמוגים רכים (Facelinidae, Aeolidiidae, Myrrhinidae, Glaucidae). רבות אוגרות אצות סימביוטיות מהטרף.",
+  "description_en": "Aeolids, many relatively large, with numerous cerata; they feed on hydroids, sea anemones and soft corals (Facelinidae, Aeolidiidae, Myrrhinidae, Glaucidae). Many keep symbiotic algae from their prey."
+ },
+ {
+  "name": "Nudibranchia",
+  "sub_order": "Cladobranchia",
+  "superfamily": "Embletonioidea",
+  "description_he": "על־משפחה של סוג אחד של חשופיות זעירות, בלי נדני מחושים ובלי מחושי פה אבל עם פרגוד פה דו־אוני; לאחרונה שויכה לחשופיות האונות (Embletonia).",
+  "description_en": "A one-genus superfamily of minute nudibranchs, without rhinophoral sheaths or oral tentacles but with a bilobed oral veil; recently placed among the aeolids (Embletonia)."
+ },
+ {
+  "name": "Nudibranchia",
+  "sub_order": "Cladobranchia",
+  "superfamily": "Dendronotoidea",
+  "description_he": "חשופיות עם זיזי גב מסועפים או צרטות מורכבות, לרוב עם מחושים בתוך נדנים. מגוונות מאוד: מ־Doto הזעירות על הידרואידים ועד Melibe בעלות ברדס הפה (Dotidae, Tethydidae, Bornellidae, Dendronotidae).",
+  "description_en": "Nudibranchs with branched dorsal appendages or complex cerata, usually with rhinophores in sheaths. Very varied: from tiny Doto on hydroids to Melibe with its oral hood (Dotidae, Tethydidae, Bornellidae, Dendronotidae)."
+ },
+ {
+  "name": "Nudibranchia",
+  "sub_order": "Cladobranchia",
+  "superfamily": "Tritonioidea",
+  "description_he": "חשופיות עם ציציות זימים מסועפות לאורך שולי הגב ומחושים בנדנים עם כתר פטמות. הן טורפות מתמחות של אלמוגים רכים, גורגוניות ונוצות ים (Tritoniidae).",
+  "description_en": "Nudibranchs with branched gill tufts along the edge of the back and rhinophores in sheaths with a crown of papillae. They are specialised predators of soft corals, gorgonians and sea pens (Tritoniidae)."
+ },
+ {
+  "name": "Nudibranchia",
+  "sub_order": "Cladobranchia",
+  "superfamily": "Arminoidea",
+  "description_he": "חשופיות עם רכסי אורך על הגב ועלי נשימה בין המעטפת לרגל, החיות על קרקעית חולית ונוגסות באלמוגים רכים ובנוצות ים (Arminidae).",
+  "description_en": "Nudibranchs with longitudinal ridges on the back and respiratory leaves between the mantle and the foot, living on sand and biting soft corals and sea pens (Arminidae)."
+ },
+ {
+  "name": "Nudibranchia",
+  "sub_order": "Cladobranchia",
+  "superfamily": "Proctonotoidea",
+  "description_he": "חשופיות שהצרטות שלהן מכסות את כל הגב, גם לפני המחושים; לרבות איבר חישה מסועף (קרונקל) בין המחושים. ניזונות בעיקר מטחבנים (Janolidae, Madrellidae, Proctonotidae).",
+  "description_en": "Nudibranchs whose cerata cover the whole back, also in front of the rhinophores; many have a branched sensory organ (caruncle) between the rhinophores. They feed mainly on bryozoans (Janolidae, Madrellidae, Proctonotidae)."
+ },
+ {
+  "name": "Nudibranchia",
+  "sub_order": "Cladobranchia",
+  "superfamily": "Heterodoridoidea",
+  "description_he": "חשופיות שמבחוץ דומות לחשופיות זר אבל שייכות לחשופיות האונות: גוף שטוח, בלי זימים חיצוניים. Doridomorpha מוסווית על האלמוגים שהיא אוכלת (Doridomorphidae, Heterodorididae).",
+  "description_en": "Nudibranchs that look like dorids but belong to the cladobranchs: a flat body without external gills. Doridomorpha is camouflaged on the corals it eats (Doridomorphidae, Heterodorididae)."
+ },
+ {
+  "name": "Acteonoidea",
+  "sub_order": "",
+  "superfamily": "Acteonoidea",
+  "description_he": "חלזונות בעלי קונכייה חיצונית מפותחת ומגן ראש, הטורפים תולעים רב־זיפיות (Acteonidae, Aplustridae).",
+  "description_en": "Snails with a well-developed external shell and a headshield that prey on polychaete worms (Acteonidae, Aplustridae)."
+ },
+ {
+  "name": "Cephalaspidea",
+  "sub_order": "",
+  "superfamily": "Bulloidea",
+  "description_he": "חלזונות בועה בעלי קונכייה חיצונית שהחיה יכולה להיסוג לתוכה, החיים בקרקע רכה (Bullidae, Retusidae, Tornatinidae, Rhizoridae).",
+  "description_en": "Bubble snails with an external shell into which the animal can withdraw, living in soft sediment (Bullidae, Retusidae, Tornatinidae, Rhizoridae)."
+ },
+ {
+  "name": "Cephalaspidea",
+  "sub_order": "",
+  "superfamily": "Cylichnoidea",
+  "description_he": "חלזונות מגן ראש קטנים בעלי קונכייה חיצונית, לרוב לבנה, החיים בחול ובבוץ, רבים במים עמוקים (Cylichnidae, Diaphanidae, Mnestiidae).",
+  "description_en": "Small headshield snails with an external, usually white shell, living in sand and mud, many in deep water (Cylichnidae, Diaphanidae, Mnestiidae)."
+ },
+ {
+  "name": "Cephalaspidea",
+  "sub_order": "",
+  "superfamily": "Haminoeoidea",
+  "description_he": "חלזונות בועה צמחוניים בעלי קונכייה דקה המכוסה בחלקה בכנפיים, עם לוחות קורקבן לגריסת אצות (Haminoeidae).",
+  "description_en": "Herbivorous bubble snails with a thin shell partly covered by the parapodia, with gizzard plates to shred algae (Haminoeidae)."
+ },
+ {
+  "name": "Cephalaspidea",
+  "sub_order": "",
+  "superfamily": "Newnesioidea",
+  "description_he": "על־משפחה קטנה של חלזונות מגן ראש מהאנטארקטיקה (Newnesiidae).",
+  "description_en": "A small superfamily of Antarctic headshield snails (Newnesiidae)."
+ },
+ {
+  "name": "Cephalaspidea",
+  "sub_order": "",
+  "superfamily": "Philinoidea",
+  "description_he": "חלזונות מגן ראש שהקונכייה שלהם פנימית או חסרה, ובהם טורפים מהירים (Aglajidae), שוחים (Gastropteridae) וחופרים בחול (Philinidae).",
+  "description_en": "Headshield slugs with an internal or no shell, including fast predators (Aglajidae), swimmers (Gastropteridae) and sand burrowers (Philinidae)."
+ },
+ {
+  "name": "Aplysiida",
+  "sub_order": "",
+  "superfamily": "Akeroidea",
+  "description_he": "ארנבי ים קדומים בעלי מגן ראש וקונכייה חיצונית דקה, החופרים בבוץ ושוחים בהנפת הכנפיים (Akeridae).",
+  "description_en": "Primitive sea hares with a headshield and a thin external shell that burrow in mud and swim by flapping the parapodia (Akeridae)."
+ },
+ {
+  "name": "Aplysiida",
+  "sub_order": "",
+  "superfamily": "Aplysioidea",
+  "description_he": "ארנבי הים: צמחונים גדולים בעלי קונכייה פנימית או חסרה, מחושים דמויי אוזן ודיו סגול (Aplysiidae).",
+  "description_en": "The sea hares: large herbivores with an internal or no shell, ear-like rhinophores and purple ink (Aplysiidae)."
+ },
+ {
+  "name": "Sacoglossa",
+  "sub_order": "",
+  "superfamily": "Oxynooidea",
+  "description_he": "עלעליות בעלות קונכייה חיצונית: חד־קונכיות (Oxynoidae, Volvatellidae, Cylindrobullidae) ודו־קונכיות (Juliidae). רובן קשורות לאצות Caulerpa.",
+  "description_en": "Shelled sacoglossans: single-shelled (Oxynoidae, Volvatellidae, Cylindrobullidae) and bivalved (Juliidae). Most are associated with Caulerpa algae."
+ },
+ {
+  "name": "Sacoglossa",
+  "sub_order": "",
+  "superfamily": "Plakobranchoidea",
+  "description_he": "עלעליות ללא קונכייה: בעלות כנפיים (Plakobranchidae) ובעלות צרטות (Limapontiidae, Hermaeidae, Caliphyllidae, Costasiellidae). רבות שומרות כלורופלסטים פעילים מהאצות שהן אוכלות.",
+  "description_en": "Shell-less sacoglossans: with parapodia (Plakobranchidae) or with cerata (Limapontiidae, Hermaeidae, Caliphyllidae, Costasiellidae). Many keep working chloroplasts from the algae they eat."
+ },
+ {
+  "name": "Pteropoda",
+  "sub_order": "",
+  "superfamily": "Cavolinioidea",
+  "description_he": "פרפרי ים בעלי קונכייה גירית – חרוטית, דמוית מחט או נפוחה (Cavoliniidae, Creseidae, Cliidae, Cuvierinidae).",
+  "description_en": "Sea butterflies with a calcareous shell – conical, needle-like or inflated (Cavoliniidae, Creseidae, Cliidae, Cuvierinidae)."
+ },
+ {
+  "name": "Pteropoda",
+  "sub_order": "",
+  "superfamily": "Cymbulioidea",
+  "description_he": "פרפרי ים גדולים ושקופים עם קונכייה ג'לטינית רכה או בלי קונכייה (Cymbuliidae).",
+  "description_en": "Large transparent sea butterflies with a soft gelatinous shell or none (Cymbuliidae)."
+ },
+ {
+  "name": "Runcinida",
+  "sub_order": "",
+  "superfamily": "Runcinoidea",
+  "description_he": "חינניות מקצוע: חינניות זעירות, כנראה צמחוניות, באזור הגאות והשפל ובמים רדודים (Runcinidae, Ilbiidae).",
+  "description_en": "Runcinids: minute, probably herbivorous slugs of the intertidal and shallow water (Runcinidae, Ilbiidae)."
+ },
+ {
+  "name": "Acochlidiimorpha",
+  "sub_order": "",
+  "superfamily": "Acochlidioidea",
+  "description_he": "חינניות זעירות וחסרות קונכייה החיות בין גרגרי החול, ובהן משפחות שעברו למים מליחים ומתוקים (Pseudunelidae, Strubelliidae).",
+  "description_en": "Minute shell-less slugs living between sand grains, including families that moved into brackish and fresh water (Pseudunelidae, Strubelliidae)."
+ },
+ {
+  "name": "Pleurobranchida",
+  "sub_order": "",
+  "superfamily": "Pleurobranchoidea",
+  "description_he": "ימני הזים: חלזונות רכי גוף עם זים יחיד בצד ימין, רבים פעילים בלילה ומפרישים חומצה להגנה (Pleurobranchidae, Pleurobranchaeidae).",
+  "description_en": "The side-gilled slugs: soft-bodied, with a single gill on the right side; many are nocturnal and secrete acid for defence (Pleurobranchidae, Pleurobranchaeidae)."
+ },
+ {
+  "name": "Umbraculida",
+  "sub_order": "",
+  "superfamily": "Umbraculoidea",
+  "description_he": "חלזונות מטרייה בעלי קונכייה חיצונית שטוחה או חרוטית ומחושים מגולגלים, הניזונים מספוגים (Umbraculidae, Tylodinidae).",
+  "description_en": "Umbrella slugs with a flat or conical external shell and rolled rhinophores, feeding on sponges (Umbraculidae, Tylodinidae)."
+ }
+]

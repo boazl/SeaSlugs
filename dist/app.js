@@ -1458,38 +1458,19 @@ function buildTaxonCard(level, key, members, index, others) {
     badge.textContent = memberTally.compact;
     badge.setAttribute('aria-hidden', 'true');
     wrap.append(img, badge);
-    const info = document.createElement('span');
-    info.className = 'card-info';
-    const h3 = document.createElement('h3');
-    h3.className = 'hebrew';
-    h3.textContent = label;
-    const meta = document.createElement('span');
-    meta.className = 'card-meta';
-    const rank = document.createElement('span');
-    const rankText = others ? (language === 'he' ? 'ללא ' + rankName(level) : 'No ' + rankName(level).toLowerCase()) : rankName(level);
-    rank.textContent = rankText + ' · ' + countText(speciesIn(members));
-    meta.append(rank);
-    info.append(h3, meta);
-    button.append(wrap, info);
+    button.append(wrap);
+    // The picture opens the taxon in the gallery (one rank down); the name opens the taxon's own page.
     button.addEventListener('click', () => {
-        // A genus opens its own page (description, identification, its species with their details) --
-        // a fuller view than the gallery's species cards of that genus.
-        if (level === 'genus' && !others && href) {
-            saveGalleryView(); keepScrollInHistory();
-            window.location.href = genusPageHref(href, key, members);
-            return;
-        }
         if (others && state.drill) state.drill = { ...state.drill, blanks: [...(state.drill.blanks || []), level] };
         else if (others) state.drill = { level: 'order', id: members[0].order || '', blanks: [level] };
         else state.drill = { level, id: String(key) };
-        setLevel(nextLevel(level, members));
+        setLevel(level === 'genus' ? 'species' : nextLevel(level, members));
         render();
         document.querySelector('#resultCount').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     article.append(button);
-    // The taxon's own page, as a separate link (a link can't sit inside the drill button).
-    // Every rank has its own page: family / genus by name, order / sub-order / superfamily by the id of their
-    // row in the orders table (an order's page is that of its base row, see order_pages).
+    // The taxon's own page. Every rank has its own page: family / genus by name, order / sub-order / superfamily
+    // by the id of their row in the orders table (an order's page is that of its base row, see order_pages).
     let href = '';
     if (others) href = '';
     else if ((level === 'family' || level === 'genus') && entry.name) href = `/${level}/${encodeURIComponent(entry.name)}/`;
@@ -1503,13 +1484,29 @@ function buildTaxonCard(level, key, members, index, others) {
             if (groups.size === 1) href = `/order/${[...groups][0]}/`;
         }
     }
+    const info = document.createElement('span');
+    info.className = 'card-info';
+    const h3 = document.createElement('h3');
+    h3.className = 'hebrew';
     if (href) {
-        const page = document.createElement('a');
-        page.className = 'taxon-card-page';
-        page.href = level === 'genus' ? genusPageHref(href, key, members) : href + (language === 'en' ? '?lang=en' : '');
-        page.textContent = language === 'he' ? 'לדף ↗' : 'Page ↗';
-        article.append(page);
+        const name = document.createElement('a');
+        name.className = 'taxon-card-name';
+        name.href = level === 'genus' ? genusPageHref(href, key, members) : href + (language === 'en' ? '?lang=en' : '');
+        name.textContent = label;
+        name.title = language === 'he' ? 'לדף של ' + label : 'Open the page of ' + label;
+        name.addEventListener('click', () => { saveGalleryView(); keepScrollInHistory(); });
+        h3.append(name);
+    } else {
+        h3.textContent = label;
     }
+    const meta = document.createElement('span');
+    meta.className = 'card-meta';
+    const rank = document.createElement('span');
+    const rankText = others ? (language === 'he' ? 'ללא ' + rankName(level) : 'No ' + rankName(level).toLowerCase()) : rankName(level);
+    rank.textContent = rankText + ' · ' + countText(speciesIn(members));
+    meta.append(rank);
+    info.append(h3, meta);
+    article.append(info);
     return article;
 }
 // The genus page of a genus card. In a filtered view (a dive trip, region, site, photographer, year, area,

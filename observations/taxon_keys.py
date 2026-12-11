@@ -134,6 +134,22 @@ def _icon(code):
     return mark_safe(data()['icons'].get(code, ''))
 
 
+def orders_panel(lang, order_rows, row_url, current):
+    """The row of all sea-slug orders shown on every order's own page: icon, name, Latin name and a short line.
+    A card links to its order's page only when that page exists (the order is in the gallery); the current
+    order is marked and not linked."""
+    he = lang != 'en'
+    cards = []
+    for o in data()['orders']:
+        row = order_rows.get((o['lat'], '', ''))
+        name = ((row.name_he if he else row.name_en) if row is not None else '') or (o['he'] if he else o['en'])
+        is_current = current in (o['lat'], o.get('old'))
+        cards.append({'code': o['k'], 'latin': o['lat'], 'name': name, 'line': o['sh']['he' if he else 'en'],
+                      'icon': _icon(o['k']), 'current': is_current,
+                      'url': '' if is_current or row is None else row_url(row)})
+    return {'title': ui('tree_orders', lang), 'orders': cards}
+
+
 def order_tree(lang, order_rows, row_url, family_pages=()):
     """The sea-slug tree for the Nudibranchia page: the orders' row, then Doridina and Cladobranchia with their
     superfamilies, then "Others". `order_rows` maps (name, sub_order, superfamily) to a TaxonOrder row and
@@ -148,13 +164,6 @@ def order_tree(lang, order_rows, row_url, family_pages=()):
         if row is None:
             return fallback
         return (row.name_he if he else row.name_en) or fallback
-
-    orders = []
-    for o in data()['orders']:
-        row = order_rows.get((o['lat'], '', ''))
-        orders.append({'code': o['k'], 'latin': o['lat'], 'name': label(row, o['he'] if he else o['en']),
-                       'line': o['sh']['he' if he else 'en'], 'icon': _icon(o['k']), 'url': row_link(o['lat']),
-                       'current': o['k'] == 'nudi'})
 
     def groups(rows, sub_order):
         out = []
@@ -177,8 +186,7 @@ def order_tree(lang, order_rows, row_url, family_pages=()):
         others.append({'latin': latin, 'name': name_he if he else name_en, 'examples': examples, 'icon': _icon(icon),
                        'url': url, 'count': ui('family_1', lang)})
     return {
-        'title': ui('tree', lang), 'orders_title': ui('tree_orders', lang), 'others_title': ui('others', lang),
-        'orders': orders,
+        'title': ui('tree', lang), 'others_title': ui('others', lang),
         'root': {'name': label(base, 'חשופיות' if he else 'Nudibranchs'), 'icon': _icon('nudi')},
         'lineages': [
             {'latin': 'Doridina', 'name': label(doridina, 'חשופיות זר' if he else 'Dorid nudibranchs'),

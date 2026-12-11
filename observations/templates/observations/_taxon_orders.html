@@ -1,0 +1,10 @@
+{# The row of all sea-slug orders on every order's own page (see taxon_keys.orders_panel). A card is a link,
+   and reacts to the pointer, only when its order has a gallery page; the current order is marked. #}
+<section class="species-section taxon-orders">
+    <h2>{{ panel.title }}</h2>
+    <div class="tree-orders">
+        {% for o in panel.orders %}{% if o.url %}<a class="tree-order is-link" href="{{ o.url }}">{% else %}<div class="tree-order{% if o.current %} is-current{% endif %}"{% if o.current %} aria-current="page"{% endif %}>{% endif %}
+            <svg viewBox="0 0 64 40" aria-hidden="true">{{ o.icon }}</svg><b>{{ o.name }}</b><span class="tree-latin" dir="ltr">{{ o.latin }}</span><small>{{ o.line }}</small>
+        {% if o.url %}</a>{% else %}</div>{% endif %}{% endfor %}
+    </div>
+</section>

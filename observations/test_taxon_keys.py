@@ -3,7 +3,9 @@
 Rules:
   * An order's own page shows its key to families; a sub-order's or superfamily's page shows none.
   * A family page shows its key to genera when the family has more than one genus.
-  * The Nudibranchia page shows the tree: every order, then Doridina and Cladobranchia with their superfamilies.
+  * Every order's own page shows the panel of all orders; a card links (and reacts to the pointer) only when its
+    order has a gallery page, and the current order is marked, not linked.
+  * The Nudibranchia page also shows the tree: Doridina and Cladobranchia with their superfamilies.
   * A taxon name in a key or the tree links to its page only when that page exists; otherwise it is plain text.
   * Every page shows one language: Hebrew by default, English with ?lang=en.
   * The data file is consistent: every jump goes to a couplet of the same key, and no taxon ends two leads.
@@ -93,7 +95,7 @@ class TaxonKeyPageTests(TestCase):
 
     def test_the_nudibranchia_page_shows_the_tree(self):
         html = self.html(reverse('order-page', args=[self.nudi.pk]))
-        self.assertIn('class="species-section taxon-tree"', html)
+        self.assertIn('class="taxon-tree"', html)
         self.assertIn('Doridina', html)
         self.assertIn('Cladobranchia', html)
         self.assertIn(f'href="{reverse("order-page", args=[self.saco.pk])}"', html)   # another order with a page
@@ -101,7 +103,18 @@ class TaxonKeyPageTests(TestCase):
 
     def test_other_orders_have_no_tree(self):
         html = self.html(reverse('order-page', args=[self.saco.pk]))
-        self.assertFalse('class="species-section taxon-tree"' in html)
+        self.assertFalse('class="taxon-tree"' in html)
+
+    def test_every_order_page_shows_the_orders_panel(self):
+        TaxonOrder.objects.create(name='Pteropoda', name_he='חינניות המצולה')     # no gallery species: no page
+        html = self.html(reverse('order-page', args=[self.saco.pk]))
+        self.assertIn('class="species-section taxon-orders"', html)
+        self.assertIn(f'class="tree-order is-link" href="{reverse("order-page", args=[self.nudi.pk])}"', html)
+        self.assertIn('aria-current="page"', html)                                   # Sacoglossa, marked
+        self.assertNotIn(f'href="{reverse("order-page", args=[self.saco.pk])}"', html.split('taxon-orders')[1].split('</section>')[0])
+        pteropoda = TaxonOrder.objects.get(name='Pteropoda')
+        self.assertNotIn(f'href="{reverse("order-page", args=[pteropoda.pk])}"', html)
+        self.assertIn('חינניות המצולה', html)
         self.assertIn('מגדיר למשפחות', html)
 
     def test_a_superfamily_page_has_no_key(self):

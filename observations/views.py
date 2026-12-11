@@ -316,6 +316,8 @@ def species_page(request, slug):
         'main_sample': main_sample, 'other_samples': other_samples, 'other_areas': other_areas,
         'info': info, 'size_short': size_short, 'depth_short': depth_short, 'sources': sources,
         'image_url': image_url, 'video_id': video_id, 'thumbnail': thumbnail,
+        # ?play (e.g. a link shared on Facebook): the main video starts by itself. Browsers allow that only muted.
+        'autoplay': 'play' in request.GET and bool(video_id),
         'taxon_order': order_obj, 'taxon_family': family_obj, 'taxon_genus': genus_obj,
         'gallery_url': gallery_up_url('genus', genus_obj.pk) if genus_obj else gallery_up_url('family', family_obj.pk) if family_obj
                        else gallery_up_url('order', area.species.order or ''),
@@ -611,9 +613,9 @@ def _rows_with_pages(gallery):
 
 
 def _taxon_keys_context(rank, obj, lang):
-    """The key to families on an order's own page, the key to genera on a family page, and the sea-slug tree
-    on the Nudibranchia page (taxon_keys.py; data in observations/data/taxon_keys.json)."""
-    from .taxon_keys import build_key, family_key_couplets, gallery_names, genus_key_couplets, order_tree
+    """The key to families and the row of all orders on an order's own page, the key to genera on a family page,
+    and the nudibranch tree on the Nudibranchia page (taxon_keys.py; data in observations/data/taxon_keys.json)."""
+    from .taxon_keys import build_key, family_key_couplets, gallery_names, genus_key_couplets, order_tree, orders_panel
     is_base_order = rank == 'order' and not obj.sub_order and not obj.superfamily
     if not (is_base_order or rank == 'family'):
         return {}
@@ -622,11 +624,13 @@ def _taxon_keys_context(rank, obj, lang):
     if rank == 'family':
         return {'taxon_key': build_key(genus_key_couplets(obj.name), 'genus', genera, lang, 'key')}
     context = {'taxon_key': build_key(family_key_couplets(obj.name), 'family', families, lang, 'key')}
+    with_pages = _rows_with_pages(gallery)
+    suffix = '?lang=en' if lang == 'en' else ''
+    rows = {(r.name, r.sub_order, r.superfamily): r for r in TaxonOrder.objects.all()}
+    row_url = lambda r: reverse('order-page', args=[r.pk]) + suffix if r.pk in with_pages else ''
+    context['taxon_orders'] = orders_panel(lang, rows, row_url, obj.name)
     if obj.name == 'Nudibranchia':
-        with_pages = _rows_with_pages(gallery)
-        suffix = '?lang=en' if lang == 'en' else ''
-        rows = {(r.name, r.sub_order, r.superfamily): r for r in TaxonOrder.objects.all()}
-        context['taxon_tree'] = order_tree(lang, rows, lambda r: reverse('order-page', args=[r.pk]) + suffix if r.pk in with_pages else '', families)
+        context['taxon_tree'] = order_tree(lang, rows, row_url, families)
     return context
 
 

@@ -1,12 +1,5 @@
-{# The sea-slug tree on the Nudibranchia page (see taxon_keys.order_tree): every order, then the nudibranch groups. #}
-<section class="species-section taxon-tree">
-    <h2>{{ tree.title }}</h2>
-    <p class="tree-level">{{ tree.orders_title }}</p>
-    <div class="tree-orders">
-        {% for o in tree.orders %}{% if o.url %}<a class="tree-order{% if o.current %} is-current{% endif %}" href="{{ o.url }}">{% else %}<div class="tree-order{% if o.current %} is-current{% endif %}">{% endif %}
-            <svg viewBox="0 0 64 40" aria-hidden="true">{{ o.icon }}</svg><b>{{ o.name }}</b><span class="tree-latin" dir="ltr">{{ o.latin }}</span><small>{{ o.line }}</small>
-        {% if o.url %}</a>{% else %}</div>{% endif %}{% endfor %}
-    </div>
+{# The nudibranch tree on the Nudibranchia page (see taxon_keys.order_tree), under the orders panel. #}
+<section class="taxon-tree">
     <div class="tree-down"></div>
     <div class="tree-root"><svg viewBox="0 0 64 40" aria-hidden="true">{{ tree.root.icon }}</svg><b>{{ tree.root.name }}</b><span class="tree-latin" dir="ltr">Nudibranchia</span></div>
     <div class="tree-split">

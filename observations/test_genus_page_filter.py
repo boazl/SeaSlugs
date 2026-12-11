@@ -95,7 +95,8 @@ class GenusPageFilterTests(TestCase):
     def test_gallery_sends_the_filter_with_the_genus_card(self):
         js = (Path(settings.BASE_DIR) / 'dist' / 'app.js').read_text(encoding='utf-8')
         self.assertIn('function genusPageHref(href, key, members)', js)
-        self.assertIn("window.location.href = genusPageHref(href, key, members);", js)
+        # the genus card's name is the link to the genus page (the picture opens the genus in the gallery)
+        self.assertIn("name.href = level === 'genus' ? genusPageHref(href, key, members)", js)
         for param in ("params.set('areas'", "params.set('samples'", "params.set('trip', state.collection)"):
             self.assertIn(param, js)
 

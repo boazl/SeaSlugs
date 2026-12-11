@@ -1,0 +1,64 @@
+"""Species page ?play flag, the gallery's taxon cards and the sub-order / superfamily texts (2026-12-11).
+
+Rules:
+  * A species page opened with ?play (e.g. from a Facebook post) starts its main YouTube video by itself, muted
+    (browsers allow autoplay only muted); without the flag the video waits for a click.
+  * A species page with a video offers a second share link, the page address with ?play=1.
+  * A gallery taxon card: the picture opens the taxon in the gallery, the name opens the taxon's page; there is no
+    separate "לדף ↗" link.
+  * Migration 0155 fills the description of sub-order and superfamily rows only where it is still blank.
+"""
+from importlib import import_module
+from pathlib import Path
+
+from django.apps import apps
+from django.conf import settings
+from django.contrib.auth.models import User
+from django.test import TestCase
+
+from .models import Country, DiveTrip, Region, Sample, Sea, Species, SpeciesArea, TaxonOrder
+
+
+class SpeciesPlayFlagTests(TestCase):
+    def setUp(self):
+        owner = User.objects.create_user('owner', password='x')
+        country = Country.objects.create(name='Israel')
+        sea = Sea.objects.create(name='Mediterranean')
+        region = Region.objects.create(name='Akhziv', country=country, sea=sea)
+        trip = DiveTrip.objects.create(title='t', year=2026, month=2, country=country, region=region)
+        species = Species.objects.create(scientific_name='Test species', genus='Test', species='species')
+        Sample(owner=owner, species=species, trip=trip, video_url='https://youtu.be/00000000001').save_reviewed()
+        self.url = f'/species/{SpeciesArea.objects.get(species=species).slug}/'
+
+    def test_without_the_flag_the_video_waits(self):
+        page = self.client.get(self.url).content.decode()
+        self.assertFalse('enablejsapi=1&amp;autoplay=1' in page)
+
+    def test_play_starts_the_video_muted(self):
+        for query in ('?play', '?play=1'):
+            page = self.client.get(self.url + query).content.decode()
+            self.assertIn('enablejsapi=1&amp;autoplay=1&amp;mute=1&amp;playsinline=1', page)
+
+    def test_a_share_link_that_plays_the_video(self):
+        page = self.client.get(self.url).content.decode()
+        self.assertIn('id="species-share-play-link"', page)
+        self.assertIn('?play=1</a>', page)
+
+
+class GalleryTaxonCardTests(TestCase):
+    def test_the_name_opens_the_page_and_there_is_no_page_link(self):
+        app = (Path(settings.BASE_DIR) / 'dist' / 'app.js').read_text(encoding='utf-8')
+        self.assertIn("name.className = 'taxon-card-name'", app)
+        self.assertNotIn('לדף ↗', app)
+        self.assertNotIn("'taxon-card-page'", app)
+
+
+class SuperfamilyTextsMigrationTests(TestCase):
+    def test_fills_only_blank_descriptions(self):
+        filled = TaxonOrder.objects.create(name='Nudibranchia', sub_order='Cladobranchia', superfamily='Fionoidea')
+        kept = TaxonOrder.objects.create(name='Sacoglossa', superfamily='Oxynooidea', description_he='קיים')
+        import_module('observations.migrations.0155_superfamily_suborder_texts').run(apps, None)
+        filled.refresh_from_db(); kept.refresh_from_db()
+        self.assertIn('hydroids', filled.description_en)
+        self.assertEqual(kept.description_he, 'קיים')
+        self.assertIn('Caulerpa', kept.description_en)

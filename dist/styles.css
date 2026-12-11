@@ -186,7 +186,9 @@ body:has(.controls-panel) .collection-selection:empty{margin:0}
 /* The taxon card's "page" link sits at the end of the rank / species-count line instead of a line of its
    own (it is a separate link after the card's drill button, so it is placed there, not nested in it). */
 .taxon-card{position:relative}
-.taxon-card .card-meta{padding-inline-end:56px}
+.taxon-card .card-info{padding-top:13px}
+.taxon-card-name{color:inherit;text-decoration:underline;text-decoration-color:#62ddc966;text-underline-offset:3px}
+.taxon-card-name:hover,.taxon-card-name:focus-visible{color:var(--accent);text-decoration-color:var(--accent)}
 .taxon-card .taxon-card-page{position:absolute;bottom:0;inset-inline-end:0;margin:0;line-height:1.65}
 /* A collection card (see buildCollectionCard). */
 .collection-card{position:relative}

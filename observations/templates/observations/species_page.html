@@ -45,7 +45,7 @@ gtag('config', 'G-CPGTC09P2P');</script>
             <div class="species-media">
                 {% with s=main_sample %}
                 {% if video_id %}
-                <div class="species-video" data-rated-sample="{{ s.pk }}"><iframe src="https://www.youtube-nocookie.com/embed/{{ video_id }}?enablejsapi=1" data-fallback-image="{{ thumbnail|default:'' }}" data-fallback-alt="{{ species_label }}" title="{{ species_label }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                <div class="species-video" data-rated-sample="{{ s.pk }}"><iframe src="https://www.youtube-nocookie.com/embed/{{ video_id }}?enablejsapi=1{% if autoplay %}&amp;autoplay=1&amp;mute=1&amp;playsinline=1{% endif %}" data-fallback-image="{{ thumbnail|default:'' }}" data-fallback-alt="{{ species_label }}" title="{{ species_label }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
                 {% elif image_url %}
                 {# The hero photo itself opens the main observation's photo full-size, or its video. #}
                 <a class="species-hero-link lightbox-link" data-sample="{{ s.pk }}" href="{% if s.video_url %}{{ s.video_url }}{% else %}{% url 'observation-photo' s.pk %}{% endif %}"{% if s.video_url %} data-video="1"{% endif %} aria-label="{% if s.video_url %}{{ "צפייה בסרטון"|t:lang }}{% else %}{{ "הגדלת התמונה"|t:lang }}{% endif %}">
@@ -95,6 +95,20 @@ gtag('config', 'G-CPGTC09P2P');</script>
             {% if note %}<p class="species-note" role="note">{{ note }}</p>{% endif %}
             {% if description %}<p class="species-lead">{{ description|linebreaksbr }}</p>{% endif %}
             <p class="species-share"><span>{{ "קישור לשיתוף:"|t:lang }}</span> <a href="{{ canonical_url }}" id="species-share-link">{{ canonical_url }}</a> <button type="button" id="species-share-copy" data-copy-label="{{ "העתקה"|t:lang }}" data-copied-label="{{ "הועתק!"|t:lang }}">{{ "העתקה"|t:lang }}</button></p>
+            {% if video_id %}<p class="species-share"><span>{{ "קישור שמפעיל את הסרטון:"|t:lang }}</span> <a href="{{ canonical_url }}?play=1" id="species-share-play-link">{{ canonical_url }}?play=1</a> <button type="button" id="species-share-play-copy" data-copy-label="{{ "העתקה"|t:lang }}" data-copied-label="{{ "הועתק!"|t:lang }}">{{ "העתקה"|t:lang }}</button></p>
+            <script>
+            (function(){
+                var btn = document.getElementById('species-share-play-copy'), link = document.getElementById('species-share-play-link');
+                if (!btn || !link) return;
+                btn.addEventListener('click', function(){
+                    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+                    navigator.clipboard.writeText(link.href).then(function(){
+                        btn.textContent = btn.dataset.copiedLabel;
+                        setTimeout(function(){ btn.textContent = btn.dataset.copyLabel; }, 1500);
+                    }, function(){});
+                });
+            })();
+            </script>{% endif %}
         </section>
 
         {% include 'observations/_articles_section.html' %}

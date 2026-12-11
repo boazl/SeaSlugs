@@ -81,7 +81,7 @@ class GalleryScriptTests(SimpleTestCase):
         self.assertIn('function renderTaxonLevel(', js)
         # A card click drills one rank down; picking a taxon in the search jumps to its own rank.
         self.assertIn('state.drill = { level, id: String(key) };', js)
-        self.assertIn('setLevel(nextLevel(level, members));', js)
+        self.assertIn("setLevel(level === 'genus' ? 'species' : nextLevel(level, members));", js)
         # Full hierarchy, empty ranks skipped while drilling.
         self.assertIn("const LEVELS = ['order', 'suborder', 'superfamily', 'family', 'genus', 'species'];", js)
         for value in ('suborder', 'superfamily'):

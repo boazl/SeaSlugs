@@ -583,7 +583,7 @@ Counts are from the local DB on 2026-10-30. Table names are Django's defaults un
 |---|---|
 | `/` (`?lang=en`) | Home page + gallery. `dist/index.html` is rendered server-side with home texts, SEO text, sections in both languages as JSON, and articles; then `app.js` runs the gallery. `/index.html` → 301 `/`. |
 | `/catalog.js` | `window.SEASLUGS = {species, collections, areas, regions, sites, trips, taxa}`, built from the DB per request (`no-store`). |
-| `/species/<slug>/` | Species-in-area page: hero video or photo, facts, all observations of that SpeciesArea, articles, note, share link. An extra observation's card ("תצפיות נוספות") opens its edit page for a visitor who may edit it (manager: any; owner: their own), with "צפייה בתמונה" / "צפייה בסרטון" links for the lightbox; for everyone else the card opens the photo or video on the page. |
+| `/species/<slug>/` | Species-in-area page: hero video or photo, facts, all observations of that SpeciesArea, articles, note, share link (and, with a video, a second link with `?play=1`: the page opens and the main YouTube video starts by itself, muted, as browsers require). An extra observation's card ("תצפיות נוספות") opens its edit page for a visitor who may edit it (manager: any; owner: their own), with "צפייה בתמונה" / "צפייה בסרטון" links for the lightbox; for everyone else the card opens the photo or video on the page. |
 | `/genus/<name>/` | Genus page: description, identification text, identification file (preview of a chosen PDF page in a box; the box opens the PDF at that page; he/en file with fallback), species cards, sources.  Species cards are one per species like the gallery (`gallery_data.group_area_cards`): the Mediterranean card, else the one with the most observations, with an "N areas" button that opens the others (also on family / order pages). |
 | `/trip/<code>/` | Dive-trip page (`trip_page.py`, keyed by the permanent `DiveTrip.code`): the trip's collection observation -- video, photo, for managers the local / Google Drive copy and an edit button -- the trip's place, date, description and articles, then one card per species observed on the trip (a species is observed at most once per trip, so no count), each linking to that observation on its species page (`#obs-<pk>`). 404 without a published collection observation that the gallery shows. The gallery's collection card and the trips page's video card open it; listed in the sitemap. |
 | `/family/<name>/`, `/order/<pk>/` | Taxon pages (template `taxon_page.html`). An order's base-row page holds the whole order. Old Nudibranchia group pages `/order/14,16,17` → 301. An order's own page shows a dichotomous key to its families, a family page a key to its genera, and the Nudibranchia page the sea-slug tree (every order, then Doridina / Cladobranchia with their superfamilies and icons) -- `taxon_keys.py`, data `observations/data/taxon_keys.json`. A name in a key or the tree links only to a page that exists. ✱ = the split rests on internal anatomy, ⚠ = not yet confirmed in the literature. |
@@ -642,9 +642,10 @@ Counts are from the local DB on 2026-10-30. Table names are Django's defaults un
 - **Taxonomic drill-down**
   - Cards per rank, framed by rank colour: order `#5555ff` 8px … genus `#ffffff` 2px; species cards are
     unframed.
+  - A taxon card's picture drills in (a genus card's picture shows its species in the gallery); its name is the link to the taxon's page (no separate "לדף ↗" link).
   - Clicking an order, sub-order, superfamily or family card drills in (`state.drill={level,id}`,
     `nextLevel()` skips ranks that add nothing, but never the genus: when one genus is left, even with one species, its genus card is shown).
-  - **Clicking a genus card opens the genus page.**
+  - **A genus card's name opens the genus page** (its picture shows the genus's species in the gallery).
     In a filtered view (trip, region, site, photographer, year, area, search…) the card carries the filter:
     `/genus/<name>/?areas=<area ids>&samples=<matching observation ids>&trip=<trip id>` (`genusPageHref`).
     The genus page (`views.genus_page_focus`) then lists those species first, each card with the matching
@@ -1266,7 +1267,8 @@ Catalogue of test modules (test count) and what each guards:
 | `test_species_redirects` | 20 | Historical 301 redirects |
 | `test_species_admin` | 17 | Editable species changelist |
 | `test_order_page_whole_order` | 17 | Order page holds the whole order; back-to-gallery `?up=` links |
-| `test_taxon_keys` | 11 | Keys to families / genera and the sea-slug tree on the taxon pages; links only to existing pages; one language per page; data-file consistency; migration 0154 (WoRMS renames Acochlidiacea → Acochlidiimorpha and Rhodopemorpha → Mesoneura, Hebrew names, texts filled only where blank) |
+| `test_species_play_and_taxon_cards` | 6 | Species page `?play` (muted autoplay) and its share link; gallery taxon card: picture drills, name opens the page; migration 0155 (sub-order / superfamily descriptions, only where blank) |
+| `test_taxon_keys` | 12 | Keys to families / genera and the sea-slug tree on the taxon pages; links only to existing pages; one language per page; data-file consistency; migration 0154 (WoRMS renames Acochlidiacea → Acochlidiimorpha and Rhodopemorpha → Mesoneura, Hebrew names, texts filled only where blank) |
 | `test_folder_import` | 16 | Folder import |
 | `test_folder_import_photographer` | 10 | Folder import: new observations under the trip's photographer (owner / code letter / site owner / chosen), the trip's collection observation with a chosen imported photo, one collection per trip |
 | `test_photo_credit` | 11 | Photographer tracking (credit / white / green frame, server cards and catalog viewer, app.js photoCredit) and the photographer filter's species / collections / exclusive boxes |
