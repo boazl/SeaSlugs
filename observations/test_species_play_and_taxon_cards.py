@@ -3,6 +3,8 @@
 Rules:
   * A species page opened with ?play (e.g. from a Facebook post) starts its main YouTube video by itself, muted
     (browsers allow autoplay only muted); without the flag the video waits for a click.
+  * A video started that way gets a large sound button over it; a tap turns the sound on (phones often hide
+    YouTube's own unmute control).
   * A species page with a video offers a second share link, the page address with ?play=1.
   * A gallery taxon card: the picture opens the taxon in the gallery, the name opens the taxon's page; there is no
     separate "לדף ↗" link.
@@ -48,6 +50,8 @@ class SpeciesPlayFlagTests(TestCase):
     def test_the_player_script_starts_a_muted_video(self):
         js = (Path(settings.BASE_DIR) / 'dist' / 'youtube-fallback.js').read_text(encoding='utf-8')
         self.assertIn('e.target.mute(); e.target.playVideo();', js)
+        # a sound button over a video that started muted (phones often hide YouTube's own unmute control)
+        self.assertIn('player.unMute(); player.setVolume(100);', js)
 
 
 class GalleryTaxonCardTests(TestCase):

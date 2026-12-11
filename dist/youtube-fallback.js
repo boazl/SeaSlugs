@@ -43,13 +43,40 @@
         if (box && getComputedStyle(box).position === 'static') box.style.position = 'relative';
         iframe.replaceWith(link);
     }
+    // A video that started by itself plays muted, and on phones YouTube's own player often hides its unmute control:
+    // a large "sound" button over the player turns the sound on (a tap is the user's gesture the browser needs).
+    function soundButton(iframe, player) {
+        var box = iframe.parentElement;
+        if (!box || box.querySelector('.video-sound')) return;
+        if (!document.getElementById('video-sound-style')) {
+            var style = document.createElement('style');
+            style.id = 'video-sound-style';
+            style.textContent = '.video-sound{position:absolute;z-index:3;top:12px;inset-inline-start:12px;min-height:44px;padding:8px 16px;'
+                + 'border:1px solid #ffffffaa;border-radius:999px;background:#000c;color:#fff;font:600 16px/1.2 Arial,sans-serif;cursor:pointer}'
+                + '.video-sound:focus-visible{outline:3px solid #62ddc9;outline-offset:2px}';
+            document.head.appendChild(style);
+        }
+        if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'video-sound';
+        button.textContent = en ? '🔊 Tap for sound' : '🔊 הקשה להפעלת הקול';
+        button.addEventListener('click', function () {
+            try { player.unMute(); player.setVolume(100); player.playVideo(); } catch (_) {}
+            button.remove();
+        });
+        box.appendChild(button);
+    }
     function watch(item) {
         try {
             new YT.Player(item.iframe, { events: {
                 // a player asked to start by itself (a species page opened with ?play): start it muted -- the
                 // only way browsers let a video start without a click
                 onReady: function (e) {
-                    if (/[?&]autoplay=1/.test(item.iframe.src)) { try { e.target.mute(); e.target.playVideo(); } catch (_) {} }
+                    if (/[?&]autoplay=1/.test(item.iframe.src)) {
+                        try { e.target.mute(); e.target.playVideo(); } catch (_) {}
+                        soundButton(item.iframe, e.target);
+                    }
                 },
                 onError: function () { swap(item.iframe, item.image, item.alt); },
                 // a "youtube-playing" event on the player when it starts playing (the observation pages count a
