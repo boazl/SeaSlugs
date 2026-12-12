@@ -223,11 +223,28 @@ def species_page(request, slug):
     # The main observation is the area's defining sample (the one behind the hero photo/
     # video); the observations grid below lists only the other ones.
     main_sample = next((s for s in samples if s.pk == area.defining_sample_id), samples[0])
+    # ?obs=N: the page's N-th observation takes the main place (hero photo / video, share links) -- a link to one
+    # particular observation, e.g. a Facebook post about the second of several (with ?play its video starts by
+    # itself). N counts as the page lists them: 1 = the main observation, 2.. = "more observations" in their order
+    # (the same on the Mac and on the live site). A number beyond that is tried as an observation id. A number that
+    # matches nothing, or an observation without a photo or video, is ignored.
+    default_main = main_sample
+    page_order = [default_main] + [s for s in samples if s is not default_main]
+    for position, s in enumerate(page_order, 1):
+        s.position = position
+    chosen_obs = None
+    obs_param = next((value for key, value in request.GET.items() if key.lower() == 'obs'), '').strip()
+    if obs_param.isdigit():
+        n = int(obs_param)
+        picked = page_order[n - 1] if 1 <= n <= len(page_order) else next((s for s in samples if s.pk == n), None)
+        if picked is not None and picked is not default_main and any(taxon_media(picked)[1:]):
+            main_sample, chosen_obs = picked, picked.position
+            thumbnail, image_url, video_id = taxon_media(picked)
     if is_manager(request.user):
         # The manager's local (Mac) copies: a player for each observation that has one, a red note where a video has none.
         from .local_videos import annotate
         annotate(samples)
-    other_samples = [s for s in samples if s is not main_sample]
+    other_samples = [s for s in page_order if s is not main_sample]
     # The page heading names the main observation as identified: with its cf./aff. and life stage ("Phyllidia cf. alyta
     # juv."), as on its photo label; an extra observation shows its own heading only when it differs from the main one.
     title_name, title_stage = species_label, ''
@@ -318,6 +335,7 @@ def species_page(request, slug):
         'image_url': image_url, 'video_id': video_id, 'thumbnail': thumbnail,
         # ?play (e.g. a link shared on Facebook): the main video starts by itself. Browsers allow that only muted.
         'autoplay': any(key.lower() == 'play' for key in request.GET) and bool(video_id),   # ?play, ?play=1, ?Play=1
+        'chosen_obs': chosen_obs,
         'taxon_order': order_obj, 'taxon_family': family_obj, 'taxon_genus': genus_obj,
         'gallery_url': gallery_up_url('genus', genus_obj.pk) if genus_obj else gallery_up_url('family', family_obj.pk) if family_obj
                        else gallery_up_url('order', area.species.order or ''),

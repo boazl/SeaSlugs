@@ -5,6 +5,9 @@ Rules:
     (browsers allow autoplay only muted); without the flag the video waits for a click.
   * A video started that way gets a large sound button over it; a tap turns the sound on (phones often hide
     YouTube's own unmute control).
+  * ?obs=N puts the page's N-th observation (1 = the main one, then "more observations" in order) in the main place
+    (hero, share links); with ?play its video starts. A larger number is tried as an observation id; one that
+    matches nothing is ignored. Each extra observation links to its own ?obs=N.
   * A species page with a video offers a second share link, the page address with ?play=1.
   * A gallery taxon card: the picture opens the taxon in the gallery, the name opens the taxon's page; there is no
     separate "לדף ↗" link.
@@ -52,6 +55,49 @@ class SpeciesPlayFlagTests(TestCase):
         self.assertIn('e.target.mute(); e.target.playVideo();', js)
         # a sound button over a video that started muted (phones often hide YouTube's own unmute control)
         self.assertIn('player.unMute(); player.setVolume(100);', js)
+
+
+class ChosenObservationTests(TestCase):
+    def setUp(self):
+        owner = User.objects.create_user('owner', password='x')
+        country = Country.objects.create(name='Israel')
+        sea = Sea.objects.create(name='Mediterranean')
+        region = Region.objects.create(name='Akhziv', country=country, sea=sea)
+        trip = DiveTrip.objects.create(title='t', year=2026, month=2, country=country, region=region)
+        trip2 = DiveTrip.objects.create(title='t2', year=2026, month=3, country=country, region=region)
+        species = Species.objects.create(scientific_name='Test species', genus='Test', species='species')
+        self.first = Sample(owner=owner, species=species, trip=trip, video_url='https://youtu.be/00000000001')
+        self.first.save_reviewed()
+        self.second = Sample(owner=owner, species=species, trip=trip2, video_url='https://youtu.be/00000000002')
+        self.second.save_reviewed()
+        self.url = f'/species/{SpeciesArea.objects.get(species=species).slug}/'
+
+    def hero(self, page):
+        return page.split('class="species-hero"')[1].split('</article>')[0]
+
+    def test_obs_2_is_the_second_observation_of_the_page(self):
+        for query in ('?play=1&obs=2', '?obs=2&play=1', '?OBS=2&Play=1'):
+            page = self.client.get(self.url + query).content.decode()
+            self.assertIn('embed/00000000002?enablejsapi=1&amp;autoplay=1', self.hero(page))
+            self.assertIn('?obs=2&amp;play=1</a>', page)
+            self.assertIn('?obs=2</a>', page)
+            self.assertIn('youtu.be/00000000001', page.split('class="species-hero"')[1].split('</article>', 1)[1])   # 1st moves down
+
+    def test_a_larger_number_is_an_observation_id(self):
+        page = self.client.get(f'{self.url}?obs={self.second.pk + 1000}').content.decode()
+        self.assertIn('embed/00000000001', self.hero(page))
+        if self.second.pk > 2:
+            page = self.client.get(f'{self.url}?obs={self.second.pk}').content.decode()
+            self.assertIn('embed/00000000002', self.hero(page))
+
+    def test_without_obs_the_defining_observation_leads(self):
+        page = self.client.get(self.url).content.decode()
+        self.assertIn('embed/00000000001', self.hero(page))
+        self.assertIn('href="?obs=2#obs-', page)     # the extra observation links to its own ?obs=2
+
+    def test_an_unknown_obs_is_ignored(self):
+        page = self.client.get(f'{self.url}?obs=999999').content.decode()
+        self.assertIn('embed/00000000001', self.hero(page))
 
 
 class GalleryTaxonCardTests(TestCase):

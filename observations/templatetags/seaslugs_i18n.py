@@ -287,6 +287,7 @@ TRANSLATIONS = {
     'מינים במסע': 'Species on this trip',
     'לדף המסע': 'Trip page',
     'קישור שמפעיל את הסרטון:': 'Link that plays the video:',
+    'קישור לתצפית': 'Link to this observation',
     'מיקום באתר': 'Location on the site',
     'המסע בגלריה': 'This trip in the gallery',
     'מאז': 'since',
