@@ -72,11 +72,14 @@ class MappingValidationTests(SimpleTestCase):
         # (2026-12-09) task #88: the Papua New Guinea "Coryphellina sp. 1" is Coryphellina flamma (migration 0152)
         flamma = 'coryphellina-sp-1-papua-new-guinea-png-pacific-ocen-bismarck-sea'
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[flamma][0], 'coryphellina-flamma-papua-new-guinea-png-pacific-ocen-bismarck-sea')
-        self.assertEqual(len(set(HISTORICAL_SPECIES_REDIRECTS) - set(renamed) - set(elysia) - {flamma, discodorid, MERGED, moved, geminus, elegans, gracilis, skyleri, jorunna, sakuraeolis,
+        from .test_philippines_old_addresses import OLD_SUFFIX, PHILIPPINES_OLD_ADDRESSES, RENAMED_SPECIES
+        # (2026-12-14) the 84 old Philippines addresses from Search Console's 404 report
+        philippines = {old + OLD_SUFFIX for old, _ in PHILIPPINES_OLD_ADDRESSES} | {old for old, _ in RENAMED_SPECIES}
+        self.assertEqual(len(set(HISTORICAL_SPECIES_REDIRECTS) - philippines - set(renamed) - set(elysia) - {flamma, discodorid, MERGED, moved, geminus, elegans, gracilis, skyleri, jorunna, sakuraeolis,
                                                                   jorunna9}), 37)
         self.assertEqual(set(HISTORICAL_SPECIES_REDIRECTS) & {MERGED}, {MERGED})
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[moved][0], 'hexabranchus-sanguineus-sinai-red-sea-gulf-of-aqaba')
-        self.assertEqual(len(HISTORICAL_SPECIES_REDIRECTS), 63)
+        self.assertEqual(len(HISTORICAL_SPECIES_REDIRECTS), 155)
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[OLD][0], CURRENT)
         for stem in UNRESOLVED:
             self.assertNotIn(stem + '-phillipines-indo-pacific', HISTORICAL_SPECIES_REDIRECTS)
