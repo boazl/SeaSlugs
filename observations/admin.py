@@ -568,7 +568,7 @@ class ArticleBlockInline(admin.StackedInline):
     model = ArticleBlock
     formset = ArticleBlockFormSet
     extra = 0
-    fields = [('position', 'kind', 'sample'), ('title_he', 'title_en'), ('text_he', 'text_en')]
+    fields = [('position', 'kind', 'sample', 'side_by_side'), ('title_he', 'title_en'), ('text_he', 'text_en')]
     autocomplete_fields = ['sample']
     formfield_overrides = {models.TextField: {'widget': forms.Textarea(attrs={'rows': 5, 'cols': 60})}}
     def get_formset(self, request, obj=None, **kwargs):

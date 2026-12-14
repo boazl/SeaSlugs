@@ -1712,6 +1712,9 @@ class ArticleBlock(models.Model):
     text_en = models.TextField('טקסט (אנגלית)', blank=True)
     sample = models.ForeignKey('Sample', null=True, blank=True, on_delete=models.SET_NULL, related_name='+', verbose_name='תצפית (לאיור)',
         help_text='באיור: התצפית שתמונתה מוצגת.')
+    # Two consecutive figures marked so share one row (article_render.render_blocks); on a phone one under the other.
+    side_by_side = models.BooleanField('לצד האיור הסמוך', default=False,
+        help_text='באיור: מוצג בשורה אחת עם האיור הסמוך שגם הוא מסומן כך (שניים בשורה; בטלפון אחד מתחת לשני).')
     class Meta:
         ordering = ['position', 'pk']
         verbose_name = 'קטע במאמר'; verbose_name_plural = 'קטעי המאמר'

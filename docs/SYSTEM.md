@@ -404,6 +404,10 @@ Counts are from the local DB on 2026-10-30. Table names are Django's defaults un
     entries. A table block is one row per line with cells separated by `|`, or a table copied from Excel and pasted as
     is (tab-separated; quoted cells may hold line breaks; `article_render.table_rows`). Excel files themselves are not
     uploaded.
+  - **Side-by-side figures:** a figure block marked `side_by_side` ("לצד האיור הסמוך", admin section row) shares one
+    row with the next marked figure (`article_render.pair_figures` → `<div class="figure-row">`, two per row, stacked
+    on a phone); a lone marked figure and the third of three stay full width. In imported HTML it is
+    `<figure class="pair">`; the flag travels with the article transfer (older files read as False).
   - **Edited on the site** (`article_edit.py`, `/articles/<slug>/edit/`) by the organizer of a dive trip that picks the
     article (the owner of the trip's planning / collection observation) and the managers: titles, subtitles and the
     sections (add, delete, kind, order, he/en text); figures stay (admin). The article page's "עריכת מאמר" leads there
@@ -1250,6 +1254,7 @@ Catalogue of test modules (test count) and what each guards:
 | `test_news_activity` | 31 | Activity log events, visit counter exclusions, /news/ page, posts, backfill |
 | `test_article_table_icon` | 2 | An article without a picture shows a table icon (library and article links), never an empty image |
 | `test_articles` | 73 | Article library, sections on pages, PDFs, previews, site-written articles, home articles |
+| `test_article_figure_pair` | 6 | Side-by-side figures: import (`class="pair"`), one row per two marked figures, lone / third stay full width, admin field, transfer (old files → False) |
 | `test_home_content` | 47 | SEO phase 3: server-rendered home content in both languages, editable home texts |
 | `test_gallery` | 37 | `/observations/` filters, manager-only owner filter, sort, dropdown options |
 | `test_trip_manage` | 33 | Trip management page, filters, suggested name and code |

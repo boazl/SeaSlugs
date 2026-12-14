@@ -99,10 +99,11 @@ def pick(row, field, lang):
 
 
 def render_blocks(article, lang, binomials):
-    """[(html, figure-sample-or-None)] for the article's sections in `lang`, plus whether any was untranslated."""
+    """[(html, figure-sample-or-None, figure-number-or-None)] for the article's sections in `lang`, plus whether any
+    was untranslated. Consecutive figures marked side_by_side are paired into rows of two (pair_figures)."""
     from .models import ArticleBlock
     Kind = ArticleBlock.Kind
-    out, figure_no, untranslated = [], 0, False
+    out, figure_no, untranslated, paired = [], 0, False, set()
     figure_word = 'Figure' if lang == 'en' else 'איור'
     for block in article.blocks.select_related('sample').all():
         text, ok = pick(block, 'text', lang)
@@ -115,6 +116,8 @@ def render_blocks(article, lang, binomials):
             if not ok:
                 untranslated = True
                 caption += str(format_html('<span class="untranslated">{}</span>', UNTRANSLATED[lang]))
+            if block.side_by_side:
+                paired.add(len(out))
             out.append((f'<figure id="figure-{figure_no}">{image}<figcaption>{caption}</figcaption></figure>', sample, figure_no))
             continue
         if not ok:
@@ -137,7 +140,24 @@ def render_blocks(article, lang, binomials):
         else:
             html = paragraphs(text, binomials, lang)
         out.append((html, None, None))
-    return out, untranslated
+    return pair_figures(out, paired), untranslated
+
+
+FIGURE_ROW_OPEN, FIGURE_ROW_CLOSE = '<div class="figure-row">', '</div>'
+
+
+def pair_figures(out, paired):
+    """Wraps each two consecutive side-by-side figures (indexes in `paired`) in one row; a run of three keeps the
+    third on its own row, full width, as does a marked figure with no marked neighbour."""
+    result, i = [], 0
+    while i < len(out):
+        if i in paired and i + 1 in paired:
+            result += [(FIGURE_ROW_OPEN, None, None), out[i], out[i + 1], (FIGURE_ROW_CLOSE, None, None)]
+            i += 2
+        else:
+            result.append(out[i])
+            i += 1
+    return result
 
 
 def reference_list(article, binomials):

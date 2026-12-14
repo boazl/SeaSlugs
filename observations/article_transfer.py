@@ -83,7 +83,8 @@ def article_entry(article):
         # the same in both environments) and references.
         'content': {
             **{f: getattr(article, f) for f in TEXT_FIELDS},
-            'blocks': [{**{f: getattr(b, f) for f in BLOCK_FIELDS}, 'sample': str(b.sample.transfer_id) if b.sample_id else ''}
+            'blocks': [{**{f: getattr(b, f) for f in BLOCK_FIELDS}, 'sample': str(b.sample.transfer_id) if b.sample_id else '',
+                        'side_by_side': b.side_by_side}
                        for b in article.blocks.select_related('sample').all()],
             'references': [{'position': r.position, 'text': r.text, 'url': r.url} for r in article.references.all()],
         },
@@ -106,7 +107,8 @@ def _valid_content(content):
     kinds = set(ArticleBlock.Kind.values)
     for b in blocks:
         if not isinstance(b, dict) or not isinstance(b.get('position'), int) or b.get('kind') not in kinds \
-                or not all(isinstance(b.get(f), str) for f in ('title_he', 'title_en', 'text_he', 'text_en', 'sample')):
+                or not all(isinstance(b.get(f), str) for f in ('title_he', 'title_en', 'text_he', 'text_en', 'sample')) \
+                or not isinstance(b.get('side_by_side', False), bool):      # absent in files from before side by side
             return False
         if b['sample']:
             try:
@@ -336,7 +338,8 @@ def receive(uploads, replace=False):
                     sample = Sample.objects.filter(transfer_id=b['sample'], deleted_at__isnull=True).first() if b['sample'] else None
                     if b['sample'] and sample is None:
                         notes.append(f'{slug}: התצפית של איור (סדר {b["position"]}) אינה קיימת כאן — יש להעביר אותה ולהעלות שוב.')
-                    ArticleBlock.objects.create(article=article, sample=sample, **{f: b[f] for f in BLOCK_FIELDS})
+                    ArticleBlock.objects.create(article=article, sample=sample, side_by_side=b.get('side_by_side', False),
+                                                **{f: b[f] for f in BLOCK_FIELDS})
                 for r in content['references']:
                     ArticleReference.objects.create(article=article, position=r['position'], text=r['text'], url=r['url'])
             rows, missing = _resolve_pages(entry['pages'])

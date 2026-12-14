@@ -1,7 +1,8 @@
 """Reads a bilingual article prepared as two HTML pages (Hebrew and English, the same structure) into an article
 written on the site: its title, subtitle, credit and editorial note, its sections (ArticleBlock) and its references.
 Only what is inside <article class="article-body"> is read. Inline formatting becomes the site's light markup
-(<i>/<em> -> *italics*, <strong> -> **bold**, <a> -> [text](link)); a figure's photo is the observation given for
+(<i>/<em> -> *italics*, <strong> -> **bold**, <a> -> [text](link)); <figure class="pair"> is shown side by side
+with a neighbouring "pair" figure; a figure's photo is the observation given for
 it (the figures' observation numbers differ between the environments, so they are passed in, in order); the
 "observations on the site" list is kept as written, its links to this site made relative (the page adds the
 visitor's language), so they work in both environments."""
@@ -104,7 +105,7 @@ _FIGURE_NUMBER = re.compile(r'^\s*(?:איור|Figure)\s+\d+\.\s*')
 def read(html):
     """{'title', 'subtitle', 'byline', 'editorial', 'blocks': [(kind, title, text)], 'references': [text]} of one language."""
     article = parse(html)
-    result = {'title': '', 'subtitle': '', 'byline': '', 'editorial': '', 'blocks': [], 'references': []}
+    result = {'title': '', 'subtitle': '', 'byline': '', 'editorial': '', 'blocks': [], 'references': [], 'pairs': []}
     blocks = result['blocks']
     in_references = False
     for node in article.elements():
@@ -133,6 +134,7 @@ def read(html):
             else:
                 blocks.append(('paragraph', '', text))
         elif tag == 'figure':
+            result['pairs'].append('pair' in classes)       # <figure class="pair">: side by side with its neighbour
             caption = node.find('figcaption')
             blocks.append(('figure', '', _FIGURE_NUMBER.sub('', markup(caption)) if caption else ''))
         elif tag == 'div' and 'table-wrap' in classes or tag == 'table':
@@ -177,9 +179,12 @@ def import_article(article, he_html, en_html, figure_samples, drop_pdfs=False):
     article.blocks.all().delete()
     article.references.all().delete()
     samples = iter(figure_samples)
+    pairs = iter([a or b for a, b in zip(he['pairs'], en['pairs'])])
     for i, ((kind, title_he, text_he), (_k, title_en, text_en)) in enumerate(zip(he['blocks'], en['blocks']), 1):
+        figure = kind == 'figure'
         ArticleBlock.objects.create(article=article, position=i * 10, kind=kind, title_he=title_he, title_en=title_en,
-                                    text_he=text_he, text_en=text_en, sample=next(samples) if kind == 'figure' else None)
+                                    text_he=text_he, text_en=text_en, sample=next(samples) if figure else None,
+                                    side_by_side=next(pairs) if figure else False)
     for i, text in enumerate(en['references'] or he['references'], 1):     # the references are the same in both
         ArticleReference.objects.create(article=article, position=i * 10, text=text)
     return article
