@@ -184,10 +184,11 @@ def species_page(request, slug):
     since the same species observed in two different areas gets two different defining
     photos/pages there too). Only reachable once the area has a valid published defining
     sample, same rule the gallery feed itself uses to decide whether to show a card at all."""
+    lang = get_lang(request)
     try:
         area = get_object_or_404(
             SpeciesArea.objects.select_related('species', 'country', 'sea', 'defining_sample'), slug=slug)
-        thumbnail, image_url, video_id = taxon_media(area.defining_sample)
+        thumbnail, image_url, video_id = taxon_media(area.defining_sample, lang)
         if not (image_url or video_id):
             raise Http404
         samples = list(area_samples(area).select_related('species', 'trip', 'trip__region', 'site', 'owner', 'owner__profile').order_by('created_at', 'pk'))
@@ -199,7 +200,9 @@ def species_page(request, slug):
             return response
         raise
     order_obj, family_obj, genus_obj = TaxonResolver().resolve(area.species)
-    lang = get_lang(request)
+    # Every observation's video on the page is the one of the page language (the English version in the English view).
+    for s in samples:
+        s.show_language_video(lang)
 
     def taxon_label(obj):
         if not obj:
@@ -237,9 +240,9 @@ def species_page(request, slug):
     if obs_param.isdigit():
         n = int(obs_param)
         picked = page_order[n - 1] if 1 <= n <= len(page_order) else next((s for s in samples if s.pk == n), None)
-        if picked is not None and picked is not default_main and any(taxon_media(picked)[1:]):
+        if picked is not None and picked is not default_main and any(taxon_media(picked, lang)[1:]):
             main_sample, chosen_obs = picked, picked.position
-            thumbnail, image_url, video_id = taxon_media(picked)
+            thumbnail, image_url, video_id = taxon_media(picked, lang)
     if is_manager(request.user):
         # The manager's local (Mac) copies: a player for each observation that has one, a red note where a video has none.
         from .local_videos import annotate
@@ -408,8 +411,8 @@ def genus_page(request, name):
     if not areas:
         raise Http404
     from .defining import display_sample
-    thumbnail, image_url, video_id = taxon_hero_media(display_sample(genus), areas)
     lang = get_lang(request)
+    thumbnail, image_url, video_id = taxon_hero_media(display_sample(genus), areas, lang)
     annotate_same_species(areas, lang)   # yellow count on a species also observed in other areas
     focus = genus_page_focus(request, areas)
     from .gallery_data import group_area_cards
@@ -518,15 +521,15 @@ def gallery_up_url(level, key):
     return f'/?restore=1&up={quote(f"{level}:{key}", safe=":")}' if key else '/?restore=1'
 
 
-def taxon_hero_media(defining_sample, areas):
+def taxon_hero_media(defining_sample, areas, lang='he'):
     """(thumbnail, image_url, video_id) for a taxon page's hero: the taxon's own observation, else
     its defining sample (see defining.display_sample), when it has a photo/video, otherwise the first of its species' defining samples
-    that does -- so a genus/family/order page never 404s just for lacking its own media."""
-    media = taxon_media(defining_sample)
+    that does -- so a genus/family/order page never 404s just for lacking its own media. The video is the page language's."""
+    media = taxon_media(defining_sample, lang)
     if media[1] or media[2]:
         return media
     for area in areas:
-        media = taxon_media(area.defining_sample)
+        media = taxon_media(area.defining_sample, lang)
         if media[1] or media[2]:
             return media
     return '', '', ''
@@ -578,7 +581,7 @@ def _taxon_page(request, rank, obj, areas, children, parent, parent_url, trail=(
     lang = get_lang(request)
     pick = lambda he, en: (en or he) if lang == 'en' else (he or en)
     from .defining import display_sample
-    thumbnail, image_url, video_id = taxon_hero_media(display_sample(obj), areas)
+    thumbnail, image_url, video_id = taxon_hero_media(display_sample(obj), areas, lang)
     annotate_same_species(areas, lang)   # yellow count on a species also observed in other areas
     if is_manager(request.user):
         from .local_videos import annotate_areas

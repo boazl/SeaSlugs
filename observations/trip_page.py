@@ -71,8 +71,8 @@ def trip_page(request, code):
     if not collections:
         raise Http404
     main = collections[0]
-    thumbnail, image_url, video_id = taxon_media(main)
     lang = get_lang(request)
+    thumbnail, image_url, video_id = taxon_media(main, lang)
     manager = is_manager(request.user)
     if manager:
         # The manager's local (Mac) copy of the video, or its Google Drive copy on the live site (local_videos.py).

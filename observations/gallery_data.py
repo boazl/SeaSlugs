@@ -141,16 +141,20 @@ def annotate_area_cards(area):
         area.has_photo = True
 
 
-def taxon_media(defining_sample):
+def taxon_media(defining_sample, lang='he'):
     """(thumbnail, image_url, video_id) for a defining_sample, or (None, None, None) if it
-    isn't a valid, published, publicly-showable sample. Same rule the gallery feed uses."""
+    isn't a valid, published, publicly-showable sample. Same rule the gallery feed uses. The video is the one of the
+    page language (Sample.video_url_for: the English version in the English view when there is one)."""
     if not defining_sample or defining_sample.status != 'published' or defining_sample.deleted_at:
         return None, None, None
     if not (defining_sample.image or defining_sample.video_url):
         return None, None, None
-    thumbnail = photo_url(defining_sample, thumb=True) if defining_sample.image else defining_sample.thumbnail
+    video_url = defining_sample.video_url_for(lang)
+    video_id = youtube_id(video_url) if video_url else None
+    # without a photo, the preview is the YouTube still of the video the page plays
+    thumbnail = (photo_url(defining_sample, thumb=True) if defining_sample.image else
+                 f'https://i.ytimg.com/vi/{video_id}/hqdefault.jpg' if video_id else defining_sample.thumbnail)
     image_url = photo_url(defining_sample) if defining_sample.image else None
-    video_id = youtube_id(defining_sample.video_url) if defining_sample.video_url else None
     return thumbnail, image_url, video_id
 
 

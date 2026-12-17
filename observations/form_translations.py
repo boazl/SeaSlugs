@@ -64,6 +64,10 @@ FORM_TRANSLATIONS = {
     'יום': 'Day',
     'עומק במטרים': 'Depth (m)',
     'קישור YouTube': 'YouTube link',
+    'קישור YouTube לגרסה האנגלית (רשות)': 'YouTube link to the English version (optional)',
+    'גרסה של אותו סרטון עם כיתוב או קריינות באנגלית. בתצוגה האנגלית של האתר יוצג הסרטון הזה במקום הקישור הרגיל; בתצוגה העברית — הקישור הרגיל.':
+        'A version of the same video with English titles or narration. The site’s English view shows this video instead of the '
+        'regular link; the Hebrew view shows the regular link.',
     'אפשר להשאיר ריק כאשר מעלים תמונה. ניתן להוסיף סרטון בהמשך.': 'May be left empty when a photo is uploaded. A video can be added later.',
     'תמונה חלופית (רשות)': 'Alternate photo (optional)',
     'JPEG, PNG או WebP, עד 10MB ועד 25 מיליון פיקסלים. מומלץ צילום רוחבי 1920×1080 ומעלה. נשמור JPEG עד 1920×1080, ללא חיתוך או הגדלת תמונה קטנה. תמונה שהועלתה תשמש כתצוגה מקדימה לסרטון; ללא סרטון תיפתח התמונה המלאה. ללא תמונה נשתמש בתצוגה המקדימה של YouTube. העלו רק תמונות שיש לכם הרשאה לפרסם.':

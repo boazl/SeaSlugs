@@ -283,6 +283,12 @@ Counts are from the local DB on 2026-10-30. Table names are Django's defaults un
     `localize_errors`, `views._validate_localized` (`test_add_pages_english.py`).
   - Media: `image` (stored photo) and/or `video_url` (YouTube). `gallery_source` FK→Sample means
     "show another observation's photo", and the image follows its source.
+  - `video_url_en` (optional): an English version of the same video. In the English view every place that plays or
+    links the observation's video uses it when set (`Sample.video_url_for(lang)`, `show_language_video`;
+    `taxon_media(sample, lang)` for the species / taxon / trip page heroes; catalog.js `video_id_en` and app.js
+    `videoOf`); the Hebrew view keeps `video_url`. Needs a `video_url` and must differ from it. Travels with the
+    samples table; a row from an older file keeps the target's value (`sample_transfer.KEEP_IF_MISSING`). Local / Drive
+    copies, ratings and views stay one per observation.
   - `image_hash` (sha256).
   - `transfer_id`: a UUID that stays the same in both environments and is the transfer key.
   - Other fields: `site`, `day`, `depth`, `title`, `title_en`, `note_he`, `note_en`, `gallery_order`,
@@ -1255,6 +1261,7 @@ Catalogue of test modules (test count) and what each guards:
 | `test_article_table_icon` | 2 | An article without a picture shows a table icon (library and article links), never an empty image |
 | `test_articles` | 73 | Article library, sections on pages, PDFs, previews, site-written articles, home articles |
 | `test_article_figure_pair` | 6 | Side-by-side figures: import (`class="pair"`), one row per two marked figures, lone / third stay full width, admin field, transfer (old files → False) |
+| `test_english_video` | 8 | English version of an observation's video: model choice and validation, species page (main, cards, ?obs), genus page and trip hero, catalog.js + app.js `videoOf`, observation form field, samples transfer (older file keeps the value) |
 | `test_home_content` | 47 | SEO phase 3: server-rendered home content in both languages, editable home texts |
 | `test_gallery` | 37 | `/observations/` filters, manager-only owner filter, sort, dropdown options |
 | `test_trip_manage` | 33 | Trip management page, filters, suggested name and code |

@@ -316,7 +316,7 @@ class SampleForm(forms.ModelForm):
     trip = TripChoiceField(label='מסע צלילה', queryset=DiveTrip.objects.exclude(code__in=LIBRARY_TRIP_CODES), required=False, help_text=TRIP_HELP)
     class Meta:
         model = Sample
-        fields = ['title','title_en','kind','order','family','genus','species','full_name','identification_qualifier','life_stage','species_other','trip','site','site_other','day','depth','video_url','image','note_he','note_en']
+        fields = ['title','title_en','kind','order','family','genus','species','full_name','identification_qualifier','life_stage','species_other','trip','site','site_other','day','depth','video_url','video_url_en','image','note_he','note_en']
         widgets = {'note_he': forms.Textarea(attrs={'rows': 3}), 'note_en': forms.Textarea(attrs={'rows': 3, 'dir': 'ltr'})}
         widgets = {'image': SampleImageInput,
                    'order': forms.TextInput(attrs={'list': 'order-options', 'autocomplete': 'off', 'placeholder': 'הקלידו לחיפוש…'}),

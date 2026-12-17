@@ -820,6 +820,11 @@ function mediaMarks(samples) {
     return [mark];
 }
 
+// The video an observation or collection plays in the page language: its English version (video_id_en) in the
+// English view when there is one (Sample.video_url_en; mirrors Sample.video_url_for).
+function videoOf(item) {
+    return (language === 'en' && item.video_id_en) || item.video_id;
+}
 function showMedia(video_id, image_url, title, subtitle) {
     document.querySelector('#playerTitle').textContent = title;
     document.querySelector('#playerRegion').textContent = subtitle;
@@ -852,7 +857,7 @@ function openDialog() {
 }
 function playSampleOf(species, sample, button) {
     if (button) opener = button;
-    showMedia(sample.video_id, sample.image_url, species.title, sampleSubtitle(sample));
+    showMedia(videoOf(sample), sample.image_url, species.title, sampleSubtitle(sample));
     openDialog();
 }
 function openSpeciesDialog(species, button) {
@@ -893,7 +898,7 @@ function playCollection(c, button) {
     state.collection = String(c.trip_id);
     search.value = '';
     render();
-    showMedia(c.video_id, c.image_url, collectionName(c), [galleryTitle(c) ? collectionTitle(c) : '', collectionSubtitle(c)].filter(Boolean).join(' · '));
+    showMedia(videoOf(c), c.image_url, collectionName(c), [galleryTitle(c) ? collectionTitle(c) : '', collectionSubtitle(c)].filter(Boolean).join(' · '));
     openDialog();
 }
 

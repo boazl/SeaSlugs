@@ -89,6 +89,8 @@ def gallery_file(request, filename='index.html'):
                 'photographer_en': s.photographer_display_name('en'),
                 'year': s.trip.year, 'month': s.trip.month,
                 'video_id': youtube_id(s.video_url) if s.video_url else None,
+                # the English version of the video (Sample.video_url_en), played in the English view
+                'video_id_en': youtube_id(s.video_url_en) if s.video_url and s.video_url_en else None,
                 'image_url': photo_url(s) if s.image else None,
                 'thumbnail': photo_url(s, thumb=True) if s.image else s.thumbnail,
                 # The audience ratings and views of its photo / video (observations/ratings.py) -- never shown in
@@ -309,6 +311,7 @@ def gallery_file(request, filename='index.html'):
                 'region': str(region.pk), 'year': item.trip.year, 'month': item.trip.month,
                 'country': item.trip.country.name, 'country_en': item.trip.country.name_en or item.trip.country.name,
                 'video_id': youtube_id(item.video_url) if item.video_url else None,
+                'video_id_en': youtube_id(item.video_url_en) if item.video_url and item.video_url_en else None,
                 'image_url': photo_url(item) if item.image else None,
                 'thumbnail': photo_url(item, thumb=True) if item.image else item.thumbnail,
                 'species_count': item.trip.display_species_count,

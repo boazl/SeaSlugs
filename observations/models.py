@@ -993,6 +993,10 @@ class Sample(models.Model):
     depth = models.DecimalField('עומק במטרים', max_digits=6, decimal_places=1, null=True, blank=True, validators=[MinValueValidator(0)])
     transfer_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     video_url = models.URLField('קישור YouTube', blank=True, validators=[youtube_id])
+    # An optional English version of the same video (English titles / narration): the English view shows it in place of
+    # video_url wherever the observation's video plays (video_url_for); the Hebrew view keeps video_url.
+    video_url_en = models.URLField('קישור YouTube לגרסה האנגלית (רשות)', blank=True, validators=[youtube_id],
+        help_text='גרסה של אותו סרטון עם כיתוב או קריינות באנגלית. בתצוגה האנגלית של האתר יוצג הסרטון הזה במקום הקישור הרגיל; בתצוגה העברית — הקישור הרגיל.')
     # The file name of this observation's video inside its trip's local_video_folder (see local_videos.py).
     local_video_file = models.CharField('שם קובץ הסרטון במק', max_length=255, blank=True, validators=[validate_local_video_file],
         help_text='שם הקובץ בלבד (למשל Phyllidia ocellata.mp4), בתוך תיקיית הסרטונים של מסע הצלילה.')
@@ -1094,6 +1098,14 @@ class Sample(models.Model):
         does (see full_name_for). `registered_users` is accepted only so older callers keep
         working."""
         return full_name_for(self.owner, lang) or 'שם הצלם לא צוין'
+    def video_url_for(self, lang):
+        """The observation's YouTube link in `lang`: the English version in the English view when there is one."""
+        return self.video_url_en if lang == 'en' and self.video_url and self.video_url_en else self.video_url
+    def show_language_video(self, lang):
+        """For a page in `lang`: this object's video_url becomes the link of that language (in memory only -- the page
+        renders it; never saved), so every place on the page that plays or links the video uses the right version."""
+        self.video_url = self.video_url_for(lang)
+        return self
     @property
     def thumbnail(self):
         return self.image.url if self.image else (f'https://i.ytimg.com/vi/{youtube_id(self.video_url)}/hqdefault.jpg' if self.video_url else '')
@@ -1220,6 +1232,14 @@ class Sample(models.Model):
             errors.update(self.planned_errors())
         elif not self.video_url and not self.image and self.kind not in (self.Kind.ORDER, self.Kind.FAMILY, self.Kind.GENUS):
             errors['video_url'] = 'יש לספק קישור YouTube או להעלות תמונה, או את שניהם.'
+        if self.video_url_en and not self.video_url:
+            errors['video_url_en'] = 'גרסה אנגלית של הסרטון היא תוספת לקישור ה-YouTube הרגיל: יש למלא קודם את הקישור הרגיל.'
+        elif self.video_url_en and self.video_url:
+            try:
+                if youtube_id(self.video_url_en) == youtube_id(self.video_url):
+                    errors['video_url_en'] = 'הגרסה האנגלית זהה לקישור הרגיל. יש להזין סרטון אחר, או להשאיר ריק.'
+            except ValidationError:
+                pass
         if self.kind in (self.Kind.SPECIES, self.Kind.COLLECTION) and self.trip_id and self.trip.start_date() and self.trip.start_date() > date.today():
             errors['trip'] = ('המסע עדיין לא התקיים, ולכן אי אפשר להוסיף לו תצפית עם מדיה. '
                               'לתכנון מסע בחרו את הסוג "תכנון מסע צלילות".')
