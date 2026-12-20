@@ -57,8 +57,11 @@ moves only through the admin transfer tools (§10).
   2. Makes a verified SQLite backup (`backup` API + `PRAGMA integrity_check`) to
      `/var/data/backups/before-deploy-*.sqlite3`.
   3. Runs `migrate --noinput`.
-  4. Starts `gunicorn config.wsgi --workers 1 --threads 2 --timeout 300`. One worker is deliberate:
-     SQLite allows a single writer.
+  4. Starts `gunicorn config.wsgi --workers 1 --threads 8 --timeout 300`. One worker is deliberate:
+     SQLite allows a single writer. 8 threads (was 2, until 20/12/2026): crawler bursts (a mobile-Chrome crawler on
+     16/12/2026, OAI-SearchBot on 19/12/2026) took both threads, Render's 5-second `/healthz` check waited in the
+     queue and Render restarted the service. Together with the `/catalog.js` cache and the robots.txt rule for the
+     rating endpoints (below). Tests: `test_catalog_cache`.
 - **Deploys:** auto-deploy on commit. A push to `main` deploys.
 - **Environment variables:**
   - `DJANGO_ENV=production`
@@ -128,7 +131,8 @@ config/
                      whitenoise, logging of 500s to console, email, upload limits
   urls.py            all routes (public pages, admin tools, sitemap, robots, gallery files)
   views.py           gallery_file (serves dist/ files; renders dist/index.html as a Django template;
-                     builds /catalog.js from the DB on every request), healthz, robots.txt,
+                     builds /catalog.js from the DB; its visitor-independent part is cached for
+                     CATALOG_CACHE_SECONDS by observations/catalog_cache.py), healthz, robots.txt,
                      analytics opt-out cookie
 dist/                the public gallery (home page), served by config/views.gallery_file
   index.html         home page template (Django template syntax inside; server-rendered SEO text)
@@ -592,7 +596,7 @@ Counts are from the local DB on 2026-10-30. Table names are Django's defaults un
 | URL | What |
 |---|---|
 | `/` (`?lang=en`) | Home page + gallery. `dist/index.html` is rendered server-side with home texts, SEO text, sections in both languages as JSON, and articles; then `app.js` runs the gallery. `/index.html` → 301 `/`. |
-| `/catalog.js` | `window.SEASLUGS = {species, collections, areas, regions, sites, trips, taxa}`, built from the DB per request (`no-store`). |
+| `/catalog.js` | `window.SEASLUGS = {species, collections, areas, regions, sites, trips, taxa, viewer, my_ratings}`, built from the DB (`no-store`). The visitor-independent part is kept 60 s (`CATALOG_CACHE_SECONDS`, `observations/catalog_cache.py`, 0 in the test suite); any save / delete of an observations model empties it at once, except the visit and rating logs (ActivityEvent, DailyPageView, DailyVisitor, MediaRating), so ratings and view counts may lag up to 60 s. `viewer` and `my_ratings` are per request. Per process: the Mac and the live site never share it. |
 | `/species/<slug>/` | Species-in-area page: hero video or photo, facts, all observations of that SpeciesArea, articles, note, share link (and, with a video, a second link with `?play=1`: the page opens and the main YouTube video starts by itself, muted, as browsers require). An extra observation's card ("תצפיות נוספות") opens its edit page for a visitor who may edit it (manager: any; owner: their own), with "צפייה בתמונה" / "צפייה בסרטון" links for the lightbox; for everyone else the card opens the photo or video on the page. |
 | `/genus/<name>/` | Genus page: description, identification text, identification file (preview of a chosen PDF page in a box; the box opens the PDF at that page; he/en file with fallback), species cards, sources.  Species cards are one per species like the gallery (`gallery_data.group_area_cards`): the Mediterranean card, else the one with the most observations, with an "N areas" button that opens the others (also on family / order pages). |
 | `/trip/<code>/` | Dive-trip page (`trip_page.py`, keyed by the permanent `DiveTrip.code`): the trip's collection observation -- video, photo, for managers the local / Google Drive copy and an edit button -- the trip's place, date, description and articles, then one card per species observed on the trip (a species is observed at most once per trip, so no count), each linking to that observation on its species page (`#obs-<pk>`). 404 without a published collection observation that the gallery shows. The gallery's collection card and the trips page's video card open it; listed in the sitemap. |
@@ -605,7 +609,7 @@ Counts are from the local DB on 2026-10-30. Table names are Django's defaults un
 | `/observations/trips/manage/`, `trips/add/`, `trips/suggest/` | Trip management for members (suggested name/code, see `trip_naming.py`); a state switch (`?state=held` default / `planned` = not started yet, `views.future_trips_q`; never both) with counts, kept by the filters and sort links; a series is one entry (`views.group_series`): the trips whose `summary_trip` is listed follow it by date, indented (`in-series`, ↳), and counts once (`views.series_count`, in the state counts and the total); no "add observation" link on planned trips; the observations column does not count a dive-trip planning |
 | `/observations/signup/`, `login/`, `logout/`, `profile/`, `partners/` | Community (sign-up asks the name in Hebrew and in English) |
 | `/observations/home-text/` | Manager editor for home-page sections |
-| `/sitemap.xml`, `/robots.txt`, `/healthz` | SEO and health |
+| `/sitemap.xml`, `/robots.txt`, `/healthz` | SEO and health. robots.txt also disallows `/observations/*/rating/` and `/observations/*/viewed/` (the gallery script's per-observation calls, which a rendering crawler fired by the dozen). |
 | `/analytics/exclude/`, `/analytics/include/` | Owner's GA opt-out cookie (not linked anywhere); also stops the site's own visit counter |
 | `/observations/trips/#planning` | The dive trips page's "תכנון מסעות צלילה" section (§7.6) |
 | `/planning/`, `/planning/<trip code>/` | The open plannings; one planning's page (§7.6) |

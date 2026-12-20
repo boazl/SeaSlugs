@@ -5,6 +5,7 @@ Use Python 3, branch main, empty Root Directory, the selected paid single instan
 - Build Command: `bash build.sh`
 - Start Command: `bash start.sh`
 - Health Check Path: `/healthz`
+  (gunicorn runs 8 threads -- `start.sh` -- so crawler bursts cannot leave the 5-second check waiting)
 - Pre-Deploy Command: empty (the disk is unavailable during this phase)
 - Auto-Deploy: Off initially
 

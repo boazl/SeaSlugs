@@ -253,3 +253,8 @@ EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'true').strip().lower() not in ('false', '0', '')
 DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL') or 'webmaster@localhost'
 NEW_USER_NOTIFICATION_EMAIL = os.environ.get('NEW_USER_NOTIFICATION_EMAIL', '')
+
+# /catalog.js keeps its visitor-independent part this many seconds (observations/catalog_cache.py), so crawler
+# bursts do not rebuild the whole catalogue on every request. 0 in the test suite: tests see every change at once
+# (test_catalog_cache turns it on itself).
+CATALOG_CACHE_SECONDS = 0 if (len(sys.argv) > 1 and sys.argv[1] == "test") else 60

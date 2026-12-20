@@ -26,4 +26,6 @@ for database, prefix in ((root / "db.sqlite3", "before-deploy-"), (root / "suppo
 PYTHON
 python manage.py migrate --noinput
 python manage.py migrate --database support --noinput
-exec gunicorn config.wsgi:application --bind "0.0.0.0:${PORT:-8000}" --workers 1 --threads 2 --timeout 300 --access-logfile - --error-logfile -
+# 8 threads: a crawler's parallel requests must not occupy every thread and leave Render's 5-second /healthz
+# check waiting (the health-check failures of 16/12/2026 and 19/12/2026 ran with 2 threads). test_catalog_cache.
+exec gunicorn config.wsgi:application --bind "0.0.0.0:${PORT:-8000}" --workers 1 --threads 8 --timeout 300 --access-logfile - --error-logfile -
