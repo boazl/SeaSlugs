@@ -1886,7 +1886,7 @@ def local_video(request, pk):
 
 def photo(request,pk):
     """An observation's photo (photos.py): ?size=thumb a cached small copy for the gallery's cards; a public photo at
-    its current version (?v=) cached by the browser for a year, other public requests for 5 minutes with an ETag;
+    its current version (?v=) cached by the browser for a year, other public requests checked on every load (ETag);
     a photo that is not public never cached."""
     from django.http import HttpResponseNotModified
     from .photos import VERSION_LENGTH, thumbnail_path
@@ -1896,9 +1896,14 @@ def photo(request,pk):
     if not item.image: raise Http404
     thumb=request.GET.get('size')=='thumb'
     etag=f'"{item.image_hash}{"-t" if thumb else ""}"' if item.image_hash else None
+    # Only an address that carries the photo's current version (?v=, photos.photo_url) may be kept unasked: any other
+    # (the edit form's preview, the observations list, the species page's thumbnails) is checked with the server on
+    # every load -- an unchanged photo answers 304 at once, a replaced one shows at once. It used to be kept for 5
+    # minutes, so a just-replaced photo looked unchanged and was uploaded again and again.
+    current=bool(item.image_hash) and request.GET.get('v')==item.image_hash[:VERSION_LENGTH]
     if public and etag and request.headers.get('If-None-Match')==etag:
         response=HttpResponseNotModified(); response['ETag']=etag
-        response['Cache-Control']='public, max-age=300'
+        response['Cache-Control']='public, max-age=31536000, immutable' if current else 'no-cache'
         return response
     # A photo whose file is not in this environment's storage (not transferred yet, /admin/images/) is "not found",
     # not a server error.
@@ -1910,7 +1915,6 @@ def photo(request,pk):
     if not public:
         response['Cache-Control']='private, no-store'
     else:
-        current=bool(item.image_hash) and request.GET.get('v')==item.image_hash[:VERSION_LENGTH]
-        response['Cache-Control']='public, max-age=31536000, immutable' if current else 'public, max-age=300'
+        response['Cache-Control']='public, max-age=31536000, immutable' if current else 'no-cache'
         if etag: response['ETag']=etag
     return response

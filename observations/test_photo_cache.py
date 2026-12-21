@@ -16,7 +16,8 @@ class PhotoCacheTests(TestCase):
     """Gallery photos load fast: the catalog's card picture is a small cached copy (?size=thumb, THUMB_SIZE px, kept
     under MEDIA_ROOT/cache/thumbs/ and never listed by the image manager); a public photo at its current version (?v=
     image hash) is sent "public, max-age=1 year, immutable" with an ETag, and a repeated request gets 304; a new photo
-    gets a new address; a photo that is not public (pending) stays "private, no-store"."""
+    gets a new address; any other address of a public photo is "no-cache" (checked with an ETag on every load, so a
+    replaced photo shows at once); a photo that is not public (pending) stays "private, no-store"."""
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(); self.addCleanup(self.tmp.cleanup)
@@ -55,7 +56,23 @@ class PhotoCacheTests(TestCase):
         etag = response['ETag']; response.close()
         self.assertEqual(self.client.get(url, HTTP_IF_NONE_MATCH=etag).status_code, 304)
         old = self.client.get(f'/observations/{self.sample.pk}/photo/?v=0000000000')   # an old version's address
-        self.assertEqual(old['Cache-Control'], 'public, max-age=300'); old.close()
+        self.assertEqual(old['Cache-Control'], 'no-cache'); old.close()
+
+    def test_an_address_without_the_version_is_checked_on_every_load(self):
+        # The edit form's preview, the observations list and the species page's thumbnails use the plain address:
+        # after a photo is replaced it must show at once (it was kept for 5 minutes, so a replaced photo looked
+        # unchanged and was uploaded again); an unchanged photo answers 304.
+        plain = f'/observations/{self.sample.pk}/photo/'
+        response = self.client.get(plain)
+        self.assertEqual(response['Cache-Control'], 'no-cache')
+        etag = response['ETag']; response.close()
+        again = self.client.get(plain, HTTP_IF_NONE_MATCH=etag)
+        self.assertEqual((again.status_code, again['Cache-Control']), (304, 'no-cache'))
+        out = BytesIO(); Image.new('RGB', (300, 200), 'red').save(out, 'JPEG')
+        self.sample.image.save('v-aplysia-argus.jpg', ContentFile(out.getvalue()), save=False)
+        self.sample.save_reviewed()
+        replaced = self.client.get(plain, HTTP_IF_NONE_MATCH=etag)
+        self.assertEqual(replaced.status_code, 200); replaced.close()
 
     def test_a_photo_that_is_not_public_is_never_cached(self):
         Sample.objects.filter(pk=self.sample.pk).update(status='pending')
