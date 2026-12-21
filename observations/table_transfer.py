@@ -391,9 +391,15 @@ def apply(document, expected, actor=None, backup=None):
                 user = item['object']
                 if actor and user.pk == actor.pk and not (user.is_active and user.is_staff and user.is_superuser):
                     raise ValidationError('לא ניתן להסיר את גישת המנהל שמבצע את ההעברה. יש לבצע שינוי זה דרך מנהל אחר.')
+        previous_identities = {}
         if document['table'] == 'samples':
             from .sample_transfer import free_transfer_ids
             free_transfer_ids([item['object'] for item in items if item['action'] in ('new','update')])
+            # where each updated observation was before (a species changed at the source moves it to another card)
+            for item in items:
+                if item['action'] == 'update' and item['object'].pk:
+                    before = Sample.objects.select_related('trip').filter(pk=item['object'].pk).first()
+                    if before is not None: previous_identities[item['object'].pk] = before.gallery_identity()
         for item in items:
             if item['action'] in ('new','update'):
                 item['object'].save()
@@ -465,6 +471,15 @@ def apply(document, expected, actor=None, backup=None):
                         defaults={'defining_sample': SpeciesArea.pick_defining_sample(
                             sample.species_id, sample.trip.country_id, sample.trip.sea_id, sample.undetermined_variant)},
                     )
+                previous = previous_identities.get(sample.pk)
+                if previous and previous != sample.gallery_identity():
+                    # the card it left hands over its defining sample; emptied, its address leads to the new card
+                    SpeciesArea.objects.filter(
+                        species_id=previous[0], country_id=previous[1], sea_id=previous[2],
+                        undetermined_variant=previous[3], defining_sample_id=sample.pk,
+                    ).update(defining_sample=SpeciesArea.pick_defining_sample(*previous))
+                    from .species_redirects import record_move
+                    record_move(previous, sample)
     if stale_files:
         from .media_transfer import delete_image_if_unused
         for name in stale_files: delete_image_if_unused(name)

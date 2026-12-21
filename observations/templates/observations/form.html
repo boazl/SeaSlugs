@@ -8,6 +8,7 @@
 <form method="post" action="{% url 'observation-action' form.instance.pk %}"><input type="hidden" name="action" value="delete_video">{% csrf_token %}<button type="submit" id="delete-video-btn" data-has-video="{% if form.instance.video_url %}1{% endif %}" {% if not form.instance.video_url %}disabled{% endif %}>{{ "מחיקת קישור הסרטון"|t:lang }}</button></form>
 </div>{% endif %}
 {% if observation_form and species_add_url %}<p id="species-add-holder"><a id="species-add-link" href="{{ species_add_url }}?next={{ request.path|urlencode }}{% if lang == 'en' %}&amp;lang=en{% endif %}">{{ "המין לא ברשימה? הוספת מין חדש לרשימה"|t:lang }}</a></p>{% endif %}
+{% if observation_form and form.instance.pk and form.instance.kind == 'species' and request.user.is_superuser %}<p><a href="{% url 'species-change' %}?sample={{ form.instance.pk }}">{{ "שינוי המין בכלי שינוי מין בתצפית (כולל מין חדש ותמונה)"|t:lang }}</a></p>{% endif %}
 {% if observation_form and photographer_add_url %}<p id="photographer-add-holder"><a id="photographer-add-link" href="{{ photographer_add_url }}?next={{ request.path|urlencode }}{% if lang == 'en' %}&amp;lang=en{% endif %}">{{ "הצלם לא ברשימה? הוספת צלם אורח (צלם בלי חשבון באתר)"|t:lang }}</a></p>
 <script>
 // The photographer chosen on the form travels with the "add" links (a trip is named after its photographer), so coming

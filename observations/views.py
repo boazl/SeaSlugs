@@ -1222,6 +1222,9 @@ def edit(request,pk=None):
     else:
         next_url=reverse('observations')
     old_image_name=item.image.name if item.pk and item.image else ''
+    # what the observation was before, for the species-change log (species_change.log_form_change)
+    from .species_change import _area_slug
+    old_taxon=(item.taxon_label,_area_slug(item)) if item.pk and item.kind==Sample.Kind.SPECIES and item.species_id else ('','')
     form=SampleForm(request.POST or None,request.FILES or None,instance=item,initial=initial)
     manager=is_manager(request.user)
     if not manager:
@@ -1277,7 +1280,12 @@ def edit(request,pk=None):
         if change and change['conflict'] and change['choice'] in ('merge','remove'):
             # The species was changed into one already observed on this trip, and the editor chose what happens to the two.
             done=_resolve_species_collision(request,form,item,change,manager)
-            if done is not None: return redirect(done or next_url)
+            if done is not None:
+                if change['choice']=='merge':
+                    from .species_change import log_form_change
+                    target=Sample.objects.select_related('species','trip').get(pk=change['conflict'].pk)
+                    log_form_change(target,old_taxon[0],old_taxon[1],'new',request.user)
+                return redirect(done or next_url)
             return render(request,'observations/form.html',{'form':form,'title':'תצפית / Observation','observation_form':True,
                 'trip_new_url':reverse('trip-new'),'trip_add_url':reverse('trip-add'),'species_add_url':reverse('species-new') if manager else '','next':next_url,
                 'photographer_add_url':reverse('photographer-new') if manager else '',
@@ -1341,6 +1349,8 @@ def edit(request,pk=None):
             extra_tags='new-observation' if is_new_observation else '')
         if restoring: messages.success(request,'התצפית שוחזרה והוחזרה לאתר.')
         if change:
+            from .species_change import log_form_change
+            log_form_change(item,old_taxon[0],old_taxon[1],'new' if 'image' in form.changed_data else 'kept' if change['keep'] else '',request.user)
             messages.info(request,f'המין בתצפית שונה ל־{item.taxon_label}. התצפית עודכנה במקומה: המין הקודם כבר אינו מציג אותה, והתמונה נשמרה בשם של המין החדש.')
         if change: return redirect(_url_after_species_change(item, f'{next_url}#obs-{item.pk}'))    # next_url is the old species' page
         return redirect(f'{next_url}#obs-{item.pk}')
@@ -1712,6 +1722,7 @@ def _resolve_species_collision(request,form,item,change,manager):
     from .media_transfer import delete_image_if_unused, save_images
     target=change['conflict']; choice=change['choice']
     original=Sample.objects.select_related('trip').get(pk=item.pk)
+    original_identity=original.gallery_identity() if original.status==Sample.Status.PUBLISHED else None
     old_files=set()
     if original.gallery_references.filter(deleted_at__isnull=True).exists():
         others=', '.join(str(x) for x in original.gallery_references.filter(deleted_at__isnull=True)[:5])
@@ -1747,6 +1758,8 @@ def _resolve_species_collision(request,form,item,change,manager):
     except ValidationError as exc:
         for message in exc.messages: form.add_error(None,message)
         return None
+    from .species_redirects import record_move
+    record_move(original_identity, Sample.objects.select_related('trip').get(pk=target.pk))   # its emptied card leads to the other one
     for name in old_files:
         if name!=(target.image.name if choice=='merge' else None): delete_image_if_unused(name)
     if previous_target_image and choice=='merge' and previous_target_image!=target.image.name: delete_image_if_unused(previous_target_image)

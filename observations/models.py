@@ -1450,6 +1450,9 @@ class Sample(models.Model):
                     species_id=previous_identity[0], country_id=previous_identity[1], sea_id=previous_identity[2],
                     undetermined_variant=previous_identity[3], defining_sample_id=self.pk,
                 ).update(defining_sample=SpeciesArea.pick_defining_sample(*previous_identity))
+                # a card left with no observation leads to the new one for good (SpeciesRedirect)
+                from .species_redirects import record_move
+                record_move(previous_identity, self)
     def soft_delete(self, actor):
         self.deleted_at = timezone.now(); self.deleted_by = actor
         self.save(update_fields=['deleted_at','deleted_by','updated_at'])
@@ -1751,6 +1754,42 @@ class ArticleReference(models.Model):
         ordering = ['position', 'pk']
         verbose_name = 'מקור'; verbose_name_plural = 'מקורות וקישורים'
     def __str__(self): return self.text[:60]
+
+
+class SpeciesRedirect(models.Model):
+    """A species card's old address that leads for good (301) to the card its observations moved to -- made by the
+    site itself whenever a species change in place leaves a card with no observation (species_redirects.record_move):
+    the edit form, the species-change tool (/admin/species-change/), the samples table transfer and the collision
+    merge all go through Sample.save_reviewed() or call it. Each environment records its own when the change reaches
+    it, so nothing has to travel for it. Older approved aliases stay in data/historical_species_redirects.json."""
+    old_slug = models.SlugField('כתובת ישנה', max_length=220, unique=True)
+    current_slug = models.SlugField('כתובת נוכחית', max_length=220)
+    sample_transfer_id = models.UUIDField('מזהה העברה של התצפית')
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    class Meta:
+        ordering = ['-updated_at']
+        verbose_name = 'הפניה מכתובת כרטיס ישנה'; verbose_name_plural = 'הפניות מכתובות כרטיסים ישנות'
+    def __str__(self): return f'{self.old_slug} → {self.current_slug}'
+
+
+class SpeciesChange(models.Model):
+    """One change of an observation's species made with the species-change tool (species_change.py): what it was,
+    what it became, the card addresses and what happened to the photo -- the tool's log, and the list of what to
+    bring to the other environment. Per environment; never transferred."""
+    sample = models.ForeignKey('Sample', on_delete=models.SET_NULL, null=True, blank=True, related_name='species_changes')
+    sample_transfer_id = models.UUIDField()
+    old_name = models.CharField(max_length=250)
+    new_name = models.CharField(max_length=250)
+    old_slug = models.CharField(max_length=220, blank=True)
+    new_slug = models.CharField(max_length=220, blank=True)
+    new_species = models.BooleanField(default=False)
+    photo = models.CharField(max_length=10, blank=True)       # 'new' (uploaded), 'kept' (renamed) or '' (none)
+    created_at = models.DateTimeField(auto_now_add=True)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name='+')
+    class Meta:
+        ordering = ['-created_at']
+    def __str__(self): return f'{self.old_name} → {self.new_name}'
 
 
 class SpeciesPublicationName(models.Model):

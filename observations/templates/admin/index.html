@@ -31,6 +31,7 @@ a.tool:hover,a.tool:focus{border-color:var(--link-fg);transform:translateY(-1px)
 </div>
 <h2>מינים, זיהוי ותוכן</h2>
 <div class="tool-grid">
+<a class="tool" href="{% url 'species-change' %}"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></span><span class="tool-text"><strong>שינוי מין בתצפית</strong><span>שינוי במקום, תמונה, הפניה מהכתובת הישנה ומה להעביר לסביבה השנייה</span></span></a>
 <a class="tool" href="{% url 'identification-issues' %}"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></span><span class="tool-text"><strong>בעיות זיהוי</strong><span>טבלת תיקונים, שגיאות ומחלוקות בזיהוי ובמיון של מינים בתצפיות</span></span></a>
 <a class="tool" href="{% url 'discussion-topics' %}"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M21 14a2 2 0 0 1-2 2H9l-4 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M9 9h8M9 12h5"/></svg></span><span class="tool-text"><strong>נושאים לדיון</strong><span>חילוקי דעות טקסונומיים בין WoRMS, המהדורה השלישית של <bdi dir="ltr">Gosliner et al.</bdi> ומקורות אחרים</span></span></a>
 <a class="tool" href="{% url 'missing-descriptions' %}"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h4"/></svg></span><span class="tool-text"><strong>מינים בגלריה ללא תיאור</strong><span>מינים שנוספו ועדיין לא הוזן להם תיאור</span></span></a>

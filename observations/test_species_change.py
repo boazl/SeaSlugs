@@ -182,13 +182,14 @@ class SpeciesChangeTests(SpeciesChangeBase):
 
     def test_after_a_change_you_are_not_sent_back_to_the_old_species_page_that_no_longer_exists(self):
         # The edit link on a species page carries that page as `next`: after the observation left that species (its last one),
-        # the page is a 404 -- the editor lands on the new species' page instead.
+        # the page has no observation left -- the editor lands on the new species' page instead, and since 0158 the old
+        # address itself leads there for good (301, SpeciesRedirect), so no link to it is left broken.
         old = self.old_species_page()
         response = self.post(image=png((200, 20, 30)), next=old)
         self.assertEqual(response.status_code, 302)
         self.assertNotIn(old, response['Location'])
-        self.assertEqual(self.client.get(old).status_code, 404)
         new_slug = SpeciesArea.objects.get(species=self.nigra).slug
+        self.assertRedirects(self.client.get(old), f'/species/{new_slug}/', status_code=301)
         self.assertTrue(response['Location'].startswith(f'/species/{new_slug}/'))
         self.assertEqual(self.client.get(response['Location'].split('#')[0]).status_code, 200)
 
@@ -307,3 +308,28 @@ class RestoreDeletedObservationTests(SpeciesChangeBase):
         self.assertEqual(response.status_code, 200)
         self.sample.refresh_from_db()
         self.assertIsNone(self.sample.deleted_at)
+
+
+class FormChangeLogTests(SpeciesChangeBase):
+    """A species change made in the edit form goes into the species-change tool's log too (SpeciesChange), with what
+    happened to the photo and the cards, and its old card's address leads to the new card (301); a merge is logged on
+    the observation that took the media."""
+
+    def test_form_change_is_logged(self):
+        from .models import SpeciesChange
+        old_slug = SpeciesArea.objects.get(species=self.pust).slug
+        self.post(keep_old_media='on')
+        log = SpeciesChange.objects.get()
+        new_slug = SpeciesArea.objects.get(species=self.nigra).slug
+        self.assertEqual((log.sample_id, log.old_name, log.new_name, log.photo, log.old_slug, log.new_slug),
+                         (self.sample.pk, 'Phyllidiella pustulosa', 'Phyllidiella nigra', 'kept', old_slug, new_slug))
+        self.assertRedirects(self.client.get(f'/species/{old_slug}/'), f'/species/{new_slug}/', status_code=301)
+        self.assertContains(self.client.get('/admin/species-change/'), 'Phyllidiella nigra')
+
+    def test_merge_is_logged_on_the_observation_that_took_the_media(self):
+        from .models import SpeciesChange
+        other = self.other_nigra()
+        self.post(image=png((200, 20, 30)), on_conflict='merge')
+        log = SpeciesChange.objects.get()
+        self.assertEqual((log.sample_id, log.old_name, log.new_name, log.photo), (other.pk, 'Phyllidiella pustulosa',
+                                                                                  'Phyllidiella nigra', 'new'))

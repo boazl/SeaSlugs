@@ -17,6 +17,7 @@ FORM_TRANSLATIONS = {
     'מחיקת התמונה': 'Delete the photo',
     'מחיקת קישור הסרטון': 'Delete the video link',
     'המין לא ברשימה? הוספת מין חדש לרשימה': 'Species not in the list? Add a new species',
+    'שינוי המין בכלי שינוי מין בתצפית (כולל מין חדש ותמונה)': 'Change the species with the species-change tool (a new species and photo included)',
     'הצלם לא ברשימה? הוספת צלם אורח (צלם בלי חשבון באתר)': 'Photographer not in the list? Add a guest photographer (without an account)',
     'המסע או אתר הצלילה לא ברשימה? הוספת מסע חדש (אפשר להוסיף בו גם אתר חדש)':
         'Dive trip or dive site not in the list? Add a new dive trip (a new site can be added there too)',

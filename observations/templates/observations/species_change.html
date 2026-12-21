@@ -1,0 +1,37 @@
+{% extends 'observations/base.html' %}{% block site_hero %}{% endblock %}
+{% block content %}<a href="{% url 'admin:index' %}">חזרה לניהול האתר</a> · <a href="{% url 'table-transfer' %}">העברת טבלאות</a> · <a href="{% url 'image-manager' %}">ניהול והעברת תמונות</a>
+<h1>שינוי מין בתצפית</h1>
+<p class="helptext">שינוי המין נעשה במקום: אותה תצפית ואותו מזהה העברה. אם הכרטיס הקודם נשאר בלי תצפיות, הכתובת שלו מפנה מעכשיו לכרטיס החדש (הפניה קבועה, 301) — בלי שגיאת 404. בסביבה השנייה השינוי מגיע בהעברה הרגילה, וההפניה נוצרת שם מעצמה.</p>
+{% if not sample %}<h2>בחירת התצפית</h2>
+<form method="get"><datalist id="observed-names">{% for name in observed %}<option value="{{ name }}">{% endfor %}</datalist>
+<p><label>מין: <input name="q" value="{{ q }}" list="observed-names" dir="ltr" size="34" placeholder="Sagaminopteron"></label>
+<label>מסע: <select name="trip"><option value="">— כל המסעות —</option>{% for t in trips %}<option value="{{ t.code }}"{% if t.code == trip_code %} selected{% endif %}>{{ t.title }}{% if t.year %} · {% if t.month %}{{ t.month }}/{% endif %}{{ t.year }}{% endif %} [{{ t.code }}]</option>{% endfor %}</select></label>
+<button>חיפוש</button></p><p class="helptext">אפשר לכתוב רק חלק מהשם (למשל הסוג), לבחור רק מסע, או את שניהם.</p></form>
+{% if found is not None %}{% if found %}<table class="admin-list"><thead><tr><th></th><th>#</th><th>מין</th><th>מסע</th><th>מקום</th><th>צלם</th><th>תאריך</th><th></th></tr></thead><tbody>
+{% for s in found %}<tr><td>{% if s.image %}<img src="{% url 'observation-photo' s.pk %}?size=thumb" alt="" loading="lazy" style="width:120px;border-radius:6px">{% endif %}</td>
+<td>{{ s.pk }}</td><td dir="ltr">{{ s.taxon_label }}</td><td>{{ s.trip.title }} [{{ s.trip.code }}]</td>
+<td>{{ s.trip.country.name }}{% if s.trip.region %} · {{ s.trip.region.name }}{% endif %}{% if s.site %} · {{ s.site.name }}{% endif %}</td>
+<td>{{ s.photographer_name }}</td><td>{% if s.day %}{{ s.day }}/{% endif %}{% if s.trip.month %}{{ s.trip.month }}/{% endif %}{{ s.trip.year|default:'' }}</td>
+<td><a class="button" href="?sample={{ s.pk }}">בחירה</a></td></tr>{% endfor %}</tbody></table>{% if found|length == 80 %}<p class="helptext">מוצגות 80 התוצאות הראשונות — כדאי לצמצם את החיפוש.</p>{% endif %}
+{% else %}<p>לא נמצאו תצפיות.</p>{% endif %}{% endif %}
+{% else %}<p><a href="{% url 'species-change' %}">בחירת תצפית אחרת</a></p>{% endif %}
+{% if sample %}
+<h2><span dir="ltr">{{ sample.taxon_label }}</span> <small>(תצפית #{{ sample.pk }})</small></h2>
+<p>{{ sample.trip.title }} [{{ sample.trip.code }}] · {{ sample.trip.country.name }}{% if sample.trip.region %} · {{ sample.trip.region.name }}{% endif %} · צילום: {{ sample.photographer_name }} · {% if sample.trip.month %}{{ sample.trip.month }}/{% endif %}{{ sample.trip.year|default:'' }}{% if card %} · כרטיס: <a href="{% url 'species-page' card %}" dir="ltr">{{ card }}</a>{% endif %} · <a href="{% url 'observation-edit' sample.pk %}">עריכת התצפית</a></p>
+{% if sample.image %}<p><img src="{% url 'observation-photo' sample.pk %}?size=thumb" alt="" style="max-width:420px;border-radius:8px"></p>{% endif %}
+<form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="sample" value="{{ sample.pk }}">
+{{ form.non_field_errors }}
+<datalist id="species-names">{% for name in species_options %}<option value="{{ name }}">{% endfor %}</datalist>
+{% for field in form %}<p>{{ field.label_tag }} {% if field.name == 'new_name' %}<input type="text" name="new_name" value="{{ field.value|default:'' }}" list="species-names" dir="ltr" size="40" required>{% else %}{{ field }}{% endif %}
+{% if field.help_text %}<br><span class="helptext">{{ field.help_text }}</span>{% endif %}{{ field.errors }}</p>{% endfor %}
+<p class="helptext">שם שאינו בקטלוג יתווסף אליו (הסוג חייב להיות מוכר). המחבר, או המקור והעמודים, נדרשים רק במקרה הזה.</p>
+<p><button>שינוי המין (עם גיבוי)</button></p></form>
+{% endif %}
+<h2>שינויים אחרונים — מה להעביר לסביבה השנייה</h2>
+{% if changes %}<ol>{% for c in changes %}<li id="change-{{ c.pk }}"><strong>{{ c.created_at|date:"d/m/Y H:i" }}</strong> — {% if c.sample %}<a href="{% url 'observation-edit' c.sample.pk %}">#{{ c.sample.pk }}</a> · {{ c.sample.trip.title }}{% endif %} <bdi dir="ltr">{{ c.old_name }}</bdi> ← <bdi dir="ltr">{{ c.new_name }}</bdi>
+<br>{% if c.new_slug %}כרטיס: <a href="{% url 'species-page' c.new_slug %}" dir="ltr">{{ c.new_slug }}</a>{% endif %}{% if c.redirect %} · הכתובת הקודמת <bdi dir="ltr">{{ c.old_slug }}</bdi> מפנה אליו{% elif c.old_slug and c.old_slug != c.new_slug %} · הכרטיס הקודם עדיין מציג תצפיות אחרות{% endif %}
+<br><span class="helptext">בסביבה השנייה: {% if c.new_species %}1. העברת טבלת המינים (species) · {% endif %}העברת טבלת התצפיות (samples) · העברת טבלת המינים באזורים (speciesareas){% if c.photo %} · העברת התמונה בכלי התמונות{% endif %}{% if c.photo == 'kept' %} · <strong>שינוי הכיתוב בתמונה</strong> (נשמרה התמונה הקודמת){% endif %}. ההפניה מהכתובת הקודמת נוצרת שם מעצמה בהעברת התצפיות.</span></li>{% endfor %}</ol>
+{% else %}<p>עדיין אין שינויים.</p>{% endif %}
+{% if redirects %}<h2>הפניות מכתובות כרטיסים ישנות ({{ redirects|length }})</h2>
+<ul>{% for r in redirects %}<li dir="ltr"><a href="{% url 'species-page' r.old_slug %}">{{ r.old_slug }}</a> → <a href="{% url 'species-page' r.current_slug %}">{{ r.current_slug }}</a></li>{% endfor %}</ul>{% endif %}
+{% endblock %}
