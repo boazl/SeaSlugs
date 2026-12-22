@@ -7,7 +7,8 @@ parallel; each load rebuilt the whole ~0.5 MB catalogue, the two gunicorn thread
 Rules:
 - The shared part is kept for settings.CATALOG_CACHE_SECONDS (60 by default; 0 = no cache, as in the test suite).
 - The per-visitor part (data['viewer'], data['my_ratings']) is never cached: config.views adds it per request.
-- Saving or deleting any observations model empties the cache at once, so a manager's edit shows on the next load.
+- Saving or deleting any observations model empties the cache at once, so a manager's edit shows on the next load
+  (also /sitemap.xml and the anonymous copies of the species / taxon pages, observations/page_cache.py).
   The per-environment logs written on every visit (ActivityEvent, DailyPageView, DailyVisitor) and the rating rows
   do not -- otherwise every visit would empty it; ratings and view counts may lag by up to the cache time.
 - The cache is per process (Django's default local-memory cache): the Mac and the live site never share it.
@@ -75,6 +76,9 @@ def invalidate(sender=None, **kwargs):
     if sender is not None and sender.__name__ in IGNORED_MODELS:
         return
     cache.delete_many([CACHE_KEY, TEXT_KEY, SITEMAP_KEY])
+    # and every stored copy of the public species / taxon pages (observations/page_cache.py)
+    from .page_cache import bump_version
+    bump_version()
 
 
 def connect():

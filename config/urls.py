@@ -6,6 +6,7 @@ from django.urls import path, include
 from .views import gallery_file, health, analytics_exclude, analytics_include, robots_txt
 from observations.sitemaps import SITEMAPS
 from observations.catalog_cache import cached_sitemap
+from observations.page_cache import cached_public_page
 from observations.transfer_views import transfer
 from observations.release_views import releases
 from observations.image_manager import manager as image_manager, image_file
@@ -89,12 +90,13 @@ urlpatterns = [
     path('articles/<slug:slug>/edit/', article_edit, name='article-edit'),
     path('articles/<slug:slug>/<str:lang>.pdf', article_pdf, name='article-pdf'),
     path('articles/<slug:slug>/<str:lang>.jpg', article_thumb, name='article-thumb'),
-    path('species/<slug:slug>/', species_page, name='species-page'),
+    # species / genus / order / family pages: a short-lived copy for anonymous visitors (observations/page_cache.py)
+    path('species/<slug:slug>/', cached_public_page(species_page), name='species-page'),
     path('species/<slug:slug>/article.pdf', species_article, name='species-article'),
-    path('genus/<str:name>/', genus_page, name='genus-page'),
+    path('genus/<str:name>/', cached_public_page(genus_page), name='genus-page'),
     path('trip/<str:code>/', trip_page, name='trip-page'),
-    path('order/<int:pk>/', order_page, name='order-page'),
-    path('family/<str:name>/', family_page, name='family-page'),
+    path('order/<int:pk>/', cached_public_page(order_page), name='order-page'),
+    path('family/<str:name>/', cached_public_page(family_page), name='family-page'),
     path('genus/<str:name>/article.pdf', genus_article, name='genus-article'),
     path('genus/<str:name>/identification/', genus_identification, name='genus-identification'),
     path('genus/<str:name>/identification/<str:lang>/', genus_identification, name='genus-identification-lang'),

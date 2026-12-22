@@ -271,3 +271,13 @@ THROTTLE_WINDOW_SECONDS = 10
 THROTTLE_BLOCK_SECONDS = 60
 # /sitemap.xml is kept this many seconds (emptied by any catalogue save, observations/catalog_cache.py); 0 in tests.
 SITEMAP_CACHE_SECONDS = 0 if (len(sys.argv) > 1 and sys.argv[1] == "test") else 300
+
+# Django's local-memory caches (per process). 'pages' holds the anonymous copies of the species / taxon pages
+# (observations/page_cache.py), apart from the small entries of the default cache (throttle, catalogue).
+CACHES = {
+    'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache', 'LOCATION': 'seaslugs-default'},
+    'pages': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache', 'LOCATION': 'seaslugs-pages',
+              'OPTIONS': {'MAX_ENTRIES': 1500}},
+}
+# Anonymous copies of the species / genus / family / order pages are kept this many seconds; 0 in the test suite.
+PAGE_CACHE_SECONDS = 0 if (len(sys.argv) > 1 and sys.argv[1] == "test") else 300

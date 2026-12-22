@@ -70,7 +70,15 @@ moves only through the admin transfer tools (§10).
      static / media / file paths, an observation's photo / rating / viewed / local-video (`/catalog.js` and
      `/sitemap.xml` are counted). Search-engine crawlers (Googlebot, bingbot ...) are never blocked. Live site only
      (`THROTTLE_ENABLED = PRODUCTION`, off in tests). Client IP = the first X-Forwarded-For address
-     (`activity.client_ip`). Tests: `test_throttle`. If stalls continue, the next step is the 1-CPU plan.
+     (`activity.client_ip`). Tests: `test_throttle`.
+     22/12/2026: a species page shared on Facebook (link-preview crawler + visitors from the app, many IPs) still
+     saturated 0.5 CPU, so the service moved to the 1-CPU plan (`1c-2g`) and the public species / genus / family /
+     order pages got a **short-lived copy for anonymous visitors** (`observations/page_cache.py`, wrapped in
+     `config/urls.py`): GET, anonymous, no session / messages cookie; keyed by address + `get_lang` + the analytics
+     opt-out cookie; fbclid / gclid / utm_* dropped before rendering; `PAGE_CACHE_SECONDS` (300, 0 in tests) in the
+     `pages` local-memory cache (max 1500 entries); emptied by any catalogue save (`catalog_cache.invalidate` bumps
+     the version); the CSRF token is stored as a placeholder and each served copy gets the visitor's own
+     (`get_token`); only 200 answers. Tests: `test_page_cache`.
 - **Deploys:** auto-deploy on commit. A push to `main` deploys.
 - **Environment variables:**
   - `DJANGO_ENV=production`
