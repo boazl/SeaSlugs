@@ -108,6 +108,8 @@ SUPPORT_NOTIFICATION_EMAIL = os.environ.get("SUPPORT_NOTIFICATION_EMAIL", "").st
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
+    # per-IP request limit on the live site (observations/throttle.py), before any session or DB work
+    'observations.throttle.ThrottleMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -220,6 +222,8 @@ LOGGING = {
     'loggers': {
         'django.request': {'handlers': ['console'], 'level': 'ERROR', 'propagate': False},
         'django.security': {'handlers': ['console'], 'level': 'WARNING', 'propagate': False},
+        # observations/throttle.py writes one line per blocked IP to the Render log
+        'seaslugs': {'handlers': ['console'], 'level': 'WARNING', 'propagate': False},
     },
 }
 
@@ -258,3 +262,12 @@ NEW_USER_NOTIFICATION_EMAIL = os.environ.get('NEW_USER_NOTIFICATION_EMAIL', '')
 # bursts do not rebuild the whole catalogue on every request. 0 in the test suite: tests see every change at once
 # (test_catalog_cache turns it on itself).
 CATALOG_CACHE_SECONDS = 0 if (len(sys.argv) > 1 and sys.argv[1] == "test") else 60
+
+# Per-IP request limit (observations/throttle.py): more than THROTTLE_REQUESTS page requests in
+# THROTTLE_WINDOW_SECONDS -> 429 for THROTTLE_BLOCK_SECONDS. Live site only; the Mac and the tests run without it.
+THROTTLE_ENABLED = PRODUCTION and not (len(sys.argv) > 1 and sys.argv[1] == "test")
+THROTTLE_REQUESTS = 30
+THROTTLE_WINDOW_SECONDS = 10
+THROTTLE_BLOCK_SECONDS = 60
+# /sitemap.xml is kept this many seconds (emptied by any catalogue save, observations/catalog_cache.py); 0 in tests.
+SITEMAP_CACHE_SECONDS = 0 if (len(sys.argv) > 1 and sys.argv[1] == "test") else 300

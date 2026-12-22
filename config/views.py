@@ -358,17 +358,21 @@ def gallery_file(request, filename='index.html'):
     if filename == 'catalog.js':
         import json
         from django.http import HttpResponse
-        from observations.catalog_cache import catalog_base
+        from observations.catalog_cache import catalog_base_text
         # The shared part comes from the short-lived cache (observations/catalog_cache.py); the signed-in visitor
         # (None for an anonymous one) and his own stars are per request: the cards credit and frame pictures by
         # observations/photo_credit.py's rule (app.js photoCredit). catalog.js is no-store.
         from observations.photo_credit import viewer_data
         from observations.ratings import my_rating_map
-        data = {**catalog_base(_build_catalog_base),
-                'viewer': viewer_data(request.user),
+        def dump(value):
+            return json.dumps(value, ensure_ascii=False).replace('<', '\u003c')
+        # the same text as json.dumps({**base, 'viewer': ..., 'my_ratings': ...}): the cached base without its
+        # closing brace, then the per-visitor keys (observations/catalog_cache.catalog_base_text)
+        text = (catalog_base_text(_build_catalog_base)
+                + ', "viewer": ' + dump(viewer_data(request.user))
                 # the visitor's own stars (a member's, or a guest's by his rating cookie), for the "my rating" sorts
-                'my_ratings': my_rating_map(request)}
-        response = HttpResponse('window.SEASLUGS = ' + json.dumps(data, ensure_ascii=False).replace('<', '\u003c') + ';', content_type='text/javascript; charset=utf-8')
+                + ', "my_ratings": ' + dump(my_rating_map(request)) + '}')
+        response = HttpResponse('window.SEASLUGS = ' + text + ';', content_type='text/javascript; charset=utf-8')
         response['Cache-Control'] = 'no-store'
         return response
 

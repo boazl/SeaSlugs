@@ -5,6 +5,7 @@ from django.contrib.sitemaps.views import sitemap
 from django.urls import path, include
 from .views import gallery_file, health, analytics_exclude, analytics_include, robots_txt
 from observations.sitemaps import SITEMAPS
+from observations.catalog_cache import cached_sitemap
 from observations.transfer_views import transfer
 from observations.release_views import releases
 from observations.image_manager import manager as image_manager, image_file
@@ -102,7 +103,8 @@ urlpatterns = [
     path('order/<int:pk>/article.pdf', order_article, name='order-article'),
     # Must come before the catch-all gallery-file pattern below, or that route (which only
     # knows about the static dist/ files) would swallow this request first.
-    path('sitemap.xml', sitemap, {'sitemaps': SITEMAPS}, name='sitemap'),
+    # kept a few minutes, emptied by any catalogue save (observations/catalog_cache.cached_sitemap)
+    path('sitemap.xml', cached_sitemap(sitemap), {'sitemaps': SITEMAPS}, name='sitemap'),
     path('robots.txt', robots_txt, name='robots'),
     path('admin/', admin.site.urls),
     path('', gallery_file, name='gallery'),

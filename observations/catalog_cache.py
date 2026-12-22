@@ -16,6 +16,8 @@ from django.conf import settings
 from django.core.cache import cache
 
 CACHE_KEY = 'seaslugs-catalog-base'
+TEXT_KEY = 'seaslugs-catalog-base-text'
+SITEMAP_KEY = 'seaslugs-sitemap'
 DEFAULT_SECONDS = 60
 # models written on ordinary visits: they never change the catalogue's species, cards or taxa
 IGNORED_MODELS = {'ActivityEvent', 'DailyPageView', 'DailyVisitor', 'MediaRating'}
@@ -25,22 +27,54 @@ def cache_seconds():
     return getattr(settings, 'CATALOG_CACHE_SECONDS', DEFAULT_SECONDS)
 
 
-def catalog_base(build):
-    """The cached result of build(), rebuilt when missing or after cache_seconds()."""
+def catalog_base_text(build):
+    """The visitor-independent part of /catalog.js already serialised: '{"species": ..., "taxa": {...}' -- the
+    JSON object without its closing brace, the same text as before the cache -- so a cached load does not re-serialise ~0.5 MB.
+    config.views appends the per-visitor keys and the closing brace."""
+    import json
+
+    def serialise():
+        text = json.dumps(build(), ensure_ascii=False).replace('<', '\u003c')
+        assert text.endswith('}') and text != '{}'
+        return text[:-1]
     seconds = cache_seconds()
     if seconds <= 0:
-        return build()
-    data = cache.get(CACHE_KEY)
-    if data is None:
-        data = build()
-        cache.set(CACHE_KEY, data, seconds)
-    return data
+        return serialise()
+    text = cache.get(TEXT_KEY)
+    if text is None:
+        text = serialise()
+        cache.set(TEXT_KEY, text, seconds)
+    return text
+
+
+def cached_sitemap(view):
+    """Wraps django.contrib.sitemaps' view: the rendered /sitemap.xml is kept SITEMAP_CACHE_SECONDS (300; 0 in the
+    tests) and emptied with the catalogue cache. Only plain GETs without a query string are cached."""
+    from functools import wraps
+    from django.http import HttpResponse
+
+    @wraps(view)
+    def wrapper(request, *args, **kwargs):
+        seconds = getattr(settings, 'SITEMAP_CACHE_SECONDS', 300)
+        if seconds <= 0 or request.method != 'GET' or request.META.get('QUERY_STRING'):
+            return view(request, *args, **kwargs)
+        stored = cache.get(SITEMAP_KEY)
+        if stored is None:
+            response = view(request, *args, **kwargs)
+            if hasattr(response, 'render'):
+                response.render()
+            if response.status_code != 200:
+                return response
+            stored = (response.content, response['Content-Type'])
+            cache.set(SITEMAP_KEY, stored, seconds)
+        return HttpResponse(stored[0], content_type=stored[1])
+    return wrapper
 
 
 def invalidate(sender=None, **kwargs):
     if sender is not None and sender.__name__ in IGNORED_MODELS:
         return
-    cache.delete(CACHE_KEY)
+    cache.delete_many([CACHE_KEY, TEXT_KEY, SITEMAP_KEY])
 
 
 def connect():

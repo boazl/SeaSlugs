@@ -62,6 +62,15 @@ moves only through the admin transfer tools (§10).
      16/12/2026, OAI-SearchBot on 19/12/2026) took both threads, Render's 5-second `/healthz` check waited in the
      queue and Render restarted the service. Together with the `/catalog.js` cache and the robots.txt rule for the
      rating endpoints (below). Tests: `test_catalog_cache`.
+     The 0.5-CPU instance still stalled ~30 s under a vulnerability scanner's burst (20-21/12/2026: Python runs one
+     thread at a time, more threads add no CPU), so since 21/12/2026 a **per-IP request limit** guards it
+     (`observations/throttle.py`, `ThrottleMiddleware` right after WhiteNoise): more than `THROTTLE_REQUESTS` (30)
+     page requests in `THROTTLE_WINDOW_SECONDS` (10) -> 429 + Retry-After for `THROTTLE_BLOCK_SECONDS` (60), one
+     `seaslugs.throttle` warning line in the Render log per block. Not counted: `/healthz`, `/robots.txt`, `/admin/`,
+     static / media / file paths, an observation's photo / rating / viewed / local-video (`/catalog.js` and
+     `/sitemap.xml` are counted). Search-engine crawlers (Googlebot, bingbot ...) are never blocked. Live site only
+     (`THROTTLE_ENABLED = PRODUCTION`, off in tests). Client IP = the first X-Forwarded-For address
+     (`activity.client_ip`). Tests: `test_throttle`. If stalls continue, the next step is the 1-CPU plan.
 - **Deploys:** auto-deploy on commit. A push to `main` deploys.
 - **Environment variables:**
   - `DJANGO_ENV=production`
@@ -596,7 +605,7 @@ Counts are from the local DB on 2026-10-30. Table names are Django's defaults un
 | URL | What |
 |---|---|
 | `/` (`?lang=en`) | Home page + gallery. `dist/index.html` is rendered server-side with home texts, SEO text, sections in both languages as JSON, and articles; then `app.js` runs the gallery. `/index.html` → 301 `/`. |
-| `/catalog.js` | `window.SEASLUGS = {species, collections, areas, regions, sites, trips, taxa, viewer, my_ratings}`, built from the DB (`no-store`). The visitor-independent part is kept 60 s (`CATALOG_CACHE_SECONDS`, `observations/catalog_cache.py`, 0 in the test suite); any save / delete of an observations model empties it at once, except the visit and rating logs (ActivityEvent, DailyPageView, DailyVisitor, MediaRating), so ratings and view counts may lag up to 60 s. `viewer` and `my_ratings` are per request. Per process: the Mac and the live site never share it. |
+| `/catalog.js` | `window.SEASLUGS = {species, collections, areas, regions, sites, trips, taxa, viewer, my_ratings}`, built from the DB (`no-store`). The visitor-independent part is kept 60 s, already serialised (`catalog_base_text`: the JSON without its closing brace; the per-visitor keys are appended) (`CATALOG_CACHE_SECONDS`, `observations/catalog_cache.py`, 0 in the test suite); any save / delete of an observations model empties it at once, except the visit and rating logs (ActivityEvent, DailyPageView, DailyVisitor, MediaRating), so ratings and view counts may lag up to 60 s. `viewer` and `my_ratings` are per request. Per process: the Mac and the live site never share it. |
 | `/species/<slug>/` | Species-in-area page: hero video or photo, facts, all observations of that SpeciesArea, articles, note, share link (and, with a video, a second link with `?play=1`: the page opens and the main YouTube video starts by itself, muted, as browsers require). An extra observation's card ("תצפיות נוספות") opens its edit page for a visitor who may edit it (manager: any; owner: their own), with "צפייה בתמונה" / "צפייה בסרטון" links for the lightbox; for everyone else the card opens the photo or video on the page. |
 | `/genus/<name>/` | Genus page: description, identification text, identification file (preview of a chosen PDF page in a box; the box opens the PDF at that page; he/en file with fallback), species cards, sources.  Species cards are one per species like the gallery (`gallery_data.group_area_cards`): the Mediterranean card, else the one with the most observations, with an "N areas" button that opens the others (also on family / order pages). |
 | `/trip/<code>/` | Dive-trip page (`trip_page.py`, keyed by the permanent `DiveTrip.code`): the trip's collection observation -- video, photo, for managers the local / Google Drive copy and an edit button -- the trip's place, date, description and articles, then one card per species observed on the trip (a species is observed at most once per trip, so no count), each linking to that observation on its species page (`#obs-<pk>`). 404 without a published collection observation that the gallery shows. The gallery's collection card and the trips page's video card open it; listed in the sitemap. |
@@ -609,7 +618,7 @@ Counts are from the local DB on 2026-10-30. Table names are Django's defaults un
 | `/observations/trips/manage/`, `trips/add/`, `trips/suggest/` | Trip management for members (suggested name/code, see `trip_naming.py`); a state switch (`?state=held` default / `planned` = not started yet, `views.future_trips_q`; never both) with counts, kept by the filters and sort links; a series is one entry (`views.group_series`): the trips whose `summary_trip` is listed follow it by date, indented (`in-series`, ↳), and counts once (`views.series_count`, in the state counts and the total); no "add observation" link on planned trips; the observations column does not count a dive-trip planning |
 | `/observations/signup/`, `login/`, `logout/`, `profile/`, `partners/` | Community (sign-up asks the name in Hebrew and in English) |
 | `/observations/home-text/` | Manager editor for home-page sections |
-| `/sitemap.xml`, `/robots.txt`, `/healthz` | SEO and health. robots.txt also disallows `/observations/*/rating/` and `/observations/*/viewed/` (the gallery script's per-observation calls, which a rendering crawler fired by the dozen). |
+| `/sitemap.xml`, `/robots.txt`, `/healthz` | SEO and health. `/sitemap.xml` is kept 300 s (`SITEMAP_CACHE_SECONDS`, `catalog_cache.cached_sitemap`, 0 in tests) and emptied with the catalogue cache. robots.txt also disallows `/observations/*/rating/` and `/observations/*/viewed/` (the gallery script's per-observation calls, which a rendering crawler fired by the dozen). |
 | `/analytics/exclude/`, `/analytics/include/` | Owner's GA opt-out cookie (not linked anywhere); also stops the site's own visit counter |
 | `/observations/trips/#planning` | The dive trips page's "תכנון מסעות צלילה" section (§7.6) |
 | `/planning/`, `/planning/<trip code>/` | The open plannings; one planning's page (§7.6) |

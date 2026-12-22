@@ -124,8 +124,41 @@ class CatalogCacheTests(SeoFixture):
         self.assertEqual(cached, fresh)
 
 
+@override_settings(SITEMAP_CACHE_SECONDS=300)
+class SitemapCacheTests(SeoFixture):
+    """/sitemap.xml is kept SITEMAP_CACHE_SECONDS (0 in the test suite) and emptied by any catalogue save."""
+
+    def setUp(self):
+        super().setUp()
+        cache.clear()
+        self.addCleanup(cache.clear)
+
+    def test_a_stored_sitemap_is_served_without_rebuilding(self):
+        first = self.client.get('/sitemap.xml')
+        self.assertEqual(first.status_code, 200)
+        self.assertTrue(first['Content-Type'].startswith('application/xml'))
+        self.assertIsNotNone(cache.get('seaslugs-sitemap'))
+        # a change that sends no save signal is not seen until the cache expires: proof the stored copy is served
+        from .models import SpeciesArea
+        SpeciesArea.objects.filter(pk=self.area.pk).update(slug='changed-without-signal')
+        second = self.client.get('/sitemap.xml')
+        self.assertEqual(second.content, first.content)
+        self.assertNotIn('changed-without-signal', second.content.decode())
+
+    def test_a_save_empties_the_stored_sitemap(self):
+        self.client.get('/sitemap.xml')
+        self.assertIsNotNone(cache.get('seaslugs-sitemap'))
+        Species.objects.get(pk=self.species.pk).save()
+        self.assertIsNone(cache.get('seaslugs-sitemap'))
+
+    def test_a_query_string_is_never_cached(self):
+        self.client.get('/sitemap.xml?x=1')
+        self.assertIsNone(cache.get('seaslugs-sitemap'))
+
+
 class CatalogCacheDefaultTests(TestCase):
     """The test suite itself runs with the cache off (config/settings.py), so no test sees another's catalogue."""
 
     def test_suite_default_is_zero(self):
         self.assertEqual(settings.CATALOG_CACHE_SECONDS, 0)
+        self.assertEqual(settings.SITEMAP_CACHE_SECONDS, 0)
