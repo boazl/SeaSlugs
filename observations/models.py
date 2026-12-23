@@ -1833,7 +1833,8 @@ class ActivityEvent(models.Model):
     """One line of the site's activity log, written automatically (activity.py) wherever the change happens -- the
     observation form, the admin, a table transfer or a script. Each environment keeps its own log (it never travels
     between the Mac and the live site): on the live site an observation appears in the log when it arrives there.
-    Public kinds are shown on the /news/ page; signup and login are seen by managers only."""
+    Public kinds are shown on the /news/ page; signup and login are seen by managers only, and so is a failed e-mail
+    (mail_failed: name is the subject, detail the recipient and the error -- mail_failures.py)."""
     class Kind(models.TextChoices):
         OBSERVATION_ADDED = 'observation_added', 'תצפית חדשה'
         VIDEO_ADDED = 'video_added', 'סרטון חדש'
@@ -1842,6 +1843,7 @@ class ActivityEvent(models.Model):
         SPECIES_CHANGED = 'species_changed', 'שינוי בהגדרת המין'
         SIGNUP = 'signup', 'הרשמה'
         LOGIN = 'login', 'כניסה'
+        MAIL_FAILED = 'mail_failed', 'שליחת מייל נכשלה'
     PUBLIC_KINDS = ('observation_added', 'video_added', 'species_new', 'observation_updated', 'species_changed')
     kind = models.CharField('סוג', max_length=30, choices=Kind.choices, db_index=True)
     created_at = models.DateTimeField('זמן', default=timezone.now, db_index=True)

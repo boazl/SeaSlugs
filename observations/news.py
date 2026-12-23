@@ -214,6 +214,7 @@ def progress_chart(lang, sea_id=None):
 
 
 def manager_data(lang):
+    from . import mail_failures
     today = timezone.localdate()
     month_ago = today - timedelta(days=29)
     views = dict(DailyPageView.objects.filter(day__gte=month_ago).values('day').annotate(n=Sum('views')).values_list('day', 'n'))
@@ -283,6 +284,7 @@ def manager_data(lang):
         'photographers_active': photographers_active,
         'country_count': sum(1 for c in countries if c['code']),
         'signups_month': ActivityEvent.objects.filter(kind='signup', created_at__gte=login_since).count(),
+        'mail_failures': mail_failures.recent(),
     }
 
 

@@ -74,8 +74,10 @@ def _send(obj, subject, lines):
     try:
         send_mail(subject=subject, message='\n'.join(lines), from_email=settings.DEFAULT_FROM_EMAIL,
                   recipient_list=[recipient], fail_silently=False)
-    except Exception:
+    except Exception as exc:
         logger.exception('Support notification e-mail failed (%s %s)', type(obj).__name__, obj.pk)
+        from observations.mail_failures import record
+        record(subject, recipient, exc)
         return False
     now = timezone.now()
     type(obj).objects.using(DB).filter(pk=obj.pk, notified_at__isnull=True).update(notified_at=now)

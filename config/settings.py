@@ -103,7 +103,8 @@ PAYPAL_CLIENT_ID = os.environ.get("PAYPAL_CLIENT_ID", "").strip()
 PAYPAL_CLIENT_SECRET = os.environ.get("PAYPAL_CLIENT_SECRET", "").strip()
 PAYPAL_RECEIVER_ID = os.environ.get("PAYPAL_RECEIVER_ID", "").strip()          # the SeaSlugs account's merchant ID
 PAYPAL_SUPPORT_ITEM_ID = os.environ.get("PAYPAL_SUPPORT_ITEM_ID", "").strip()  # blank = the payment link's own id
-SUPPORT_NOTIFICATION_EMAIL = os.environ.get("SUPPORT_NOTIFICATION_EMAIL", "").strip()
+SUPPORT_NOTIFICATION_EMAIL = (os.environ.get("SUPPORT_NOTIFICATION_EMAIL", "").strip()
+                              or os.environ.get("OWNER_NOTIFICATION_EMAIL", "").strip())
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -256,7 +257,11 @@ EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
 EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'true').strip().lower() not in ('false', '0', '')
 DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL') or 'webmaster@localhost'
-NEW_USER_NOTIFICATION_EMAIL = os.environ.get('NEW_USER_NOTIFICATION_EMAIL', '')
+# OWNER_NOTIFICATION_EMAIL: the site owner's address for the e-mails about site activity (observations/owner_notify.py:
+# forum comments, media ratings, observations added or changed); also the fallback for the sign-up and support mails.
+OWNER_NOTIFICATION_EMAIL = os.environ.get('OWNER_NOTIFICATION_EMAIL', '').strip()
+NEW_USER_NOTIFICATION_EMAIL = os.environ.get('NEW_USER_NOTIFICATION_EMAIL', '').strip() or OWNER_NOTIFICATION_EMAIL
+EMAIL_TIMEOUT = 20      # seconds: a stuck mail server must not hold a request (or a mail thread) forever
 
 # /catalog.js keeps its visitor-independent part this many seconds (observations/catalog_cache.py), so crawler
 # bursts do not rebuild the whole catalogue on every request. 0 in the test suite: tests see every change at once

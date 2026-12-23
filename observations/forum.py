@@ -294,7 +294,10 @@ def forum(request):
             if back and url_has_allowed_host_and_scheme(back, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
                 target = back.split('#')[0] + f'#m-{message.pk}'
             from .notifications import notify_forum_message
-            notify_forum_message(message, request.build_absolute_uri(forum_url(sample, anchor=f'#m-{message.pk}')))
+            link = request.build_absolute_uri(forum_url(sample, anchor=f'#m-{message.pk}'))
+            notify_forum_message(message, link)
+            from .owner_notify import forum_comment
+            forum_comment(message, link)
             return redirect(target)
 
     filters = observation_filters(request, user, lang)

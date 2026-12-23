@@ -1319,6 +1319,8 @@ def edit(request,pk=None):
             elif item.image: existing.image = canonical_image_write(item, existing)
             if item.video_url: existing.video_url = item.video_url
             existing.save_reviewed()
+            from .owner_notify import observation_saved
+            observation_saved(request, existing, False, ['תמונה / סרטון'])
             messages.success(request,'תצפית של מין זה כבר קיימת במסע זה — התמונה/הסרטון עודכנו בתצפית הקיימת במקום יצירת כפילות.')
             return redirect(f'{next_url}#obs-{existing.pk}')
         if 'image' in form.changed_data and item.image:
@@ -1339,6 +1341,9 @@ def edit(request,pk=None):
         # publish themselves when complete, the rest wait for a manager's approval.
         approve_now = manager and item.is_complete()
         item.save_reviewed(actor=request.user if approve_now else None, approve=approve_now)
+        from .owner_notify import observation_saved
+        observation_saved(request, item, is_new_observation, [] if is_new_observation else
+                          [str(form.fields[n].label or n) for n in form.changed_data if n in form.fields])
         from .photographers import mark_photographer
         mark_photographer(item.owner)        # whoever has an observation is a photographer (photographers.py)
         if old_image_name and old_image_name!=item.image.name:

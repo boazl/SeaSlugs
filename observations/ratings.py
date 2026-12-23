@@ -163,6 +163,8 @@ def rating(request, pk):
         if media is None or not 0 <= stars <= 5:
             return HttpResponseBadRequest('bad rating')
         new_visitor = rate(request, sample, media, stars)
+        from .owner_notify import media_rating
+        media_rating(request, sample, media, stars, new_visitor)
         sample.refresh_from_db()
         response = JsonResponse(my_ratings(request, sample) if not new_visitor else
                                 {**{m: None for m in MEDIA}, media: stars, 'photographer': False})

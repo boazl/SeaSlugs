@@ -88,10 +88,12 @@ moves only through the admin transfer tools (§10).
   - `GOOGLE_SITE_VERIFICATION` (Search Console meta tag content)
   - `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS`
   - `DEFAULT_FROM_EMAIL`
-  - `NEW_USER_NOTIFICATION_EMAIL` (recipient of the new-sign-up notice)
+  - `OWNER_NOTIFICATION_EMAIL` (the owner's address for the site-activity e-mails, `owner_notify.py`; also the
+    fallback recipient of the sign-up and support e-mails below)
+  - `NEW_USER_NOTIFICATION_EMAIL` (recipient of the new-sign-up notice; blank = `OWNER_NOTIFICATION_EMAIL`)
   - Support (§7.7): `SUPPORT_ENABLED`, `PAYPAL_SUPPORT_URL`, `PAYPAL_WEBHOOK_ENABLED`, `PAYPAL_ENV`,
     `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_RECEIVER_ID`, `PAYPAL_SUPPORT_ITEM_ID` (optional),
-    `SUPPORT_NOTIFICATION_EMAIL`
+    `SUPPORT_NOTIFICATION_EMAIL` (blank = `OWNER_NOTIFICATION_EMAIL`)
 - **Never** put secrets in the repository. `.secret_key`, `.env`, `*.sqlite3`, `media/`, `backups/`,
   `staticfiles/`, `*.docx` and Google Docs exports are in `.gitignore`. A Google Docs HTML export once
   leaked API keys into git and triggered a GitHub secret-scanning alert.
@@ -188,7 +190,9 @@ observations/
   names.py           scientific-name italics rule (mirrors setLatinName in app.js)
   counts.py          species/observation counter wording (mirrors app.js)
   trip_naming.py     suggested dive-trip name and code
-  notifications.py   new-user email
+  notifications.py   new-user email, forum participants' email
+  owner_notify.py    e-mails to the site owner: forum comments, ratings, observations added / changed
+  mail_failures.py   failed e-mails recorded for managers (/news/)
   activity.py        activity log (signals) and the visit counter middleware (§7.4)
   news.py            the /news/ page: activity feed, posts, progress chart, management data (§7.4)
   reference_links.py admin-only iNaturalist/WoRMS link per species
@@ -881,7 +885,18 @@ Counts are from the local DB on 2026-10-30. Table names are Django's defaults un
 - **Email** (`notifications.notify_forum_message`, migration `0095`): a message written in the forum emails the
   observation's owner and the discussion's other writers who ticked "שליחת מייל כשמגיעה תגובה חדשה בפורום" on their
   profile (`Profile.forum_email`, off by default, per environment -- not in the profiles transfer); never the writer; a
-  manager-only message goes to the owner alone. Transferred messages send nothing. Failures are only logged.
+  manager-only message goes to the owner alone. Transferred messages send nothing. A failure is logged and recorded
+  for managers (see "E-mails to the site owner" below).
+- **E-mails to the site owner** (`owner_notify.py`, to `OWNER_NOTIFICATION_EMAIL`): every forum comment (manager-only
+  ones too; not when the owner's address already gets it as a participant), every audience rating of a photo or video
+  (not the photographer's own, not a cleared rating; one mail per rater, observation and medium per 10 minutes), and
+  every observation added or changed on the observation form (status, changed fields, a link to its edit page for
+  approval; also when a new submission is folded into an existing observation). Never for the owner's own actions
+  (`activity.is_excluded_user`), transfers or imports. Sent in a background thread (synchronously under the test
+  suite's in-memory backend); `EMAIL_TIMEOUT` 20 s.
+- **Failed e-mails** (`mail_failures.py`, migration `0160`): any site e-mail that fails (owner, sign-up, forum,
+  support) is recorded as an `ActivityEvent` of kind `mail_failed` (never public: subject, recipient, error) and listed
+  for managers at the top of the management section of `/news/` ("מיילים שלא נשלחו", last 30 days).
 - **Transfer:** table `forum` in `/admin/table-transfer/` (`forum_transfer.py`), in both directions; additive, deletion
   wins, nothing removed; skips a message whose observation or writer is missing at the destination (TABLE-TRANSFER.md).
 

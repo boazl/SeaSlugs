@@ -40,8 +40,10 @@ def notify_new_user_registered(user):
             recipient_list=[recipient],
             fail_silently=False,
         )
-    except Exception:
+    except Exception as exc:
         logger.exception('Failed to send new-user notification email for %s', user.username)
+        from .mail_failures import record
+        record('SeaSlugs - New user registration', recipient, exc)
 
 
 def forum_message_recipients(message):
@@ -98,6 +100,8 @@ def notify_forum_message(message, link):
             send_mail(subject=f'SeaSlugs · תגובה חדשה בפורום / New forum comment · {label_en}{subject_line}',
                       message=body, from_email=settings.DEFAULT_FROM_EMAIL, recipient_list=[user.email], fail_silently=False)
             sent += 1
-        except Exception:
+        except Exception as exc:
             logger.exception('Failed to send forum notification email to %s', user.username)
+            from .mail_failures import record
+            record(f'SeaSlugs · תגובה חדשה בפורום · {label_he}', user.email, exc)
     return sent
