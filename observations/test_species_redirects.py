@@ -75,11 +75,14 @@ class MappingValidationTests(SimpleTestCase):
         from .test_philippines_old_addresses import OLD_SUFFIX, PHILIPPINES_OLD_ADDRESSES, RENAMED_SPECIES
         # (2026-12-14) the 84 old Philippines addresses from Search Console's 404 report
         philippines = {old + OLD_SUFFIX for old, _ in PHILIPPINES_OLD_ADDRESSES} | {old for old, _ in RENAMED_SPECIES}
+        # (2026-12-24) five more old Philippines addresses from the next 404 report (test_gsc_404_dec2026)
+        from .test_gsc_404_dec2026 import NEW_ENTRIES
+        philippines |= set(NEW_ENTRIES)
         self.assertEqual(len(set(HISTORICAL_SPECIES_REDIRECTS) - philippines - set(renamed) - set(elysia) - {flamma, discodorid, MERGED, moved, geminus, elegans, gracilis, skyleri, jorunna, sakuraeolis,
                                                                   jorunna9}), 37)
         self.assertEqual(set(HISTORICAL_SPECIES_REDIRECTS) & {MERGED}, {MERGED})
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[moved][0], 'hexabranchus-sanguineus-sinai-red-sea-gulf-of-aqaba')
-        self.assertEqual(len(HISTORICAL_SPECIES_REDIRECTS), 155)
+        self.assertEqual(len(HISTORICAL_SPECIES_REDIRECTS), 160)
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[OLD][0], CURRENT)
         for stem in UNRESOLVED:
             self.assertNotIn(stem + '-phillipines-indo-pacific', HISTORICAL_SPECIES_REDIRECTS)

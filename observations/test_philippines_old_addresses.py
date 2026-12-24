@@ -116,7 +116,9 @@ RENAMED_SPECIES = (
 )
 # Old addresses with no page to point to -- left 404 (no observation left, or deleted for an unknown reason).
 NOT_REDIRECTED = ('doto-sp', 'eubranchus-mandapamensis', 'nakamigawaia-sp', 'tenellia-sp', 'tenellia-sp-b',
-                  'phyllodesmium-sp', 'dermatobranchus-sp', 'ercolania-endophytophaga')
+                  'phyllodesmium-sp', 'dermatobranchus-sp', 'ercolania-endophytophaga',
+                  # (2026-12-24) also left 404: test_gsc_404_dec2026
+                  'unidentia-sp', 'atagema-sp-12', 'tritonia-sp-4')
 
 
 class PhilippinesOldAddressRedirectTests(SimpleTestCase):

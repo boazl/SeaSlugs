@@ -816,11 +816,14 @@ def family_page(request, name):
     """Public page for one family, keyed by name (the rare sub_family rows of one family are
     shown together): description, identification, its genera and every gallery species."""
     families = list(TaxonFamily.objects.select_related('order', 'defining_sample').filter(name=name))
-    if not families:
-        raise Http404
     ids = {f.pk for f in families}
-    areas = [a for a in gallery_areas() if a.taxon_family and a.taxon_family.pk in ids]
+    areas = [a for a in gallery_areas() if a.taxon_family and a.taxon_family.pk in ids] if families else []
     if not areas:
+        # a retired family's old address leads to the family that holds its genera now (species_redirects)
+        from .species_redirects import historical_family_redirect
+        response = historical_family_redirect(request, name)
+        if response is not None:
+            return response
         raise Http404
     family = next((f for f in families if not f.sub_family), families[0])
     children = _child_list(areas, 'taxon_genus', 'genus-page', get_lang(request))

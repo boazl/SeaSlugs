@@ -1222,6 +1222,15 @@ Done between 2026-09-26 and 2026-10-11:
      comes back to life loses its redirect. Each environment records its own when the change reaches it (the
      samples transfer does it in `table_transfer.apply`), so the redirects never travel. `redirect_target` tries the
      manifest first, then the recorded ones (a few steps).
+   - **Retired family pages** (`species_redirects.FAMILY_REDIRECTS`, since 2026-12-24): a family with no live page
+     whose genera moved answers 301 to their family now (Unidentiidae -> Piseinotecidae). GSC 404 report of
+     2026-12-24: 5 more old Philippines addresses added to the manifest; the rest get no 301 (deleted
+     observations, see the genus fallback below; `test_gsc_404_dec2026`).
+   - **Genus fallback (302, since 2026-12-24, owner's decision):** a species address with no live card and no 301
+     (manifest or recorded) leads for now to its genus page -- the slug's first word is the genus -- or, when the
+     genus has no page, to its family page (`species_redirects.taxon_fallback_redirect`, `?lang=` kept,
+     `Cache-Control: no-cache`); nowhere to go -> 404. Temporary on purpose: when an observation brings a card back
+     to the address, the species page answers again. Tests: `test_species_genus_fallback`.
 8. **Google Analytics 4** (`G-CPGTC09P2P`)
    - On every public page, **not** on `/admin/` tools.
    - Skipped when the `exclude_analytics=1` cookie is set (the owner's personal opt-out via

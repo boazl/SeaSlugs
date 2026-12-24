@@ -93,11 +93,70 @@ def redirect_target(slug):
     return None
 
 
+# Family pages whose family left the catalogue, and where its genera are now (published URLs never break: a 301).
+# Unidentiidae (2026-12-24, Search Console 404 report): the catalogue places Unidentia in Piseinotecidae.
+FAMILY_REDIRECTS = MappingProxyType({
+    'Unidentiidae': 'Piseinotecidae',
+})
+
+
+def historical_family_redirect(request, name):
+    """A 301 from a retired family's page to the family that holds its genera now, or None."""
+    target_name = FAMILY_REDIRECTS.get(name)
+    if not target_name:
+        return None
+    target = reverse('family-page', args=[target_name])
+    lang = request.GET.get('lang')
+    if lang in ('en', 'he'):
+        target += '?lang=' + lang
+    return HttpResponsePermanentRedirect(target)
+
+
+def taxon_fallback_target(slug):
+    """Where a species address with no page leads for now: its genus page (the slug's first word is the genus), or,
+    when the genus has no page either, its family page; None when neither shows anything. Temporary by design: the
+    moment an observation brings a card back to this address, the species page answers again."""
+    from .models import Species, TaxonGenus
+    from .views import gallery_areas
+    word = (slug or '').split('-', 1)[0]
+    if not word.isalpha():
+        return None
+    genus = TaxonGenus.objects.select_related('family').filter(name__iexact=word).first()
+    if genus is None:
+        known = Species.objects.filter(genus__iexact=word).values_list('genus', flat=True).first()
+        genus = TaxonGenus.objects.select_related('family').filter(name=known).first() if known else None
+    if genus is None:
+        return None
+    areas = gallery_areas()
+    if any(a.taxon_genus and a.taxon_genus.pk == genus.pk for a in areas):
+        return reverse('genus-page', args=[genus.name])
+    family = genus.family
+    if family is not None and any(a.taxon_family and a.taxon_family.name == family.name for a in areas):
+        return reverse('family-page', args=[family.name])
+    return None
+
+
+def taxon_fallback_redirect(request, slug):
+    """A temporary (302) redirect from a species address with no page to its genus (or family) page, or None.
+    302, not 301: the address is expected to come back when the species is observed again."""
+    from django.http import HttpResponseRedirect
+    target = taxon_fallback_target(slug)
+    if target is None:
+        return None
+    lang = request.GET.get('lang')
+    if lang in ('en', 'he'):
+        target += '?lang=' + lang
+    response = HttpResponseRedirect(target)
+    response['Cache-Control'] = 'no-cache'
+    return response
+
+
 def historical_species_redirect(request, slug):
-    """Return a 301 only when an approved or recorded target is a live card."""
+    """Return a 301 only when an approved or recorded target is a live card; otherwise, for now, a 302 to the
+    species' genus (or family) page (taxon_fallback_redirect); None when there is nowhere to go."""
     current = redirect_target(slug)
     if current is None:
-        return None
+        return taxon_fallback_redirect(request, slug)
     target = reverse('species-page', args=[current])
     lang = request.GET.get('lang')
     if lang in ('en', 'he'):
