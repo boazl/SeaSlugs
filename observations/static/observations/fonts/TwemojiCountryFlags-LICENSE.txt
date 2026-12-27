@@ -1,0 +1,4 @@
+TwemojiCountryFlags.woff2 -- from the npm package country-flag-emoji-polyfill 0.1.10 (TalkJS, MIT).
+The flag artwork comes from Twemoji (https://github.com/twitter/twemoji), Copyright Twitter, Inc. and other
+contributors, licensed under CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Used on the news page so the visitor-country flags show on Windows, which has no flag emoji (it shows two letters).
