@@ -119,18 +119,20 @@ class GalleryQueryTests(SimpleTestCase):
             f'const window = {{location: {{href: {json.dumps(href)}}}}};',
             "const areaLabelsData = {'sea-1': {label: 'הים התיכון', code: 'med'}, 'sea-2': {label: 'ים סוף'}};",
             "const tripLabelsData = {'7': {label: 'Trip', area: 'sea-1'}};",
+            "const spotterLabelsData = {'kier.odnim': {label: 'קייר אודנים', label_en: 'Kier Odnim'}};",
             "const LEVELS = ['order', 'suborder', 'superfamily', 'family', 'genus', 'species'];",
             "const speciesList = [{order: 'Nudibranchia', taxon_family_id: 5}];",
             "const rankKey = (sp, level) => level === 'order' ? sp.order : level === 'family' ? String(sp.taxon_family_id) : '';",
             'const drillMembers = drill => speciesList.filter(sp => rankKey(sp, drill.level) === drill.id);',
             "const nextLevel = () => 'family';",
             "const search = {value: ''};",
-            'const state = {area: "all", regions: new Set(), sites: new Set(), photographers: new Set(), years: new Set(),'
+            'const state = {area: "all", regions: new Set(), sites: new Set(), photographers: new Set(), spotters: new Set(), years: new Set(),'
             ' observations: new Set(), level: "order", drill: null, collection: null, hideTrips: false, media: new Set(), sort: "taxonomic", sortChosen: false};',
             'const driveVideoIds = new Set();   // a manager\'s page',
             'const multiObsOn = () => state.observations.has("multi");',
             'function setLevel(level) { state.level = LEVELS.includes(level) ? level : "order"; }',
-            'function defaultSort() { return multiObsOn() ? "count" : state.area === "migrant" ? "year" : "taxonomic"; }',
+            _function_source(source, 'defaultSort'),
+            _function_source(source, 'knownSpotters'),
             # the real syncSortControl drops a sort the view doesn't offer; its <select> handling is left out here
             'function syncSortControl() { if ((state.sort === "year" && state.area !== "migrant") || (state.sort === "count" && !multiObsOn())) { state.sort = defaultSort(); state.sortChosen = false; } }',
             _const_line(source, 'AREA_PSEUDO_CODES'),
@@ -158,7 +160,7 @@ class GalleryQueryTests(SimpleTestCase):
             f'const applied = applyGalleryQuery(new URLSearchParams({json.dumps(query)}));'
             'console.log(JSON.stringify({applied, area: state.area, sort: state.sort, sortChosen: state.sortChosen,'
             ' level: state.level, drill: state.drill, regions: [...state.regions], photographers: [...state.photographers],'
-            ' obs: [...state.observations], trip: state.collection, hideTrips: state.hideTrips, q: search.value}));')
+            ' spotters: [...state.spotters], obs: [...state.observations], trip: state.collection, hideTrips: state.hideTrips, q: search.value}));')
 
     def url(self, setup, href='https://seaslugs.org.il/?lang=he'):
         return self.run_js(setup + '\nconsole.log(JSON.stringify(galleryUrl()));', href)
@@ -194,6 +196,18 @@ class GalleryQueryTests(SimpleTestCase):
         # links from before the per-kind boxes carried the bare name; an unknown kind is dropped
         v = self.view('photographer=בעז+ליבס&photographer=דנה::nonsense')
         self.assertEqual(v['photographers'], ['בעז ליבס::species', 'בעז ליבס::collections'])
+
+    def test_a_spotter_link_is_alphabetical_by_default(self):
+        v = self.view('spotter=kier.odnim')
+        self.assertEqual((v['applied'], v['spotters'], v['sort'], v['sortChosen']), (True, ['kier.odnim'], 'alpha', False))
+        self.assertEqual(self.view('spotter=kier.odnim&sort=taxonomic')['sort'], 'taxonomic')
+        # the view's own address stays the short one
+        self.assertEqual(self.url('state.spotters.add("kier.odnim"); state.sort = defaultSort();'), '/?lang=he&spotter=kier.odnim')
+
+    def test_a_spotter_link_ignores_letter_case_and_unknown_names(self):
+        self.assertEqual(self.view('spotter=Kier.Odnim')['spotters'], ['kier.odnim'])
+        v = self.view('spotter=nobody')
+        self.assertEqual((v['spotters'], v['sort']), ([], 'taxonomic'))
 
     def test_taxon_drilled_into_round_trips(self):
         query = self.url('state.drill = {level: "order", id: "Nudibranchia"}; state.level = "family";')

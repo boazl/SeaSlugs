@@ -9,6 +9,7 @@
 </div>{% endif %}
 {% if observation_form and species_add_url %}<p id="species-add-holder"><a id="species-add-link" href="{{ species_add_url }}?next={{ request.path|urlencode }}{% if lang == 'en' %}&amp;lang=en{% endif %}">{{ "המין לא ברשימה? הוספת מין חדש לרשימה"|t:lang }}</a></p>{% endif %}
 {% if observation_form and form.instance.pk and form.instance.kind == 'species' and request.user.is_superuser %}<p><a href="{% url 'species-change' %}?sample={{ form.instance.pk }}">{{ "שינוי המין בכלי שינוי מין בתצפית (כולל מין חדש ותמונה)"|t:lang }}</a></p>{% endif %}
+{% if observation_form and spotter_add_url %}<p id="spotter-add-holder"><a id="spotter-add-link" href="{{ spotter_add_url }}?next={{ request.path|urlencode }}{% if lang == 'en' %}&amp;lang=en{% endif %}">{{ "הספוטר לא ברשימה? הוספת ספוטר"|t:lang }}</a></p>{% endif %}
 {% if observation_form and photographer_add_url %}<p id="photographer-add-holder"><a id="photographer-add-link" href="{{ photographer_add_url }}?next={{ request.path|urlencode }}{% if lang == 'en' %}&amp;lang=en{% endif %}">{{ "הצלם לא ברשימה? הוספת צלם אורח (צלם בלי חשבון באתר)"|t:lang }}</a></p>
 <script>
 // The photographer chosen on the form travels with the "add" links (a trip is named after its photographer), so coming
@@ -16,10 +17,12 @@
 document.addEventListener('DOMContentLoaded', function () {
   const select = document.getElementById('id_photographer');
   if (!select) return;
-  const links = ['species-add-link', 'trip-add-link', 'photographer-add-link'].map(id => document.getElementById(id)).filter(Boolean);
+  const links = ['species-add-link', 'trip-add-link', 'photographer-add-link', 'spotter-add-link'].map(id => document.getElementById(id)).filter(Boolean);
   links.forEach(a => { a.dataset.base = a.getAttribute('href'); });
+  const spotter = document.getElementById('id_spotter');
   function update() {
-    const next = window.location.pathname + '?photographer=' + encodeURIComponent(select.value);
+    const next = window.location.pathname + '?photographer=' + encodeURIComponent(select.value)
+      + (spotter && spotter.value ? '&spotter=' + encodeURIComponent(spotter.value) : '');
     links.forEach(a => {
       const url = new URL(a.dataset.base, window.location.origin);
       url.searchParams.set('next', next);
@@ -28,6 +31,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
   select.addEventListener('change', update);
+  if (spotter) spotter.addEventListener('change', update);
   update();
 });
 </script>{% endif %}

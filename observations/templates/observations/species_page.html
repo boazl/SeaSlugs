@@ -57,7 +57,7 @@ gtag('config', 'G-CPGTC09P2P');</script>
                 {% if video_id %}{% include 'observations/_media_rating.html' with sample=s media='video' %}{% elif image_url %}{% include 'observations/_media_rating.html' with sample=s media='image' %}{% endif %}
                 {# The main observation's caption: site · date · photographer, separators only between parts present. #}
                 {% with photog=s|photographer_name:lang %}
-                <p class="species-caption">{% if s.site %}{{ s.site|loc:lang }}{% endif %}{% if s.trip.year %}{% if s.site %} · {% endif %}{% if s.day and s.trip.month %}{{ s.day }}/{{ s.trip.month }}/{{ s.trip.year }}{% else %}{{ s.trip.year }}{% endif %}{% endif %}{% if photog %}{% if s.site or s.trip.year %} · {% endif %}{{ "צילום:"|t:lang }} {{ photog }}{% endif %}</p>
+                <p class="species-caption">{% if s.site %}{{ s.site|loc:lang }}{% endif %}{% if s.trip.year %}{% if s.site %} · {% endif %}{% if s.day and s.trip.month %}{{ s.day }}/{{ s.trip.month }}/{{ s.trip.year }}{% else %}{{ s.trip.year }}{% endif %}{% endif %}{% if photog %}{% if s.site or s.trip.year %} · {% endif %}{{ "צילום:"|t:lang }} {{ photog }}{% endif %}{% include "observations/_spotter.html" with sample=s sep=" · " link=1 %}</p>
                 {% endwith %}
                 {% if s.note %}<p class="observation-note" role="note">{{ s.note }}</p>{% endif %}
                 {% endwith %}
@@ -167,7 +167,7 @@ gtag('config', 'G-CPGTC09P2P');</script>
                         {% if s.show_name %}<h3 class="sample-name" dir="ltr">{{ s.name_main|name_html }}{% if s.name_stage %} {{ s.name_stage }}{% endif %}{% if s.name_author %} <span class="sample-author">{{ s.name_author }}</span>{% endif %}</h3>{% endif %}
                         <span class="card-info">
                             <span class="card-meta"><span>{% if s.site %}{{ s.site|loc:lang }}{% endif %}{% if s.trip.region and s.trip.region_id != main_sample.trip.region_id %}{% if s.site %} · {% endif %}{{ s.trip.region|loc:lang }}{% endif %}{% if s.trip.year %}{% if s.site or s.trip.region and s.trip.region_id != main_sample.trip.region_id %} · {% endif %}{% if s.day and s.trip.month %}{{ s.day }}/{{ s.trip.month }}/{{ s.trip.year }}{% else %}{{ s.trip.year }}{% endif %}{% endif %}</span></span>
-                            {% if credit.name %}<span class="photographer">{{ "צילום:"|t:lang }} {{ credit.name }}</span>{% endif %}
+                            {% include "observations/_card_credit.html" with sample=s %}
                         </span>
                     </a>
                     {% if s.note %}<p class="observation-note" role="note">{{ s.note }}</p>{% endif %}

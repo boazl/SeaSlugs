@@ -123,8 +123,8 @@ class GalleryScriptTests(SimpleTestCase):
         self.assertIn("if (state.sort === 'year') { state.sort = defaultSort(); state.sortChosen = false; }", js)
         # area click, observations filter, reset, initial load, restoring the saved view (?restore=1),
         # "back to the gallery" one rank up (?up=), a browser Back/Forward step (applyGalleryEntry) and a shared
-        # gallery link (applyGalleryQuery)
-        self.assertEqual(js.count('syncSortControl();'), 8)
+        # gallery link (applyGalleryQuery), the spotter filter (spottersChanged)
+        self.assertEqual(js.count('syncSortControl();'), 9)
         # The years line only appears under the migrant filter.
         self.assertIn("if (state.area === 'migrant' && (sp.first_observed_year || sp.last_observed_year))", js)
         self.assertIn("'נצפה לראשונה בים התיכון'", js)

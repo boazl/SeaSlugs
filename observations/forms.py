@@ -178,6 +178,9 @@ def localize_fields(form, lang):
             model = field.queryset.model
             if hasattr(field, 'lang'):
                 field.lang = lang                      # TripChoiceField / RegionChoiceField name their rows themselves
+            elif name == 'spotter':
+                from .spotters import spotter_label
+                field.label_from_instance = lambda user: spotter_label(user, 'en')
             elif model is User:
                 field.label_from_instance = lambda user: full_name_for(user, 'en') + ('' if user.is_active else ' (guest photographer)')
             elif model in (Region, Site, Country):
@@ -316,7 +319,7 @@ class SampleForm(forms.ModelForm):
     trip = TripChoiceField(label='מסע צלילה', queryset=DiveTrip.objects.exclude(code__in=LIBRARY_TRIP_CODES), required=False, help_text=TRIP_HELP)
     class Meta:
         model = Sample
-        fields = ['title','title_en','kind','order','family','genus','species','full_name','identification_qualifier','life_stage','species_other','trip','site','site_other','day','depth','video_url','video_url_en','image','note_he','note_en']
+        fields = ['title','title_en','kind','order','family','genus','species','full_name','identification_qualifier','life_stage','species_other','trip','spotter','site','site_other','day','depth','video_url','video_url_en','image','note_he','note_en']
         widgets = {'note_he': forms.Textarea(attrs={'rows': 3}), 'note_en': forms.Textarea(attrs={'rows': 3, 'dir': 'ltr'})}
         widgets = {'image': SampleImageInput,
                    'order': forms.TextInput(attrs={'list': 'order-options', 'autocomplete': 'off', 'placeholder': 'הקלידו לחיפוש…'}),
@@ -333,6 +336,8 @@ class SampleForm(forms.ModelForm):
         if self.instance.pk and self.instance.trip_id:
             trips = trips | DiveTrip.objects.filter(pk=self.instance.trip_id)
         self.fields['trip'].queryset = trips
+        from .spotters import setup_spotter_field
+        setup_spotter_field(self, 'לפי מסע הצלילה (אם צוין בו)')
         if self.instance.pk:
             # The undetermined_variant letter (if any) lives on the Sample, not the Species
             # it points to (see Sample.undetermined_variant) -- append it back onto the
@@ -662,6 +667,8 @@ class SampleForm(forms.ModelForm):
     def clean(self):
         data = super().clean()
         data['kind'] = data.get('kind') or Sample.Kind.SPECIES
+        if self.add_prefix('spotter') not in self.data:
+            data['spotter'] = self.instance.spotter      # a post without the field (an older open form, a script) changes nothing
 
         # An existing gallery image chosen instead of an upload: the sample points at the very same stored
         # file (images are shared between records -- see media_transfer.delete_image_if_unused), and the
@@ -974,7 +981,7 @@ class TripQuickForm(forms.ModelForm):
 
     class Meta:
         model = DiveTrip
-        fields = ['region', 'site', 'year', 'month', 'duration_days', 'title', 'code']
+        fields = ['region', 'site', 'year', 'month', 'duration_days', 'spotter', 'title', 'code']
 
     def __init__(self, *args, user=None, **kwargs):
         super().__init__(*args, **kwargs)
@@ -988,6 +995,9 @@ class TripQuickForm(forms.ModelForm):
         self.fields['photographer'].queryset = photographer_users() if manager else User.objects.filter(pk=getattr(user, 'pk', None))
         self.fields['photographer'].label_from_instance = photographer_label
         self.fields['photographer'].required = False
+        from .spotters import setup_spotter_field
+        setup_spotter_field(self, 'ללא')
+        self.fields['spotter'].label = 'ספוטר (לא חובה)'
 
     def clean(self):
         from .trip_naming import suggest_title, suggest_code
@@ -1040,22 +1050,39 @@ class GuestPhotographerForm(forms.Form):
     email = forms.EmailField(required=False, label='דואר אלקטרוני')
     phone = forms.CharField(max_length=30, required=False, label='טלפון', validators=[PHONE_VALIDATOR])
 
+    def group_name(self):
+        from .photographers import PHOTOGRAPHER_GROUP
+        return PHOTOGRAPHER_GROUP
+
     def clean_email(self):
         email = self.cleaned_data['email'].strip()
         if email and User.objects.filter(email__iexact=email).exists():
-            raise forms.ValidationError('כבר קיים משתמש עם כתובת הדואר הזו - אפשר לבחור אותו ברשימת הצלמים.')
+            raise forms.ValidationError('כבר קיים משתמש עם כתובת הדואר הזו - אפשר לבחור אותו ברשימת הצלמים.' if self.group_name() == 'Macro photographer'
+                                        else 'כבר קיים משתמש עם כתובת הדואר הזו. אפשר לצרף אותו לקבוצה Spotter בניהול המשתמשים.')
         return email
 
     def save(self):
         from django.contrib.auth.models import Group
-        from .photographers import PHOTOGRAPHER_GROUP, guest_username
+        from .photographers import guest_username
         data = self.cleaned_data
         user = User(username=guest_username(data['first_name_en'], data['last_name_en']), first_name=data['first_name'],
                     last_name=data['last_name'], email=data['email'], is_active=False)
         user.set_unusable_password()
         user.save()
-        user.groups.add(Group.objects.get_or_create(name=PHOTOGRAPHER_GROUP)[0])
+        user.groups.add(Group.objects.get_or_create(name=self.group_name())[0])
         profile, _ = Profile.objects.get_or_create(user=user)
         profile.first_name_en, profile.last_name_en, profile.phone = data['first_name_en'], data['last_name_en'], data['phone']
         profile.save()
         return user
+
+
+class SpotterForm(GuestPhotographerForm):
+    """A manager sets up a spotter (observations/spotters.py): an inactive user, with no password, in the spotter
+    group. The family name is optional -- a spotter is often known by his first name only; the English first name is
+    required because it makes the username, which is his permanent gallery address (/?spotter=<username>)."""
+    last_name = forms.CharField(max_length=150, required=False, label='שם משפחה')
+    first_name_en = forms.CharField(max_length=150, label='שם פרטי באנגלית')
+
+    def group_name(self):
+        from .spotters import SPOTTER_GROUP
+        return SPOTTER_GROUP

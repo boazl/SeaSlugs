@@ -1,0 +1,11 @@
+{% extends 'observations/base.html' %}{% load seaslugs_i18n %}{% block content %}
+<h1>{{ "הוספת ספוטר"|t:lang }}</h1>
+<p>{{ "ספוטר הוא מי שמאתר את החינניות ומצביע עליהן לצלם. הוא נשמר כמשתמש לא פעיל, בלי סיסמה, ומקבל קרדיט לצד הצלם. שם המשתמש נבנה מהשם באנגלית והוא הכתובת הקבועה של הגלריה שלו. צלמים רשומים כבר מופיעים ברשימת הספוטרים; משתמש אחר שכבר קיים באתר מצרפים לקבוצה Spotter בניהול המשתמשים. מספר הטלפון אינו מוצג באתר."|t:lang }}</p>
+<form method="post" id="spotter-add-form">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+{{ form.non_field_errors }}
+<div class="filter-row" style="margin-top:0">
+{% for field in form %}<label>{{ field.label }}{{ field.errors }}{{ field }}</label>{% endfor %}
+</div>
+<div class="actions"><button type="submit">{{ "הוספת הספוטר"|t:lang }}</button><a href="{{ next }}">{{ "ביטול"|t:lang }}</a></div>
+</form>
+{% endblock %}

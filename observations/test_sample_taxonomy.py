@@ -375,7 +375,7 @@ class SampleAdminListTests(TaxonomyBase):
         Sample(owner=self.user, trip=trip, species=self.species, video_url='https://youtu.be/zzzzzzzzzzz').save()
         response = self.client.get('/admin/observations/sample/')
         self.assertNotContains(response, '>' + 'T' * 120)            # the visible option text is cut...
-        self.assertContains(response, 'title="' + 'T' * 120)         # ...and the full text stays in the tooltip
+        self.assertRegex(response.content.decode(), 'title="[^"]*' + 'T' * 120 + '"')         # ...and the full text stays in the tooltip
     def test_change_form_has_working_dropdown_fields(self):
         response = self.client.get(f'/admin/observations/sample/{self.s.pk}/change/')
         self.assertEqual(response.status_code, 200)

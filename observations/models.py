@@ -774,6 +774,10 @@ class DiveTrip(models.Model):
     # those of all its trips (trip_family).
     summary_trip = models.ForeignKey('self', null=True, blank=True, on_delete=models.SET_NULL, related_name='sub_trips',
         verbose_name='מסע מסכם', help_text='המסע שמסכם סדרת מסעות שזה אחד מהם. אפשר לבחור רק מסע שאין לו מסע מסכם בעצמו.')
+    # The spotter who found the animals on this trip (spotters.py): credited on every observation of the trip that does
+    # not name a spotter of its own (Sample.credited_spotter).
+    spotter = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.PROTECT, related_name='spotted_trips',
+        verbose_name='ספוטר', help_text='רשות. מקבל קרדיט בכל תצפיות המסע שלא צוין בהן ספוטר אחר.')
     local_video_folder = models.CharField('תיקיית הסרטונים במק', max_length=500, blank=True, validators=[validate_local_video_folder],
         help_text='נתיב מלא לתיקייה במק שבה שמורים הסרטונים של המסע כפי שהועלו ל-YouTube, למשל /Users/boazliebes/Movies/Anilao 2025. '
                   'משמש לצפייה בסרטונים ללא אינטרנט.')
@@ -949,6 +953,9 @@ class Sample(models.Model):
         PENDING = 'pending', 'ממתינה לאישור'
         PUBLISHED = 'published', 'מפורסמת'
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='observations', verbose_name='יוצר')
+    # Who found the animal, when it is not the trip's spotter (or the trip names none) -- see credited_spotter.
+    spotter = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.PROTECT, related_name='spotted_observations',
+        verbose_name='ספוטר', help_text='רשות. כשהשדה ריק מוצג הספוטר של מסע הצלילה, אם צוין בו. מי שצילם מצא בעצמו? בחרו את הצלם, ואז לא יוצג ספוטר.')
     # The observation's taxonomic identification, one field per level. Which of them apply
     # depends on `kind` (see Sample.sync_taxonomy): an ORDER sample has only an order, a FAMILY
     # sample an order+family, a GENUS sample also a genus, a SPECIES sample all four. Higher
@@ -1098,6 +1105,13 @@ class Sample(models.Model):
         does (see full_name_for). `registered_users` is accepted only so older callers keep
         working."""
         return full_name_for(self.owner, lang) or 'שם הצלם לא צוין'
+    @property
+    def credited_spotter(self):
+        """The spotter credited beside the photographer: the observation's own, else its trip's, else None. Never the
+        photographer himself -- naming him as the spotter says he found the animal on his own (spotters.py)."""
+        source = self if self.spotter_id else self.trip if self.trip_id else None
+        if source is None or not source.spotter_id or source.spotter_id == self.owner_id: return None
+        return source.spotter
     def video_url_for(self, lang):
         """The observation's YouTube link in `lang`: the English version in the English view when there is one."""
         return self.video_url_en if lang == 'en' and self.video_url and self.video_url_en else self.video_url

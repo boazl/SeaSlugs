@@ -37,7 +37,7 @@ def trips(request):
         trip__country__isnull=False, trip__region__isnull=False, trip__year__isnull=False,
         species_other='', site_other='').filter(Q(kind='collection', species__isnull=True) | Q(kind='species',species__isnull=False)
         ).filter(Q(image__gt='') | Q(video_url__gt='')   # the public list shows only trips that have media (photo or video)
-        ).select_related('species','trip','owner','owner__profile')
+        ).select_related('species','trip','owner','owner__profile','spotter__profile','trip__spotter__profile')
     # a summary trip is listed with the trips it sums up (DiveTrip.summary_trip): their species are its species too
     available = DiveTrip.objects.filter(Q(samples__in=published) | Q(sub_trips__samples__in=published)).exclude(code__in=LIBRARY_TRIP_CODES).distinct()
     rows, filters = _trip_list_context(request, available)
@@ -191,7 +191,8 @@ def species_page(request, slug):
         thumbnail, image_url, video_id = taxon_media(area.defining_sample, lang)
         if not (image_url or video_id):
             raise Http404
-        samples = list(area_samples(area).select_related('species', 'trip', 'trip__region', 'site', 'owner', 'owner__profile').order_by('created_at', 'pk'))
+        samples = list(area_samples(area).select_related('species', 'trip', 'trip__region', 'site', 'owner', 'owner__profile',
+                                                                'spotter__profile', 'trip__spotter__profile').order_by('created_at', 'pk'))
         if not samples:
             raise Http404
     except Http404:
@@ -398,7 +399,8 @@ def genus_page(request, name):
     resolver = TaxonResolver()
     areas = []
     for area in SpeciesArea.objects.select_related(
-            'species', 'country', 'sea', 'defining_sample', 'defining_sample__trip', 'defining_sample__trip__region'
+            'species', 'country', 'sea', 'defining_sample', 'defining_sample__trip', 'defining_sample__trip__region',
+            'defining_sample__spotter__profile', 'defining_sample__trip__spotter__profile'
     ).order_by('species__scientific_name'):
         defining = area.defining_sample
         if not defining or defining.status != 'published' or defining.deleted_at or not (defining.image or defining.video_url):
@@ -542,7 +544,8 @@ def gallery_areas():
     resolver = TaxonResolver()
     out = []
     for area in SpeciesArea.objects.select_related(
-            'species', 'country', 'sea', 'defining_sample', 'defining_sample__trip', 'defining_sample__trip__region'
+            'species', 'country', 'sea', 'defining_sample', 'defining_sample__trip', 'defining_sample__trip__region',
+            'defining_sample__spotter__profile', 'defining_sample__trip__spotter__profile'
     ).order_by('species__scientific_name'):
         defining = area.defining_sample
         if not defining or defining.status != 'published' or defining.deleted_at or not (defining.image or defining.video_url):
@@ -904,7 +907,8 @@ def listing(request):
 
     manager = is_manager(request.user)
     visible = Sample.objects.all() if manager else Sample.objects.filter(deleted_at__isnull=True, owner=request.user)
-    rows = visible.select_related('species', 'trip', 'trip__country', 'trip__region', 'site', 'owner', 'owner__profile')
+    rows = visible.select_related('species', 'trip', 'trip__country', 'trip__region', 'site', 'owner', 'owner__profile',
+                                  'spotter__profile', 'trip__spotter__profile')
     if request.GET.get('mine') and request.user.is_authenticated:
         rows = rows.filter(owner=request.user)
     get = request.GET
@@ -1201,6 +1205,7 @@ def edit(request,pk=None):
     else:
         item=Sample(owner=request.user)
     initial={}
+    if request.method!='POST' and _int(request.GET.get('spotter')): initial['spotter']=_int(request.GET['spotter'])   # back from "add a spotter"
     trip_param=request.GET.get('trip')
     if trip_param and request.method!='POST': initial['trip']=trip_param
     # Back from "add a new species": the species just added is already chosen.
@@ -1291,7 +1296,7 @@ def edit(request,pk=None):
                 return redirect(done or next_url)
             return render(request,'observations/form.html',{'form':form,'title':'תצפית / Observation','observation_form':True,
                 'trip_new_url':reverse('trip-new'),'trip_add_url':reverse('trip-add'),'species_add_url':reverse('species-new') if manager else '','next':next_url,
-                'photographer_add_url':reverse('photographer-new') if manager else '',
+                'photographer_add_url':reverse('photographer-new') if manager else '','spotter_add_url':reverse('spotter-new') if manager else '',
                 'species_options':species_name_options(),'taxonomy':taxonomy_for_form(),'locations':trip_picker_data(lang)})
         def canonical_image_write(source_sample, target_sample=None):
             # Store under the same stable, meaningful name the bulk folder importer and
@@ -1321,6 +1326,7 @@ def edit(request,pk=None):
                 existing.gallery_source = item.gallery_source; existing.image = item.image.name   # the chosen gallery image itself, not a copy
             elif item.image: existing.image = canonical_image_write(item, existing)
             if item.video_url: existing.video_url = item.video_url
+            if item.spotter_id: existing.spotter = item.spotter
             existing.save_reviewed()
             from .owner_notify import observation_saved
             observation_saved(request, existing, False, ['תמונה / סרטון'])
@@ -1364,7 +1370,7 @@ def edit(request,pk=None):
         return redirect(f'{next_url}#obs-{item.pk}')
     return render(request,'observations/form.html',{'form':form,'title':'תצפית / Observation','observation_form':True,
         'trip_new_url':reverse('trip-new'),'trip_add_url':reverse('trip-add'),'species_add_url':reverse('species-new') if manager else '','next':next_url,
-        'photographer_add_url':reverse('photographer-new') if manager else '',
+        'photographer_add_url':reverse('photographer-new') if manager else '','spotter_add_url':reverse('spotter-new') if manager else '',
         'species_options':species_name_options(),
         'taxonomy':taxonomy_for_form(),
         'locations':trip_picker_data(lang)})
@@ -1447,6 +1453,30 @@ def photographer_new(request):
         query = [(k, v) for k, v in parse_qsl(parts.query) if k != 'photographer'] + [('photographer', user.pk)]
         return redirect(urlunsplit(parts._replace(query=urlencode(query))))
     return render(request, 'observations/photographer_add.html', {'form': form, 'next': next_url})
+
+
+@login_required
+def spotter_new(request):
+    """A manager sets up a spotter -- the person who finds the animals, usually without an account (spotters.py) --
+    then returns to the observation form with him already chosen."""
+    if not is_manager(request.user):
+        raise Http404
+    next_url = request.POST.get('next') or request.GET.get('next') or reverse('observation-new')
+    if not url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
+        next_url = reverse('observation-new')
+    from .forms import SpotterForm, localize_fields
+    from .spotters import spotter_label
+    lang = get_lang(request)
+    form = SpotterForm(request.POST or None)
+    localize_fields(form, lang)
+    if request.method == 'POST' and _validate_localized(form, lang):
+        user = form.save()
+        messages.success(request, f'הספוטר נוסף: {spotter_label(user, lang)}.')
+        from urllib.parse import urlsplit, urlunsplit, parse_qsl
+        parts = urlsplit(next_url)
+        query = [(k, v) for k, v in parse_qsl(parts.query) if k != 'spotter'] + [('spotter', user.pk)]
+        return redirect(urlunsplit(parts._replace(query=urlencode(query))))
+    return render(request, 'observations/spotter_add.html', {'form': form, 'next': next_url})
 
 
 @login_required

@@ -230,6 +230,22 @@ FORM_TRANSLATIONS = {
     'נוסף לרשימת אתרי הצלילה. אפשר לסגור את החלון.': 'was added to the dive sites. You can close this window.',
     'האתר': 'The site',
     'חזרה': 'Back',
+    'הספוטר לא ברשימה? הוספת ספוטר': 'Spotter not in the list? Add a spotter',
+    'הוספת ספוטר': 'Add a spotter',
+    'הוספת הספוטר': 'Add the spotter',
+    'ספוטר (לא חובה)': 'Spotter (optional)',
+    'ללא': 'None',
+    'לפי מסע הצלילה (אם צוין בו)': 'As on the dive trip (if it names one)',
+    'רשות. כשהשדה ריק מוצג הספוטר של מסע הצלילה, אם צוין בו. מי שצילם מצא בעצמו? בחרו את הצלם, ואז לא יוצג ספוטר.':
+        'Optional. When empty, the dive trip’s spotter is shown, if it names one. Did the photographer find it alone? Choose the photographer, and no spotter is shown.',
+    'כבר קיים משתמש עם כתובת הדואר הזו. אפשר לצרף אותו לקבוצה Spotter בניהול המשתמשים.':
+        'A user with this email already exists. Add them to the Spotter group in the user management.',
+    'ספוטר הוא מי שמאתר את החינניות ומצביע עליהן לצלם. הוא נשמר כמשתמש לא פעיל, בלי סיסמה, ומקבל קרדיט לצד הצלם. שם המשתמש נבנה מהשם באנגלית והוא הכתובת הקבועה של הגלריה שלו. צלמים רשומים כבר מופיעים ברשימת הספוטרים; משתמש אחר שכבר קיים באתר מצרפים לקבוצה Spotter בניהול המשתמשים. מספר הטלפון אינו מוצג באתר.':
+        'A spotter finds the sea slugs and points them out to the photographer. They are kept as an inactive user without a '
+        'password and credited beside the photographer. The username is built from the English name and is the permanent '
+        'address of their gallery. Photographers are already in the list of spotters; any other existing user becomes one by '
+        'joining the Spotter group in the user management. '
+        'The phone number is not shown on the site.',
     'הוספת צלם אורח': 'Add a guest photographer',
     'צלם אורח הוא צלם שאין לו חשבון באתר: מנהל מוסיף את התצלומים שלו, והם מופיעים באתר עם שמו כצלם. הוא נשמר כמשתמש לא פעיל, בלי סיסמה, ואפשר להפוך אותו בהמשך למשתמש פעיל בניהול המשתמשים. לאחר השמירה תחזרו לטופס התצפית כשהצלם כבר נבחר.':
         'A guest photographer has no account on the site: a manager adds their photos, and they appear with their name as the '
@@ -301,6 +317,7 @@ FORM_PATTERNS = [(re.compile(he), en) for he, en in (
     (r'האתר "(.*)" כבר קיים באזור הזה\. בחרו אותו מרשימת האתרים\.', 'The site "{0}" already exists in this region. Choose it from the dive sites list.'),
     (r'המסע נוסף: (.*) \((.*)\)\.', 'Dive trip added: {0} ({1}).'),
     (r'הצלם נוסף: (.*)\. אפשר להוסיף תצפיות על שמו\.', 'Photographer added: {0}. Observations can now be added under their name.'),
+    (r'הספוטר נוסף: (.*)\.', 'Spotter added: {0}.'),
     (r'המין נוסף לרשימה: (.*)\.', 'Species added to the list: {0}.'),
 )]
 

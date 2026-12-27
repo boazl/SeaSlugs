@@ -42,7 +42,7 @@ body.show-locked{overflow:hidden}
 <button type="button" id="full" aria-label="{{ 'מסך מלא'|t:lang }}" title="{{ 'מסך מלא'|t:lang }}">⛶</button>
 </div></div>
 <ol class="show-list" id="list">{% for item in items %}<li><button type="button" data-i="{{ forloop.counter0 }}" {% if item.src %}data-src="{{ item.src }}"{% endif %} data-yt="{{ item.video_id }}">{{ forloop.counter }}. {% if item.is_collection %}{{ item.name }}{% else %}{{ item.name|name_html }}{% endif %}</button>
-<template><b>{% if item.is_collection %}{{ item.name }}{% else %}{{ item.name|name_html }}{% endif %}</b><small>{{ item.place }}{% if item.photographer %} · {{ "צילום:"|t:lang }} {{ item.photographer }}{% endif %} · {{ item.when|date:"d/m/Y" }}</small></template></li>{% endfor %}</ol>
+<template><b>{% if item.is_collection %}{{ item.name }}{% else %}{{ item.name|name_html }}{% endif %}</b><small>{{ item.place }}{% if item.photographer %} · {{ "צילום:"|t:lang }} {{ item.photographer }}{% endif %}{% if item.spotter %} · {{ "ספוטר:"|t:lang }} {{ item.spotter }}{% endif %} · {{ item.when|date:"d/m/Y" }}</small></template></li>{% endfor %}</ol>
 {% if local_count %}<p><small>{{ local_count }} {{ "מהסרטונים מתנגנים מהעותקים במחשב הזה, והשאר מ-YouTube."|t:lang }}</small></p>{% endif %}
 <script>
 (() => {

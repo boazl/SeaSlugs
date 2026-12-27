@@ -22,7 +22,8 @@ def trip_collections(trip):
         trip=trip, status='published', deleted_at__isnull=True, kind=Sample.Kind.COLLECTION, species__isnull=True,
         trip__country__isnull=False, trip__region__isnull=False, trip__year__isnull=False,
         species_other='', site_other='').exclude(image='', video_url='')
-        .select_related('trip', 'trip__region', 'trip__country', 'owner', 'owner__profile').order_by('gallery_order', 'pk'))
+        .select_related('trip', 'trip__region', 'trip__country', 'owner', 'owner__profile',
+                        'spotter__profile', 'trip__spotter__profile').order_by('gallery_order', 'pk'))
 
 
 def trip_title(trip, lang):
@@ -45,7 +46,7 @@ def trip_species_areas(trip):
     trip's country and sea (the trips of a series may lie in different places)."""
     samples = list(Sample.objects.filter(
         trip__in=trip.trip_family(), kind=Sample.Kind.SPECIES, species__isnull=False, status='published', deleted_at__isnull=True,
-        species_other='', site_other='').select_related('trip', 'trip__region').order_by('created_at', 'pk'))
+        species_other='', site_other='').select_related('trip', 'trip__region', 'spotter__profile', 'trip__spotter__profile').order_by('created_at', 'pk'))
     samples = [s for s in samples if s.trip.country_id and s.trip.region_id and s.trip.region.sea_id and s.trip.year]
     if not samples:
         return []

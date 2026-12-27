@@ -64,6 +64,7 @@ def featured_photo(lang):
     from .gallery_data import TaxonResolver
     from .models import SpeciesArea
     from .names import name_html
+    from .templatetags.seaslugs_i18n import spotter_name, spotter_of
     areas = [a for a in SpeciesArea.objects.filter(
         Q(sea__name='ים התיכון') | Q(sea__name_en__icontains='Mediterranean')).exclude(slug='').select_related(
         'species', 'country', 'defining_sample', 'defining_sample__owner')
@@ -85,6 +86,7 @@ def featured_photo(lang):
         'alt': area.species.scientific_name,
         'species_url': reverse('species-page', args=[area.slug]),
         'photographer': sample.photographer_display_name(lang) if sample.owner_id else '',
+        'spotter': spotter_name(spotter_of(sample), lang),
     }
 
 

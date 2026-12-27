@@ -14,8 +14,8 @@ NOTE_FIELDS = ('note_he', 'note_en')
 # image carrying its row from an environment without the field) leaves the target's file name as it is.
 LOCAL_VIDEO_FIELDS = ('local_video_file', 'drive_video_id')
 # Fields added later that a row from an older file may lack: the target keeps its own value (the local-video fields and
-# the English version of the video, Sample.video_url_en).
-KEEP_IF_MISSING = LOCAL_VIDEO_FIELDS + ('video_url_en',)
+# the English version of the video, Sample.video_url_en, and the observation's spotter, Sample.spotter).
+KEEP_IF_MISSING = LOCAL_VIDEO_FIELDS + ('video_url_en', 'spotter')
 
 
 class FatalTransferError(ValidationError):
@@ -41,6 +41,10 @@ def sample_row(obj, fields, include_deleted=False):
         if field == 'gallery_source':
             # travels as the owning sample's fixed transfer id ('' for none), never its numeric id
             result[field] = str(obj.gallery_source.transfer_id) if obj.gallery_source_id and obj.gallery_source else ''
+            continue
+        if field == 'spotter':
+            # by username, like the owner ('' for none)
+            result[field] = obj.spotter.get_username() if obj.spotter_id else ''
             continue
         value = getattr(obj, field)
         if field in ('transfer_id','image'): value = str(value)
@@ -342,6 +346,10 @@ def sample_plan(document, fields, restore_deleted=True):
                     if not default_storage.exists(values['image']): raise ValidationError('קובץ תמונה חסר; יש להעביר דרך ניהול התמונות.')
             values['owner'] = unique(get_user_model(), username=values['owner'])
             if values['owner'] is None: raise ValidationError('משתמש חסר ביעד: ' + incoming['owner'] + '. יש ליצור אותו או להתאים שם משתמש לפני ההעברה.')
+            if isinstance(values.get('spotter'), str):       # (a row without the field already holds the target's own)
+                name = values['spotter']
+                values['spotter'] = unique(get_user_model(), username=name) if name else None
+                if name and values['spotter'] is None: raise ValidationError(f'הספוטר {name} אינו קיים ביעד. יש להעביר קודם את טבלת המשתמשים.')
             for field in ('species','site'):
                 value = values[field]
                 if value is None: continue

@@ -40,7 +40,7 @@
 <p class="support-note">{{ "התמיכה היא וולונטרית ואינה מקנה תמורה, שירות או זכויות מיוחדות. התמיכה אינה מזכה בהטבת מס לפי סעיף 46 לפקודת מס הכנסה."|t:lang }}</p>
 </div>
 </section>
-{% if photo %}<figure class="support-photo"><img src="{{ photo.url }}" alt="{{ photo.alt }}" loading="lazy"><figcaption><a href="{{ photo.species_url|with_lang:lang }}" dir="ltr">{{ photo.name }}</a>{% if photo.photographer %} · {{ "צילום"|t:lang }}: <bdi>{{ photo.photographer }}</bdi>{% endif %}</figcaption></figure>{% endif %}
+{% if photo %}<figure class="support-photo"><img src="{{ photo.url }}" alt="{{ photo.alt }}" loading="lazy"><figcaption><a href="{{ photo.species_url|with_lang:lang }}" dir="ltr">{{ photo.name }}</a>{% if photo.photographer %} · {{ "צילום"|t:lang }}: <bdi>{{ photo.photographer }}</bdi>{% endif %}{% if photo.spotter %} · {{ "ספוטר:"|t:lang }} <bdi>{{ photo.spotter }}</bdi>{% endif %}</figcaption></figure>{% endif %}
 </div>
 <script>
 // GA4 (the site's own tag from base.html, absent under /admin/ and with the owner's opt-out cookie): how many open

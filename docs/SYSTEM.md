@@ -172,6 +172,7 @@ observations/
   folder_import.py   /admin/images/folder/: reviewed bulk import from a folder + Excel
   video_check.py, video_check_views.py  /admin/video-check/: find YouTube videos that were deleted, fix the links
   ratings.py         ratings and views of an observation's photo / video (§7.2a)
+  spotters.py        spotters: who found the animals, credited beside the photographer (§5.4, /?spotter=)
   photo_credit.py    photographer tracking: the credit and frame under a card's picture (mirrors app.js photoCredit)
   missing_descriptions.py  /admin/missing-descriptions/: gallery species with no description yet
   identification_issues.py  /admin/identification-issues/: the identification-issues worklist (+ identification_issue_transfer.py)
@@ -275,6 +276,8 @@ Counts are from the local DB on 2026-10-30. Table names are Django's defaults un
     (`/catalog.js` trips[id].sub_trips, app.js `tripFamily`). Chosen in the admin's trip form among the trips without a
     summary trip, with country / region / year filters (`DiveTripAdminForm`, `summary_trip_picker.js`); the form lists
     the trips a summary trip sums up.
+  - `spotter` (FK→User, optional, migration `0161`): the trip's spotter, credited on all its observations that name
+    none of their own (§5.4 Spotters).
   - `code` is the stable natural key, e.g. `V`, `I26Aug`. `kind` is dive or thematic.
   - `title`, `year`, `month`, `start_day`, `duration_days`.
   - `country`, `region`, `site`, plus source text columns.
@@ -286,6 +289,8 @@ Counts are from the local DB on 2026-10-30. Table names are Django's defaults un
   - `kind`: `species` | `collection` (a dive-trip summary video) | `genus` | `family` | `order` | `planned` (a dive
     trip being planned: no media, future trip; §7.6).
   - `trip`: required except for taxon kinds. `owner`: the creator, who is the photographer.
+  - `spotter` (FK→User, optional, migration `0161`): who found this animal; empty = the trip's spotter
+    (`Sample.credited_spotter`).
   - Taxonomy by kind, as text: `order`, `family`, `genus`. `species` is an FK (species kind only).
     `sync_taxonomy()` fills the higher levels from the taxonomy tables.
   - `identification_qualifier` (cf./aff. code), `life_stage` (juv.).
@@ -504,6 +509,23 @@ Counts are from the local DB on 2026-10-30. Table names are Django's defaults un
     active. On the observation form a manager chooses the photographer (`photographer_users()`: the group, plus an
     edited observation's current owner; `?photographer=` preselects, and the add-trip / species / photographer links keep it); the quick trip
     form's photographer (it names the trip) offers the same users.
+  - **Spotters** (`spotters.py`, `test_spotters.py`): the person who finds the animals and points them out. A user in
+    the **"Spotter" group** (migration `0162`), usually an inactive one without a password; a manager sets one up on
+    `/observations/spotters/new/` (family name optional; the English name makes the username, his permanent gallery
+    address). An existing member becomes a spotter by joining the group in the admin.
+    - An observation's spotter is its own (`Sample.spotter`), else its trip's (`DiveTrip.spotter`), else none is
+      mentioned. Set on the observation form, the quick trip form and the trip's admin page.
+    - Every photographer can be a spotter too (the lists offer both groups) but is credited as one only on someone
+      else's pictures. An observation the photographer found on his own, on a trip with a spotter, names the
+      photographer himself as its spotter: then none is mentioned. For many at once: the samples admin actions
+      "נמצא על ידי הצלם עצמו" and "ספוטר לפי מסע הצלילה".
+    - Credited beside the photographer wherever he is named ("צילום: … · ספוטר: …"): the gallery, species / taxon /
+      trip pages, the trips list, news, the observations list -- also on a signed-in photographer's own pictures
+      (`_card_credit.html`, `_spotter.html` ⇄ app.js `creditLine`). His phone is shown to nobody but in the admin.
+    - Gallery: the sidebar's "ספוטר" filter and the link `/?spotter=<username>` (any letter case; unknown names are
+      skipped), alphabetical unless `sort=` says otherwise (`defaultSort`); catalog.js `spotters` = username → name.
+    - Transfer: by username in the `trips` and `samples` tables; transfer `groups` and `users` (and `profiles` for the
+      English names) first. A file without the field keeps the destination's value.
 
 ## 6. Core domain rules (the logic most bugs touch)
 
@@ -699,7 +721,7 @@ Counts are from the local DB on 2026-10-30. Table names are Django's defaults un
     `/?area=med&sort=alpha`. Opening such a link draws that view.
   - Parameters: `area` (a sea's `url_code`, or `sea-<id>` without one; `multi`, `migrant`), `sort` (only when
     chosen by hand), `level`, `in=<rank>:<key>` + `others=<ranks>` (taxon drilled into), `region`, `site`,
-    `photographer`, `year` (repeated per ticked box), `obs=multi`, `trip`, `trips=hide` (the sidebar's "Dive trip
+    `photographer`, `spotter` (a username), `year` (repeated per ticked box), `obs=multi`, `trip`, `trips=hide` (the sidebar's "Dive trip
     collections" unticked: no collection cards; not offered in the taxonomic view), `q`. `lang` is kept. Unknown values
     are skipped.
   - On load: `?restore` / `?up` first, then the history entry's view, then the link's parameters.
@@ -1063,7 +1085,8 @@ never serves `MEDIA_ROOT` directly.** Every file goes through a view that checks
 
 ### 9.1 Django admin (`/admin/`, staff)
 
-- **Samples:** editable changelist, cascading dropdowns, status/pending filters, and actions approve /
+- **Samples:** editable changelist, cascading dropdowns, a dive trip found by photographer, country, place and year
+  (each list offers what the others leave; `TripFacetFilter`, `test_sample_trip_filters.py`), status/pending filters, and actions approve /
   soft remove / restore. Restore explains itself when the observation has no media.
 - **Species:** editable columns (`is_migrant`, names, author, family, order, observed years), a
   reference-link column, and "view on site" buttons for each SpeciesArea page.

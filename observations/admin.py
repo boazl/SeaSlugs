@@ -514,12 +514,15 @@ class DiveTripAdminForm(forms.ModelForm):
         if self.instance.pk and self.instance.sub_trips.exists():
             self.fields['summary_trip'].disabled = True
             self.fields['summary_trip'].help_text = 'זהו מסע מסכם של מסעות אחרים, ולכן אין לו מסע מסכם משלו.'
+        if 'spotter' in self.fields:
+            from .spotters import setup_spotter_field
+            setup_spotter_field(self, '---------')
 
 
 @admin.register(DiveTrip)
 class DiveTripAdmin(admin.ModelAdmin):
     form = DiveTripAdminForm
-    list_display = ['code','title','kind','year','month','country','region','site','summary_trip','species_count','local_video_folder']
+    list_display = ['code','title','kind','year','month','country','region','site','summary_trip','spotter','species_count','local_video_folder']
     list_filter = ['kind','year','country','region','site',('summary_trip', admin.EmptyFieldListFilter)]
     search_fields = ['code','title','region_name','reserve','site__name']
     readonly_fields = ['source_metadata', 'summed_up_trips']
@@ -665,14 +668,93 @@ class DropdownAllValuesFilter(admin.AllValuesFieldListFilter):
     template = 'admin/dropdown_filter.html'
 
 
+# The Samples list finds a dive trip by who, where and when: photographer, country, place and year lists above the trip
+# list. {address parameter: lookup from DiveTrip}. No parameter may start with "trip": Django drops a parameter from a
+# link by its beginning, so letting go of the trip would let go of it too.
+TRIP_FACETS = {'photographer': 'samples__owner', 'country': 'country', 'region': 'region', 'year': 'year'}
+
+
+def facet_trips(request, exclude=''):
+    """The trips matching the chosen facets, all but `exclude`; a value that is not a number is ignored."""
+    chosen = {lookup: request.GET[name] for name, lookup in TRIP_FACETS.items()
+              if name != exclude and str(request.GET.get(name, '')).isdecimal()}
+    trips = DiveTrip.objects.all()
+    for lookup, value in chosen.items():
+        trips = trips.filter(**{lookup: value})
+    return trips
+
+
+class TripFacetFilter(admin.SimpleListFilter):
+    """One of the lists above. Each offers only the values among the trips that match the other ones, so no choice
+    leads to an empty list; choosing in it lets go of the trip chosen before."""
+    template = 'admin/dropdown_filter.html'
+    sample_lookup = ''
+    def values(self, request):
+        return set(facet_trips(request, exclude=self.parameter_name).order_by()
+                   .values_list(TRIP_FACETS[self.parameter_name], flat=True)) - {None}
+    def lookups(self, request, model_admin):
+        return sorted(((o.pk, str(o)) for o in self.model.objects.filter(pk__in=self.values(request))), key=lambda x: x[1])
+    def queryset(self, request, queryset):
+        value = str(self.value() or '')
+        return queryset.filter(**{self.sample_lookup: value}) if value.isdecimal() else queryset
+    def choices(self, changelist):
+        for choice, value in zip(super().choices(changelist), [None] + [v for v, _ in self.lookup_choices]):
+            new = {self.parameter_name: value} if value is not None else {}
+            choice['query_string'] = changelist.get_query_string(new, [self.parameter_name, 'trip'] if value is None else ['trip'])
+            yield choice
+
+
+class TripPhotographerFilter(TripFacetFilter):
+    title = 'צלם'
+    parameter_name = 'photographer'
+    sample_lookup = 'owner_id'
+    def lookups(self, request, model_admin):
+        from .models import full_name_for
+        users = User.objects.select_related('profile').filter(pk__in=self.values(request))
+        return sorted(((u.pk, full_name_for(u, 'he') or u.username) for u in users), key=lambda x: x[1])
+
+
+class TripCountryFilter(TripFacetFilter):
+    title = 'מדינה'
+    parameter_name = 'country'
+    sample_lookup = 'trip__country_id'
+    model = Country
+
+
+class TripRegionFilter(TripFacetFilter):
+    title = 'מקום'
+    parameter_name = 'region'
+    sample_lookup = 'trip__region_id'
+    model = Region
+
+
+class TripYearFilter(TripFacetFilter):
+    title = 'שנה'
+    parameter_name = 'year'
+    sample_lookup = 'trip__year'
+    def lookups(self, request, model_admin):
+        return [(y, str(y)) for y in sorted(self.values(request), reverse=True)]
+
+
 class TripCodeListFilter(admin.SimpleListFilter):
+    """The trips matching the photographer / country / place / year lists, newest first. The list cuts a long name, so
+    each starts with what tells it apart: code, date and place (the full text is its tooltip)."""
     title = 'מסע צלילה'
     parameter_name = 'trip'
     template = 'admin/dropdown_filter.html'
     def lookups(self, request, model_admin):
-        return [(t.pk, str(t)) for t in DiveTrip.objects.order_by('code')]
+        trips = facet_trips(request)
+        current = str(request.GET.get('trip', ''))
+        if current.isdecimal(): trips = trips | DiveTrip.objects.filter(pk=current)
+        pks = set(trips.order_by().values_list('pk', flat=True))
+        rows = DiveTrip.objects.filter(pk__in=pks).select_related('region').order_by(
+            models.F('year').desc(nulls_last=True), models.F('month').desc(nulls_last=True), 'title')
+        def label(t):
+            when = f'{t.month}/{t.year}' if t.month and t.year else str(t.year or '')
+            return ' · '.join(x for x in (t.code, when, str(t.region) if t.region_id else t.region_name, t.title) if x)
+        return [(t.pk, label(t)) for t in rows]
     def queryset(self, request, queryset):
-        return queryset.filter(trip_id=self.value()) if self.value() else queryset
+        return queryset.filter(trip_id=self.value()) if str(self.value() or '').isdecimal() else queryset
 
 class PublicationReasonListFilter(admin.SimpleListFilter):
     title = 'סיבת אי־פרסום'
@@ -708,12 +790,12 @@ class AdminSampleBaseForm(SampleForm):
 @admin.register(Sample)
 class SampleAdmin(admin.ModelAdmin):
     form = AdminSampleBaseForm
-    list_display=['id','title','kind','order','family','genus','species','identification_qualifier','life_stage','trip_code','owner','status','publication_warning','deleted_at']
+    list_display=['id','title','kind','order','family','genus','species','identification_qualifier','life_stage','trip_code','owner','spotter','status','publication_warning','deleted_at']
     # Like the Species list, the identification columns are editable straight from the list.
     list_editable=['order','family','genus','species','identification_qualifier','life_stage']
     # Long lists of values (genera, publication reasons...) are compact dropdowns, not one link
     # per value, so the filter panel stays narrow (see templates/admin/observations/sample/change_list.html).
-    list_filter=[('status',SampleStatusFilter),'kind',('order',DropdownAllValuesFilter),('family',DropdownAllValuesFilter),('genus',DropdownAllValuesFilter),TripCodeListFilter,PublicationReasonListFilter,'deleted_at']
+    list_filter=[TripPhotographerFilter,TripCountryFilter,TripRegionFilter,TripYearFilter,TripCodeListFilter,('status',SampleStatusFilter),'kind',('order',DropdownAllValuesFilter),('family',DropdownAllValuesFilter),('genus',DropdownAllValuesFilter),PublicationReasonListFilter,'deleted_at']
     list_per_page=100
     def get_changelist_form(self,request,**kwargs):
         # order/family/genus/species are plain inputs bound to ONE shared <datalist> each (rendered
@@ -751,7 +833,7 @@ class SampleAdmin(admin.ModelAdmin):
     readonly_fields=['publication_warning','source_metadata','source_id','status','created_at','updated_at','deleted_at','deleted_by','approved_at','approved_by',
                      # ratings and views (ratings.py): shown, never edited by hand
                      'photographer_image_rating','photographer_video_rating','audience_image_rating','audience_video_rating','image_views','video_views']
-    actions=['approve','soft_remove','restore']
+    actions=['approve','found_by_photographer','spotter_of_trip','soft_remove','restore']
     def has_delete_permission(self,request,obj=None): return False
     @admin.display(description='מסע צלילה',ordering='trip__code')
     def trip_code(self,obj): return obj.trip.code if obj.trip_id else '—'
@@ -800,6 +882,19 @@ class SampleAdmin(admin.ModelAdmin):
             except ValidationError as exc: self.message_user(request,f'{item}: {exc}',messages.ERROR)
         if skipped:
             self.message_user(request,f'{skipped} תצפיות מחוקות דולגו ונשארו מחוקות — יש לשחזר אותן קודם ("שחזור לבדיקה מחדש").',messages.WARNING)
+    # The spotter of many observations at once (spotters.py): on a trip with a spotter, those the photographer found on
+    # his own name the photographer himself, and then no spotter is credited.
+    def _set_spotter(self,request,queryset,pick):
+        changed=0
+        for item in queryset.filter(deleted_at__isnull=True):
+            spotter_id=pick(item)
+            if item.spotter_id==spotter_id: continue
+            item.spotter_id=spotter_id;item.save(update_fields=['spotter','updated_at']);changed+=1
+        self.message_user(request,f'עודכנו {changed} תצפיות.')
+    @admin.action(description='נמצא על ידי הצלם עצמו (בלי ספוטר)',permissions=['change'])
+    def found_by_photographer(self,request,queryset): self._set_spotter(request,queryset,lambda item:item.owner_id)
+    @admin.action(description='ספוטר לפי מסע הצלילה (ביטול ספוטר שצוין בתצפית)',permissions=['change'])
+    def spotter_of_trip(self,request,queryset): self._set_spotter(request,queryset,lambda item:None)
     @admin.action(description='סימון כמחוקה',permissions=['change'])
     def soft_remove(self,request,queryset):
         for item in queryset: item.soft_delete(request.user)

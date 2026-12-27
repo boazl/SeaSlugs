@@ -60,6 +60,9 @@ TRANSLATIONS = {
     'סינון': 'Filter',
     'איפוס סינון': 'Reset filters',
     'צילום:': 'Photo:',
+    'ספוטר:': 'Spotter:',
+    'ספוטר': 'Spotter',
+    'כל המינים שנמצאו בעזרת הספוטר': 'All the species found with this spotter',
     # ratings of an observation's photo / video (_media_rating.html, ratings.py)
     'הדירוג שלך:': 'Your rating:',
     'דירוג הצלם:': "Photographer's rating:",
@@ -576,6 +579,24 @@ def photographer_name(sample, lang):
     if callable(method):
         return method(lang)
     return getattr(sample, 'photographer_name', '')
+
+
+@register.filter
+def spotter_of(sample):
+    """The user credited as the observation's spotter: its own, else its trip's, else None (Sample.credited_spotter)."""
+    return getattr(sample, 'credited_spotter', None) if sample else None
+
+
+@register.filter
+def spotter_name(user, lang):
+    from ..spotters import spotter_label
+    return spotter_label(user, lang) if user else ''
+
+
+@register.filter
+def spotter_url(user, lang):
+    from ..spotters import spotter_gallery_url
+    return spotter_gallery_url(user, lang)
 
 
 NAV_ICONS = {

@@ -23,6 +23,17 @@ def _build_catalog_base():
         return {'rating_image': s.audience_image_rating, 'rating_video': s.audience_video_rating,
                 'views_image': s.image_views, 'views_video': s.video_views}
 
+    # The spotters credited in the catalogue, by username (the /?spotter= address): name in each language (spotters.py).
+    from observations.spotters import spotter_label
+    spotters_out = {}
+
+    def spotter_out(s):
+        user = s.credited_spotter
+        if user is None:
+            return None
+        spotters_out.setdefault(user.get_username(), {'label': spotter_label(user), 'label_en': spotter_label(user, 'en')})
+        return user.get_username()
+
     def sample_out(s, region):
         return {
             'sample_id': s.pk, 'trip_id': s.trip_id,
@@ -38,6 +49,7 @@ def _build_catalog_base():
             'owner': s.owner_id,
             'photographer_he': s.photographer_display_name('he'),
             'photographer_en': s.photographer_display_name('en'),
+            'spotter': spotter_out(s),
             'year': s.trip.year, 'month': s.trip.month,
             'video_id': youtube_id(s.video_url) if s.video_url else None,
             # the English version of the video (Sample.video_url_en), played in the English view
@@ -149,7 +161,7 @@ def _build_catalog_base():
             kind='species', species_id=area.species_id, status='published', deleted_at__isnull=True,
             trip__country_id=area.country_id, trip__region__sea_id=area.sea_id, trip__year__isnull=False,
             species_other='', site_other='', undetermined_variant=area.undetermined_variant,
-        ).select_related('trip', 'trip__region', 'site', 'owner', 'owner__profile').order_by('created_at', 'pk')
+        ).select_related('trip', 'trip__region', 'site', 'owner', 'owner__profile', 'spotter__profile', 'trip__spotter__profile').order_by('created_at', 'pk')
         samples = []
         for s in samples_qs:
             region = s.trip.region
@@ -243,7 +255,7 @@ def _build_catalog_base():
         status='published', deleted_at__isnull=True, kind='collection', species__isnull=True,
         trip__isnull=False, trip__country__isnull=False, trip__region__isnull=False, trip__year__isnull=False,
         species_other='', site_other='',
-    ).select_related('trip', 'trip__region', 'trip__country', 'owner', 'owner__profile').order_by('gallery_order', 'pk')
+    ).select_related('trip', 'trip__region', 'trip__country', 'owner', 'owner__profile', 'spotter__profile', 'trip__spotter__profile').order_by('gallery_order', 'pk')
     collections_out = []
     for item in collection_rows:
         region = item.trip.region
@@ -258,6 +270,7 @@ def _build_catalog_base():
             'owner': item.owner_id,
             'photographer_he': item.photographer_display_name('he'),
             'photographer_en': item.photographer_display_name('en'),
+            'spotter': spotter_out(item),
             'area': area_key,
             'region': str(region.pk), 'year': item.trip.year, 'month': item.trip.month,
             'country': item.trip.country.name, 'country_en': item.trip.country.name_en or item.trip.country.name,
@@ -301,7 +314,7 @@ def _build_catalog_base():
     taxa = {'orders': taxa_orders, 'families': taxa_families, 'genera': taxa_genera,
             'superfamilies': taxa_superfamilies, 'order_pages': order_pages}
     return {'species': species_out, 'collections': collections_out, 'areas': area_labels, 'regions': region_out,
-            'sites': site_out, 'trips': trip_out, 'taxa': taxa}
+            'sites': site_out, 'trips': trip_out, 'spotters': spotters_out, 'taxa': taxa}
 
 
 def gallery_file(request, filename='index.html'):

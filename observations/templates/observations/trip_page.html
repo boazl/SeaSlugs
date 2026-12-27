@@ -50,7 +50,7 @@ gtag('config', 'G-CPGTC09P2P');</script>
                 {% endif %}
                 {% if s.local_video_url %}<div class="local-video-box"><p>{{ "סרטון מקומי (offline)"|t:lang }}</p><video controls playsinline preload="metadata" src="{{ s.local_video_url }}" title="{{ title }}"></video></div>{% elif s.drive_video_url %}<div class="local-video-box"><p>{{ "סרטון מקומי (offline)"|t:lang }} · Google Drive</p><iframe class="drive-video" src="{{ s.drive_video_url }}" title="{{ title }}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>{% elif s.local_video_missing %}<p class="local-video-missing">{{ "אין גרסה מקומית (offline) לסרטון"|t:lang }}</p>{% endif %}
                 {% if video_id %}{% include 'observations/_media_rating.html' with sample=s media='video' %}{% elif image_url %}{% include 'observations/_media_rating.html' with sample=s media='image' %}{% endif %}
-                {% with photog=s|photographer_name:lang %}{% if photog %}<p class="species-caption">{{ "צילום:"|t:lang }} {{ photog }}</p>{% endif %}{% endwith %}
+                {% with photog=s|photographer_name:lang %}{% if photog %}<p class="species-caption">{{ "צילום:"|t:lang }} {{ photog }}{% include "observations/_spotter.html" with sample=s sep=" · " link=1 %}</p>{% endif %}{% endwith %}
                 {% endwith %}
             </div>
             <div class="species-summary">

@@ -11,6 +11,7 @@
 <label>{{ form.day.label }}{{ form.day.errors }}{{ form.day }}</label>
 <label>{{ form.duration_days.label }}{{ form.duration_days.errors }}{{ form.duration_days }}</label>
 <label>{{ form.photographer.label }}{{ form.photographer.errors }}{{ form.photographer }}</label>
+<label>{{ form.spotter.label }}{{ form.spotter.errors }}{{ form.spotter }}</label>
 </div>
 <p>{{ form.title.errors }}<label for="id_title">{{ form.title.label }}</label>{{ form.title }}<span class="helptext">{{ "מוצע לפי הבחירות. אם תשנו אותו ידנית הוא יפסיק להשתנות לבד."|t:lang }}</span></p>
 <p>{{ form.code.errors }}<label for="id_code">{{ form.code.label }}</label><bdi dir="ltr">{{ form.code }}</bdi><span class="helptext">{{ "צלם (אות, אם זה לא בעל האתר) + אזור + שנה + חודש, למשל I26Aug. בלי יום, אלא אם הסימון כבר תפוס."|t:lang }}</span></p>

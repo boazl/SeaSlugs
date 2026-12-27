@@ -19,7 +19,7 @@ from .photographers import PHOTOGRAPHER_GROUP
 from .home_markup import render_markup
 from .i18n import get_lang
 from .models import (ActivityEvent, DailyPageView, DailyVisitor, NewsPost, Sample, Sea, SpeciesArea, full_name_for)
-from .templatetags.seaslugs_i18n import loc, t
+from .templatetags.seaslugs_i18n import loc, spotter_name, spotter_of, t
 
 CHART_W, CHART_H, PAD_X, PAD_Y = 900, 260, 46, 26
 
@@ -61,6 +61,7 @@ def _line(event, lang, slugs):
         'kind': event.kind, 'sample_id': event.sample_id, 'video_id': event.detail.get('video', ''), 'when': timezone.localtime(event.created_at), 'name': name, 'is_collection': is_collection,
         'old_name': event.old_name, 'link': link, 'place': place, 'count': event.count,
         'photographer': full_name_for(event.user, lang) if event.user_id else '',
+        'spotter': spotter_name(spotter_of(sample), lang),
         'video_url': sample.video_url if sample and event.kind == ActivityEvent.Kind.VIDEO_ADDED else '',
         'photo': (reverse('observation-photo', args=[sample.pk]) if sample and sample.image else
                   (f'https://i.ytimg.com/vi/{_video(sample.video_url)}/mqdefault.jpg' if sample and sample.video_url else '')),
@@ -84,7 +85,8 @@ def public_feed(since, until=None, sea_id=None, lang='he'):
     if until:
         events = events.filter(created_at__lt=until)
     events = (events
-              .select_related('sample', 'sample__trip', 'sample__trip__region', 'user', 'user__profile', 'country', 'sea',
+              .select_related('sample', 'sample__trip', 'sample__trip__region', 'sample__spotter__profile',
+                              'sample__trip__spotter__profile', 'user', 'user__profile', 'country', 'sea',
                               'species_area', 'species_area__defining_sample'))
     if sea_id:
         events = events.filter(sea_id=sea_id)

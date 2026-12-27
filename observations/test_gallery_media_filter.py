@@ -105,7 +105,7 @@ class GalleryMediaFilterRestoreTests(TestCase):
             "const sessionStorage = {getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; }};",
             "const window = {location: {search: '?restore=1', pathname: '/', hash: ''}, history: {replaceState() {}}, scrollY: 0};",
             "const search = {value: ''}; const levelSelect = {}; function syncSortControl() {}",
-            "const state = {regions: new Set(), sites: new Set(), photographers: new Set(), years: new Set(),"
+            "const state = {regions: new Set(), sites: new Set(), photographers: new Set(), spotters: new Set(), years: new Set(),"
             " observations: new Set(), media: new Set(), sort: 'alpha', level: 'order'};",
             source[start:source.index('\n', source.index('const savedSet = ', start)) + 1],
             "const GALLERY_VIEW_KEY = 'k';",

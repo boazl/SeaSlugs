@@ -1,0 +1,1 @@
+{% load seaslugs_i18n %}{% with who=sample|spotter_of %}{% if who %}{{ sep }}{{ "ספוטר:"|t:lang }} {% if link %}<a href="{{ who|spotter_url:lang }}" title="{{ "כל המינים שנמצאו בעזרת הספוטר"|t:lang }}">{% endif %}<bdi>{{ who|spotter_name:lang }}</bdi>{% if link %}</a>{% endif %}{% endif %}{% endwith %}

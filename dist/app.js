@@ -36,6 +36,8 @@ const areaLabelsData = catalog.areas || {};
 const regionLabelsData = catalog.regions || {};
 const siteLabelsData = catalog.sites || {};
 const tripLabelsData = catalog.trips || {};
+// The credited spotters (observations/spotters.py): username -> name; an entry's `spotter` is its spotter's username.
+const spotterLabelsData = catalog.spotters || {};
 // A summary trip (catalog trips[id].sub_trips) counts the observations of the trips it sums up as its own.
 function tripFamily(id) {
     const entry = tripLabelsData[id];
@@ -188,6 +190,7 @@ const state = {
     regions: new Set(),
     sites: new Set(),
     photographers: new Set(),
+    spotters: new Set(),
     years: new Set(),
     // 'multi' when the "species with several observations" filter is on (a Set so the
     // sidebar's checkbox helper can drive it like the other checkbox groups).
@@ -218,10 +221,12 @@ const state = {
 const multiObsOn = () => state.observations.has('multi');
 const activeMedia = () => (driveVideoIds && state.sort === 'alpha' && [...state.media][0]) || null;
 // The sort a view falls back to until the visitor picks one by hand: by number of
-// observations under the several-observations filter, by year under the migrant
+// observations under the several-observations filter, alphabetical under a spotter's
+// filter (the link a spotter gets, /?spotter=<username>), by year under the migrant
 // filter, taxonomic otherwise.
 function defaultSort() {
     if (multiObsOn()) return 'count';
+    if (state.spotters.size) return 'alpha';
     return state.area === 'migrant' ? 'year' : 'taxonomic';
 }
 
@@ -246,6 +251,19 @@ function labelFor(id, dict) {
 // entry.photographer (the raw, language-invariant credit text) is the fallback.
 function photographerLabel(entry) {
     return (language === 'he' ? entry.photographer_he : entry.photographer_en) || entry.photographer;
+}
+
+// "צילום: ... · ספוטר: ..." under a picture: the photographer's name as given ('' = not shown) and always the
+// observation's spotter when it has one (its own, else its trip's -- Sample.credited_spotter).
+function creditLine(photographer, entry) {
+    const he = language === 'he';
+    const spotter = entry && entry.spotter ? labelFor(entry.spotter, spotterLabelsData) : '';
+    return [photographer && (he ? 'צילום: ' : 'Photography: ') + photographer, spotter && (he ? 'ספוטר: ' : 'Spotter: ') + spotter].filter(Boolean).join(' · ');
+}
+// The known spotters among the given usernames, whatever their letter case (a link typed by hand).
+function knownSpotters(values) {
+    const known = new Map(Object.keys(spotterLabelsData).map(name => [name.toLowerCase(), name]));
+    return new Set([...values].map(v => known.get(String(v).trim().toLowerCase())).filter(Boolean));
 }
 
 const collectionStatus = document.createElement('div');
@@ -284,6 +302,18 @@ function updateCollectionStatus() {
             top.addEventListener('click', () => { state.drill = null; setLevel('order'); render(); });
             collectionStatus.append(top);
         }
+        return;
+    }
+    if (!state.collection && state.spotters.size) {
+        // a spotter's gallery: whose finds these are
+        const label = document.createElement('span');
+        label.textContent = (language === 'he' ? 'מינים שנמצאו בעזרת הספוטר: ' : 'Species found with the spotter: ')
+            + [...state.spotters].map(name => labelFor(name, spotterLabelsData)).join(', ');
+        const back = document.createElement('button');
+        back.type = 'button';
+        back.textContent = language === 'he' ? 'חזרה לכל הגלריה' : 'Back to full gallery';
+        back.addEventListener('click', () => { state.spotters.clear(); spottersChanged(); });
+        collectionStatus.append(label, back);
         return;
     }
     if (!state.collection) return;
@@ -397,6 +427,14 @@ function photographerCollectionCount(area, name) {
     for (const c of collectionsList) { if (!collectionMatchesArea(c, area)) continue; if (c.photographer === name) n++; }
     return n;
 }
+function spotterCount(area, name) {
+    return tally(speciesList.filter(sp => matchesAreaFilter(sp, area) && sp.samples.some(sm => sm.spotter === name)));
+}
+// After the spotter filter changed: until the visitor picks a sort by hand it is alphabetical under a spotter.
+function spottersChanged() {
+    if (!state.sortChosen) state.sort = defaultSort();
+    syncSortControl(); renderSidebar(); render();
+}
 function yearCount(area, year) {
     return tally(speciesList.filter(sp => matchesAreaFilter(sp, area) && sp.samples.some(sm => String(sm.year) === year && (!state.regions.size || state.regions.has(sm.region)))));
 }
@@ -464,7 +502,7 @@ function renderAreaFilters() {
         b.addEventListener('click', () => {
             if (state.area === key) return;
             state.area = key;
-            state.regions.clear(); state.sites.clear(); state.photographers.clear(); state.years.clear();
+            state.regions.clear(); state.sites.clear(); state.photographers.clear(); state.spotters.clear(); state.years.clear();
             state.order = 'all'; state.subOrder = 'all'; state.superfamily = 'all'; state.family = 'all'; state.genus = 'all';
             if (!state.sortChosen) state.sort = defaultSort();
             syncSortControl();
@@ -650,6 +688,14 @@ function renderSidebar() {
         for (const row of group.children) row.classList.add('filter-photographer-kind');
         photographerBox.append(head, ...group.children);
     }
+    // The spotters: shown only when the area has any.
+    const spotterNames = Object.keys(spotterLabelsData).filter(name => state.spotters.has(name)
+        || speciesList.some(sp => matchesAreaFilter(sp, area) && sp.samples.some(sm => sm.spotter === name))
+        || collectionsList.some(c => collectionMatchesArea(c, area) && c.spotter === name));
+    document.querySelector('#spotterGroup').hidden = !spotterNames.length;
+    renderCheckboxGroup(document.querySelector('#spotterOptions'), spotterNames
+        .map(name => [name, labelFor(name, spotterLabelsData), spotterCount(area, name).compact])
+        .sort((a, b) => a[1].localeCompare(b[1], language === 'he' ? 'he' : 'en')), state.spotters, spottersChanged);
     const yearEntries = [...opts.years]
         .map(year => { const t = yearCount(area, year); return [year, year, t.compact, t.title]; })
         .sort((a, b) => Number(b[0]) - Number(a[0]));
@@ -676,6 +722,7 @@ function sampleMatchesFilters(sm, sp) {
     if (state.regions.size && !state.regions.has(sm.region)) return false;
     if (state.sites.size && !(sm.site && state.sites.has(sm.site))) return false;
     if (state.photographers.size && !photographerMatchesSample(sm, sp)) return false;
+    if (state.spotters.size && !state.spotters.has(sm.spotter)) return false;
     if (state.years.size && !state.years.has(String(sm.year))) return false;
     return true;
 }
@@ -687,14 +734,14 @@ function sampleMatchesFilters(sm, sp) {
 // different samples, one per criterion). Returns null when no such filter is active at all,
 // so callers fall back to the species' own defining sample as before.
 function scopedSamples(sp) {
-    if (!(state.collection || state.regions.size || state.sites.size || state.photographers.size || state.years.size)) return null;
+    if (!(state.collection || state.regions.size || state.sites.size || state.photographers.size || state.spotters.size || state.years.size)) return null;
     let pool = sp.samples;
     if (state.collection) {
         const family = tripFamily(state.collection);
         const byTrip = pool.filter(sm => family.has(String(sm.trip_id)));
         if (byTrip.length) pool = byTrip;
     }
-    if (state.regions.size || state.sites.size || state.photographers.size || state.years.size) {
+    if (state.regions.size || state.sites.size || state.photographers.size || state.spotters.size || state.years.size) {
         const byGeo = pool.filter(sm => sampleMatchesFilters(sm, sp));
         if (byGeo.length) pool = byGeo;
     }
@@ -708,6 +755,8 @@ function speciesSearchText(sp) {
         const s = sm.site ? siteLabelsData[sm.site] : null;
         if (s) parts.push(s.label, s.label_en);
         parts.push(sm.photographer, photographerLabel(sm));
+        const spotter = sm.spotter && spotterLabelsData[sm.spotter];
+        if (spotter) parts.push(spotter.label, spotter.label_en);
     }
     return normalize(parts.filter(Boolean).join(' '));
 }
@@ -723,7 +772,7 @@ function speciesMatches(sp, q) {
     if (state.superfamily !== 'all' && sp.superfamily !== state.superfamily) return false;
     if (state.family !== 'all' && sp.family !== state.family) return false;
     if (state.genus !== 'all' && sp.genus !== state.genus) return false;
-    if ((state.regions.size || state.sites.size || state.photographers.size || state.years.size) && !sp.samples.some(sm => sampleMatchesFilters(sm, sp))) return false;
+    if ((state.regions.size || state.sites.size || state.photographers.size || state.spotters.size || state.years.size) && !sp.samples.some(sm => sampleMatchesFilters(sm, sp))) return false;
     if (multiObsOn() && observationCount(sp) < 2) return false;
     const media = activeMedia();
     if (media && !(scopedSamples(sp) || sp.samples).some(sm => mediaMatches(sm, media))) return false;
@@ -755,6 +804,7 @@ function collectionMatches(c, q) {
     if (state.regions.size && !state.regions.has(c.region)) return false;
     if (state.sites.size) return false;
     if (state.photographers.size && !state.photographers.has(photographerKey(c.photographer, 'collections'))) return false;
+    if (state.spotters.size && !state.spotters.has(c.spotter)) return false;
     if (state.years.size && !state.years.has(String(c.year))) return false;
     if (state.order !== 'all' || state.subOrder !== 'all' || state.superfamily !== 'all' || state.family !== 'all' || state.genus !== 'all') return false;
     if (q) {
@@ -762,7 +812,8 @@ function collectionMatches(c, q) {
         const a = areaLabelsData[c.area];
         // Includes the card's own heading ("50 מינים · מרץ 2023"), so the species count, month
         // and year shown on the card are searchable too.
-        const hay = normalize([collectionTitle(c), c.title, c.title_en, c.year, r?.label, r?.label_en, a?.label, a?.label_en, c.photographer, photographerLabel(c)].filter(Boolean).join(' '));
+        const hay = normalize([collectionTitle(c), c.title, c.title_en, c.year, r?.label, r?.label_en, a?.label, a?.label_en, c.photographer, photographerLabel(c),
+            c.spotter && spotterLabelsData[c.spotter]?.label, c.spotter && spotterLabelsData[c.spotter]?.label_en].filter(Boolean).join(' '));
         if (!hay.includes(q)) return false;
     }
     return true;
@@ -791,12 +842,12 @@ function sampleSubtitle(sm) {
     const siteText = sm.site ? labelFor(sm.site, siteLabelsData) : '';
     const dateText = [monthLabel, sm.year].filter(Boolean).join(' ');
     const location = [regionText, siteText, dateText].filter(Boolean).join(' · ');
-    const credit = sm.photographer ? `${language === 'he' ? 'צילום: ' : 'Photography: '}${photographerLabel(sm)}` : '';
+    const credit = creditLine(sm.photographer ? photographerLabel(sm) : '', sm);
     return [location, credit].filter(Boolean).join(' · ');
 }
 function collectionSubtitle(c) {
     const regionText = labelFor(c.region, regionLabelsData);
-    const credit = c.photographer ? `${language === 'he' ? 'צילום: ' : 'Photography: '}${photographerLabel(c)}` : '';
+    const credit = creditLine(c.photographer ? photographerLabel(c) : '', c);
     return [regionText, credit].filter(Boolean).join(' · ');
 }
 // The marks on a species card: an arrows mark when any of its observations is a photo and a triangle
@@ -938,7 +989,7 @@ function buildCollectionCard(c, index) {
     credit.className = 'photographer';
     // the photographer-tracking rule (photoCredit): no frame -- a collection is not one species
     const collectionCredit = photoCredit(c, null);
-    if (collectionCredit.name) credit.textContent = (language === 'he' ? 'צילום: ' : 'Photography: ') + collectionCredit.name;
+    credit.textContent = creditLine(collectionCredit.name, c);
     const meta = document.createElement('span');
     meta.className = 'card-meta';
     const region = document.createElement('span');
@@ -1064,8 +1115,9 @@ function buildSpeciesCard(sp, index, group = null, member = false) {
     // its own line under the names, and for a signed-in member a thin frame around someone else's picture.
     const credit = document.createElement('span');
     credit.className = 'photographer';
-    const pictureCredit = photoCredit(pickSamples ? pickSamples[0] : definingSample(sp), sp);
-    if (pictureCredit.name) credit.textContent = (language === 'he' ? 'צילום: ' : 'Photography: ') + pictureCredit.name;
+    const pictureSample = pickSamples ? pickSamples[0] : definingSample(sp);
+    const pictureCredit = photoCredit(pictureSample, sp);
+    credit.textContent = creditLine(pictureCredit.name, pictureSample);
     if (pictureCredit.frame) wrap.classList.add(pictureCredit.frame);
     const meta = document.createElement('span');
     meta.className = 'card-meta';
@@ -1541,7 +1593,7 @@ levelSelect.addEventListener('change', e => { setLevel(e.target.value); render()
 // filters, search and place on the page. The view lives in this tab's sessionStorage; a plain visit to "/" is
 // always a fresh gallery.
 const GALLERY_VIEW_KEY = 'seaslugs-gallery-view';
-const GALLERY_VIEW_SETS = ['regions', 'sites', 'photographers', 'years', 'observations', 'media'];
+const GALLERY_VIEW_SETS = ['regions', 'sites', 'photographers', 'spotters', 'years', 'observations', 'media'];
 // A saved list back into a Set -- anything else (a view saved before a filter existed, e.g. a Set stored as {}) is empty.
 const savedSet = value => new Set(Array.isArray(value) ? value : []);
 function saveGalleryView() {
@@ -1576,7 +1628,7 @@ window.addEventListener('pagehide', () => { saveGalleryView(); keepScrollInHisto
 // A species / genus / family / order page links back to "/?up=<rank>:<key>" (e.g. up=genus:12): the gallery
 // opens in the taxonomic view one rank above that page's taxon -- among its siblings, e.g. the genera of its
 // family -- keeping the visitor's area and filters unless they would hide that taxon.
-const FRESH_VIEW = { ...state, openGroups: null, regions: null, sites: null, photographers: null, years: null, observations: null, media: null };
+const FRESH_VIEW = { ...state, openGroups: null, regions: null, sites: null, photographers: null, spotters: null, years: null, observations: null, media: null };
 let upFocus = null;      // the card to bring into view once the gallery is drawn
 function applyUpParam() {
     const params = new URLSearchParams(window.location.search);
@@ -1621,13 +1673,14 @@ function focusUpCard() {
 //                   or "multi" (species from multiple areas) / "migrant"; no area = all areas
 //   sort=<sort>     taxonomic | alpha | year | count -- only when chosen by hand (else the view's own default)
 //   level=<rank>    the taxonomic view's rank; in=<rank>:<key> the taxon clicked into, others=<ranks> its "Others"
-//   region= site= photographer= year=   the sidebar's checkboxes (one parameter per ticked box)
+//   region= site= photographer= spotter= year=   the sidebar's checkboxes (one parameter per ticked box); a
+//                   spotter is named by username, and his view is alphabetical unless sort= says otherwise
 //   obs=multi       species with several observations;  trip=<id> one dive trip;  q=<text> the search box
 //   trips=hide      the dive-trip collection cards hidden (only the species observations)
 // Other parameters (lang, restore, up) are left alone.
 const AREA_PSEUDO_CODES = { 'multi-area': 'multi', migrant: 'migrant' };
-const GALLERY_URL_KEYS = ['area', 'sort', 'level', 'in', 'others', 'region', 'site', 'photographer', 'year', 'obs', 'trip', 'trips', 'media', 'q'];
-const GALLERY_URL_SETS = [['region', 'regions'], ['site', 'sites'], ['photographer', 'photographers'], ['year', 'years']];
+const GALLERY_URL_KEYS = ['area', 'sort', 'level', 'in', 'others', 'region', 'site', 'photographer', 'spotter', 'year', 'obs', 'trip', 'trips', 'media', 'q'];
+const GALLERY_URL_SETS = [['region', 'regions'], ['site', 'sites'], ['photographer', 'photographers'], ['spotter', 'spotters'], ['year', 'years']];
 const GALLERY_SORTS = ['taxonomic', 'alpha', 'year', 'count', ...Object.keys(MEDIA_SORTS)];
 function areaCode(key) {
     if (AREA_PSEUDO_CODES[key]) return AREA_PSEUDO_CODES[key];
@@ -1676,6 +1729,7 @@ function applyGalleryQuery(params) {
     if (area) state.area = area;
     GALLERY_URL_SETS.forEach(([name, key]) => { state[key] = new Set(params.getAll(name).filter(Boolean)); });
     state.photographers = normalizePhotographerKeys(state.photographers);
+    state.spotters = knownSpotters(state.spotters);
     state.observations = new Set(params.get('obs') === 'multi' ? ['multi'] : []);
     const trip = params.get('trip');
     state.collection = trip && tripLabelsData[trip] ? trip : null;
@@ -1932,7 +1986,7 @@ function updateFilterToggleCount() {
     // state.area is excluded here: the area chips now live in their own always-visible
     // bar above the gallery (see .area-filter-bar), not inside the collapsible drawer this
     // toggle/badge refers to, so counting it here would over-count what's actually hidden.
-    let n = state.regions.size + state.sites.size + state.photographers.size + state.years.size + state.observations.size;
+    let n = state.regions.size + state.sites.size + state.photographers.size + state.spotters.size + state.years.size + state.observations.size;
     if (state.hideTrips) n++;
     if (activeMedia()) n++;
     if (state.order !== 'all') n++;
@@ -2103,7 +2157,7 @@ document.querySelector('#total').textContent = `(${countText(speciesIn(speciesLi
 search.addEventListener('input', () => { if (search.value.trim() && state.level !== 'species') setLevel('species'); render(); });
 document.querySelector('#reset').addEventListener('click', () => {
     search.value = '';
-    state.area = 'all'; state.regions.clear(); state.sites.clear(); state.photographers.clear(); state.years.clear(); state.observations.clear();
+    state.area = 'all'; state.regions.clear(); state.sites.clear(); state.photographers.clear(); state.spotters.clear(); state.years.clear(); state.observations.clear();
     state.order = 'all'; state.subOrder = 'all'; state.superfamily = 'all'; state.family = 'all'; state.genus = 'all'; state.collection = null;
     state.hideTrips = false; state.media.clear();
     state.sort = 'taxonomic'; state.sortChosen = false; syncSortControl();
@@ -2157,6 +2211,7 @@ const translations = [
     ['#siteGroupTitle', 'Dive site'],
     ['#tripGroupTitle', 'Dive trip'],
     ['#photographerGroupTitle', 'Photographer'],
+    ['#spotterGroupTitle', 'Spotter'],
     ['#yearGroupTitle', 'Year'],
     ['#orderGroupTitle', 'Order'],
     ['#subOrderGroupTitle', 'Suborder'],

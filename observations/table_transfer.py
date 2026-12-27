@@ -38,9 +38,9 @@ TABLES = {'groups': ACCOUNT_TABLES['groups'], 'users': ACCOUNT_TABLES['users'],
                                 'native_range_he','native_range_en','depth_min','depth_max','introduction_route_he','introduction_route_en',
                                 'med_status_he','med_status_en','first_record_place_he','first_record_place_en',
                                 'last_record_place_he','last_record_place_en','sources','name_source','original_genus']),
-          'trips': (DiveTrip, ['code','title','source_sort','year','month','start_day','duration_days','country','region','site','country_name','region_name','reserve','sea_name','species_count','source_metadata','kind','description_he','description_en','link','local_video_folder','summary_trip']),
+          'trips': (DiveTrip, ['code','title','source_sort','year','month','start_day','duration_days','country','region','site','country_name','region_name','reserve','sea_name','species_count','source_metadata','kind','description_he','description_en','link','local_video_folder','summary_trip','spotter']),
           'qualifiers': (IdentificationQualifier,['code','name','name_en']), 'lifestages': (LifeStage,['code','name','name_en']),
-          'samples': (Sample, ['title','title_en','kind','trip','owner','order','family','genus','species','identification_qualifier','life_stage','site','species_other','undetermined_variant','site_other','day','depth','video_url','video_url_en','status','source_id','gallery_order','source_metadata','transfer_id','image','gallery_source','note_he','note_en','local_video_file','drive_video_id']),
+          'samples': (Sample, ['title','title_en','kind','trip','owner','order','family','genus','species','identification_qualifier','life_stage','site','species_other','undetermined_variant','site_other','day','depth','video_url','video_url_en','status','source_id','gallery_order','source_metadata','transfer_id','image','gallery_source','note_he','note_en','local_video_file','drive_video_id','spotter']),
           'speciesareas': (SpeciesArea, ['species','country','sea','undetermined_variant','defining_sample','note_he','note_en','chosen_sample']),
           # the observations forum's conversations (forum_transfer.py): after Users and Samples, which they refer to
           'forum': (ForumMessage, FORUM_FIELDS),
@@ -56,7 +56,8 @@ AREA_CHOICE_FIELDS = ('chosen_sample',)
 TRIP_LOCAL_FIELDS = ('local_video_folder',)
 # The trip's summary trip (DiveTrip.summary_trip, by its code), added later still: a trip row without it keeps the
 # target's value. A summary trip that is new in the same file is linked after all the rows are saved.
-TRIP_LATER_FIELDS = TRIP_LOCAL_FIELDS + ('summary_trip',)
+# The trip's spotter (DiveTrip.spotter, by username) was added after it, with the same rule.
+TRIP_LATER_FIELDS = TRIP_LOCAL_FIELDS + ('summary_trip', 'spotter')
 
 
 def reference(obj):
@@ -89,6 +90,8 @@ def row(obj, fields):
         elif isinstance(obj, DiveTrip) and f == 'summary_trip':
             # the summary trip by its code ('_pending_summary': one that arrives in the same file, linked after saving)
             result[f] = getattr(obj, '_pending_summary', None) or (obj.summary_trip.code if obj.summary_trip_id else None)
+        elif isinstance(obj, DiveTrip) and f == 'spotter':
+            result[f] = obj.spotter.get_username() if obj.spotter_id else None
         elif f == 'defining_sample':
             # Taxon rows (orders/families/genera): the sample's fixed transfer id, '' for none.
             sample = obj.defining_sample
@@ -203,6 +206,10 @@ def plan(document):
                     if target is not None and target.code != incoming.get('code'): values[f] = target
                     elif any(isinstance(r, dict) and r.get('code') == v for r in document['rows']): pending_summary = v
                     else: raise ValidationError(f'המסע המסכם {v} חסר ביעד ואינו בקובץ.')
+            elif model is DiveTrip and f == 'spotter':
+                if v is not None and not isinstance(v,str): raise ValidationError('מפתח ספוטר לא תקין.')
+                values[f] = unique(get_user_model(), username=v) if v else None
+                if v and values[f] is None: raise ValidationError(f'הספוטר {v} אינו קיים ביעד. יש להעביר קודם את טבלת המשתמשים.')
             elif model is DiveTrip and f == 'source_metadata':
                 if not isinstance(v,dict): raise ValidationError('מידע מקור לא תקין.')
                 values[f] = v
