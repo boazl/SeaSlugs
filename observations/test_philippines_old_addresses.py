@@ -82,7 +82,6 @@ PHILIPPINES_OLD_ADDRESSES = (
     ('stiliger-cf-ornatus', 'stiliger-cf-ornatus'),
     ('tenellia-sp-18', 'tenellia-sp-18'),
     ('tenellia-sp-65', 'tenellia-sp-65'),
-    ('tenellia-sp-81', 'tenellia-sp-81'),
     ('aegires-sp-7', 'aegires-sp-12'),
     ('atagema-sp-13', 'jorunna-sp-9'),
     ('dermatobranchus-sp-6', 'armina-sp-10'),
@@ -97,6 +96,9 @@ PHILIPPINES_OLD_ADDRESSES = (
 # cf. strigata), the WoRMS accepted name (Marioniopsis), cf. added (Elysia), issue #38 (Thuridilla sp. 4 -> gracilis)
 # and observations deleted as duplicates of another one's photo (#182 -> Mexichromis aurora, #137 -> Favorinus sp. 10).
 RENAMED_SPECIES = (
+    # (2026-12-28) Tenellia sp. 81 became Phestilla sp. 91 (migration 0163): its old address follows, no chain
+    ('tenellia-sp-81-phillipines-indo-pacific',
+     'phestilla-sp-91-phillipines-indo-pacific-south-china-sea'),
     ('plakobranchus-ocellatus-van-phillipines-indo-pacific',
      'plakobranchus-ocellatus-phillipines-indo-pacific-south-china-sea'),
     ('marionia-arborescens-phillipines-indo-pacific',
@@ -128,14 +130,14 @@ class PhilippinesOldAddressRedirectTests(SimpleTestCase):
     species now under another name go to that name's page; the old addresses with no page are not redirected."""
 
     def test_every_old_philippines_address_redirects_to_its_current_page(self):
-        self.assertEqual(len(PHILIPPINES_OLD_ADDRESSES), 84)
+        self.assertEqual(len(PHILIPPINES_OLD_ADDRESSES), 83)
         for old, current in PHILIPPINES_OLD_ADDRESSES:
             with self.subTest(old=old):
                 self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[old + OLD_SUFFIX][0], current + NEW_SUFFIX)
                 self.assertNotIn(current + NEW_SUFFIX, HISTORICAL_SPECIES_REDIRECTS)
 
     def test_old_addresses_of_renamed_species_redirect_to_the_current_name(self):
-        self.assertEqual(len(RENAMED_SPECIES), 8)
+        self.assertEqual(len(RENAMED_SPECIES), 9)
         for old, current in RENAMED_SPECIES:
             with self.subTest(old=old):
                 self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[old][0], current)

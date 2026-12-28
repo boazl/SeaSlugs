@@ -330,7 +330,22 @@ class Species(models.Model):
         """The name source as shown to visitors: the publication as "Authors, Year", without the library's edition code
         ("NSSI-3 Gosliner, Valdés & Behrens, 2026" -> "Gosliner, Valdés & Behrens, 2026") -- the owner's uniform rule for
         sources, as on the photo labels. name_source itself keeps the code: it is the library entry's short_ref."""
-        return re.sub(r'^[A-Z]+-\d+\s+', '', (self.name_source or '').strip())
+        source = re.sub(r'^[A-Z]+-\d+\s+', '', (self.name_source or '').strip())
+        as_name = self.source_publication_name() if source else ''
+        return f'{source}, as {as_name}' if as_name else source
+    def source_publication_name(self):
+        """The name the source publication gives this species when it differs from the site's -- e.g. the site's
+        Phestilla sp. 91 is "Tenellia sp. 91" in the 3rd edition (owner's decision, 28/12/2026; migration 0163) -- so the
+        source reads "Gosliner, Valdés & Behrens, 2026, as Tenellia sp. 91"; '' when it is the same or not recorded
+        (SpeciesPublicationName for the source's library entry)."""
+        if not self.pk:
+            return ''
+        article = self.source_article()
+        if article is None:
+            return ''
+        name = (SpeciesPublicationName.objects.filter(species=self, article=article)
+                .values_list('name', flat=True).first() or '').strip()
+        return name if name and name != (self.scientific_name or '').strip() else ''
     def author_text(self, lang='he'):
         """What follows the name: the author and year of a described species; for an undescribed "sp." species the
         source of its number, "Source: Gosliner, Valdés & Behrens, 2018" (source_display) -- without parentheses, which

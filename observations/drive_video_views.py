@@ -23,6 +23,7 @@ def drive_videos(request):
     if not request.user.is_superuser: raise PermissionDenied
     if not available():
         return render(request, 'observations/drive_videos.html', {'unavailable': True, 'root': drive_root()})
+    from .drive_backup_views import copy_state
     if request.method == 'POST' and request.POST.get('action') == 'match':
         from django.db import transaction
         from .models import Sample
@@ -50,4 +51,6 @@ def drive_videos(request):
     groups = {action: [r for r in rows if r['action'] == action] for action in (UPDATE, CLEAR, WAITING, MISSING)}
     return render(request, 'observations/drive_videos.html', {
         'root': drive_root(), 'groups': groups, 'same': sum(1 for r in rows if r['action'] == SAME),
-        'changes': len(groups[UPDATE]) + len(groups[CLEAR]), 'pending': pending_local_files()})
+        'changes': len(groups[UPDATE]) + len(groups[CLEAR]), 'pending': pending_local_files(),
+        # the "copy videos" button and the background copy's progress (drive_backup_views, copy_to_drive --videos-only)
+        'copy': copy_state()})

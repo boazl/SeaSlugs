@@ -1,0 +1,20 @@
+{% extends 'observations/base.html' %}{% block site_hero %}{% endblock %}
+{% block content %}{% if copy.running %}<meta http-equiv="refresh" content="5">{% endif %}
+<a href="{% url 'admin:index' %}">חזרה לניהול האתר</a> · <a href="{% url 'drive-videos' %}">סרטונים ב-Google Drive</a>
+<h1>גיבוי ל-Google Drive</h1>
+<p class="helptext">העותק של תיקיית האתר והסרטונים בתיקייה <span dir="ltr">{{ root }}</span>. <strong>בדיקה</strong> משווה בלבד ולא משנה דבר. <strong>העתקה</strong> מעבירה רק מה שחסר או השתנה מאז ההעתקה הקודמת, כולל קובצי הווידאו של התצפיות וגיבוי מאומת של מסד הנתונים — כמו <span dir="ltr">_Copy SeaSlugs to Google Drive.command</span>. בתוך תיקיות המשנה של האתר ובתיקיית Videos, קבצים שכבר לא קיימים במק נמחקים מהעותק.</p>
+{% if unavailable %}<p><strong style="color:#ff3b3b">תיקיית Google Drive לא נמצאת במחשב הזה</strong> (<span dir="ltr">{{ root }}</span>). הכלי פועל רק במק, כש-Google Drive פועל.</p>
+{% else %}
+<form method="post" style="display:inline">{% csrf_token %}<input type="hidden" name="action" value="check"><button>בדיקה</button></form>
+<form method="post" style="display:inline">{% csrf_token %}<input type="hidden" name="action" value="copy"><button{% if copy.running %} disabled{% endif %}>העתקת החסרים ל-Google Drive</button></form>
+<form method="post" style="display:inline">{% csrf_token %}<input type="hidden" name="action" value="copy-videos"><button{% if copy.running %} disabled{% endif %}>העתקת הסרטונים בלבד</button></form>
+{% include 'observations/_drive_copy_status.html' %}
+{% if report %}<h2>תוצאות הבדיקה</h2>
+{% if report.is_identical %}<p><strong style="color:#3c6">העותק ב-Google Drive זהה לתיקיית האתר.</strong></p>{% endif %}
+<p>זהים: {{ report.identical }}{% for key, count, items in report.lists %} · {% if key == 'missing' %}חסרים{% elif key == 'different' %}שונים{% else %}עודפים ב-Drive{% endif %}: {{ count }}{% endfor %} · לא נקראו עכשיו: {{ report.unreadable_count }} · גיבוי מסד הנתונים: {% if report.database == 'current' %}עדכני{% elif report.database == 'stale' %}ישן{% elif report.database == 'missing' %}חסר{% else %}אין מסד נתונים{% endif %}</p>
+{% for key, count, items in report.lists %}{% if count %}<h3>{% if key == 'missing' %}חסרים ב-Drive{% elif key == 'different' %}שונים מהמק{% else %}עודפים ב-Drive (כבר לא קיימים במק){% endif %} ({{ count }}){% if count > report.limit %} — מוצגים {{ report.limit }} הראשונים{% endif %}</h3>
+<ul dir="ltr">{% for path in items %}<li>{{ path }}</li>{% endfor %}</ul>{% endif %}{% endfor %}
+{% if report.unreadable %}<h3>לא נקראו עכשיו ({{ report.unreadable_count }})</h3><p class="helptext">Google Drive לא החזיר את פרטי הקבצים האלה (קבצים שנשמרים רק בענן). בדיקה נוספת מאוחר יותר בדרך כלל עוברת.</p>
+<ul dir="ltr">{% for path, why in report.unreadable %}<li>{{ path }} ({{ why }})</li>{% endfor %}</ul>{% endif %}
+{% endif %}{% endif %}
+{% endblock %}

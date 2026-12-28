@@ -1,0 +1,4 @@
+{% if copy.running or copy.finished %}<h2>{% if copy.videos_only %}העתקת סרטונים ל-Google Drive{% else %}העתקה ל-Google Drive{% endif %}{% if copy.running %} — פועלת (הדף מתרענן כל 5 שניות){% else %} — הסתיימה {{ copy.finished|date:"d/m/Y H:i" }}{% endif %}</h2>
+{% if copy.error %}<p><strong style="color:#ff3b3b">ההעתקה נעצרה:</strong> <span dir="ltr">{{ copy.error }}</span>. הרצה נוספת תמשיך מהמקום שבו נעצרה.</p>{% endif %}
+{% if copy.finished and not copy.error %}<p>אחרי ש-Google Drive מסיים להעלות את הסרטונים, יש לעדכן את המזהים בכלי <a href="{% url 'drive-videos' %}">סרטונים ב-Google Drive</a> (כפתור העדכון), ואז להעביר את טבלת התצפיות (samples) לאתר החי.</p>{% endif %}
+<pre dir="ltr" style="max-height:420px;overflow:auto;background:#0b1b22;padding:10px;border-radius:6px;white-space:pre-wrap">{{ copy.log|default:"…" }}</pre>{% endif %}

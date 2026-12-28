@@ -1,10 +1,15 @@
 {% extends 'observations/base.html' %}{% block site_hero %}{% endblock %}
-{% block content %}<a href="{% url 'admin:index' %}">חזרה לניהול האתר</a> · <a href="{% url 'local-videos' %}">סרטונים מקומיים</a>
+{% block content %}{% if copy.running %}<meta http-equiv="refresh" content="5">{% endif %}<a href="{% url 'admin:index' %}">חזרה לניהול האתר</a> · <a href="{% url 'local-videos' %}">סרטונים מקומיים</a>
 <h1>סרטונים ב-Google Drive</h1>
 <p class="helptext">כשמחליפים קובץ סרטון, העותק ב-Google Drive הוא קובץ חדש עם מזהה חדש, והקובץ הישן עובר לפח של Drive — לכן האתר החי מציג את התמונה הישנה והסרטון לא נפתח. הסריקה קוראת מחדש את המזהים מתיקיית Drive במק: מעדכנת מזהים שהשתנו ומוחקת מזהים של עותקים שכבר אינם קיימים.<br>
 אחרי העדכון יש להעביר את טבלת התצפיות (samples) לאתר החי.</p>
 {% if unavailable %}<p><strong style="color:#ff3b3b">תיקיית Google Drive לא נמצאת במחשב הזה</strong> (<span dir="ltr">{{ root }}</span>). הכלי פועל רק במק, כש-Google Drive פועל.</p>
 {% else %}
+<h2>העתקת סרטונים ל-Google Drive</h2>
+<p class="helptext">מעתיק לתיקיית Videos בדרייב את קובצי הווידאו של התצפיות (מתיקיות המסעות במק) שעדיין אין להם עותק שם או שהשתנו — לתצפיות שיש להן שם קובץ מקומי וקישור YouTube. ההעתקה רצה ברקע. אחרי ש-Google Drive מסיים להעלות, לוחצים כאן על כפתור העדכון כדי לשמור את המזהים, ומעבירים את טבלת התצפיות לאתר החי.</p>
+<form method="post" action="{% url 'drive-backup' %}">{% csrf_token %}<input type="hidden" name="action" value="copy-videos"><input type="hidden" name="next" value="drive-videos"><p><button{% if copy.running %} disabled{% endif %}>העתקת הסרטונים החסרים ל-Google Drive{% if groups.missing %} ({{ groups.missing|length }} בלי עותק){% endif %}</button></p></form>
+{% include 'observations/_drive_copy_status.html' %}
+<hr>
 {% with p=pending %}{% if p.matches or p.no_file or p.no_folder %}<h2>סרטונים בלי שם קובץ מקומי</h2>
 <p class="helptext">הסריקה של Drive רואה רק תצפיות שיש להן שם קובץ מקומי. לתצפיות האלה יש קישור YouTube אבל עדיין אין קובץ משויך.</p>
 {% if p.matches %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="match"><p><button>שיוך {{ p.matches|length }} קבצים מתיקיות המסעות במק</button></p></form>

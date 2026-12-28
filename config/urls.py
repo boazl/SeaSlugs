@@ -17,6 +17,7 @@ from observations.identification_issues import identification_issues, identifica
 from observations.book_links import book_find, book_pdf, book_page, book_page_image
 from observations.discussion_topics import discussion_topics, discussion_topic_new, discussion_topic_edit, discussion_topic_delete
 from observations.drive_video_views import drive_videos
+from observations.drive_backup_views import drive_backup
 from observations.species_change import species_change
 from observations.video_import import video_import
 
@@ -65,6 +66,7 @@ urlpatterns = [
     path('admin/discussion-topics/<int:pk>/edit/', discussion_topic_edit, name='discussion-topic-edit'),
     path('admin/discussion-topics/<int:pk>/delete/', discussion_topic_delete, name='discussion-topic-delete'),
     path('admin/drive-videos/', drive_videos, name='drive-videos'),
+    path('admin/drive-backup/', drive_backup, name='drive-backup'),
     path('admin/species-change/', species_change, name='species-change'),
     path('admin/db-replace/', db_replace, name='db-replace'),
     path('admin/db-replace/download/', db_replace_download, name='db-replace-download'),

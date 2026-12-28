@@ -78,11 +78,15 @@ class MappingValidationTests(SimpleTestCase):
         # (2026-12-24) five more old Philippines addresses from the next 404 report (test_gsc_404_dec2026)
         from .test_gsc_404_dec2026 import NEW_ENTRIES
         philippines |= set(NEW_ENTRIES)
+        # (2026-12-28) migration 0163: the emptied Tenellia sp. 81 card leads to Phestilla sp. 91
+        phestilla = 'tenellia-sp-81-phillipines-indo-pacific-south-china-sea'
+        self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[phestilla][0], 'phestilla-sp-91-phillipines-indo-pacific-south-china-sea')
+        philippines.add(phestilla)
         self.assertEqual(len(set(HISTORICAL_SPECIES_REDIRECTS) - philippines - set(renamed) - set(elysia) - {flamma, discodorid, MERGED, moved, geminus, elegans, gracilis, skyleri, jorunna, sakuraeolis,
                                                                   jorunna9}), 37)
         self.assertEqual(set(HISTORICAL_SPECIES_REDIRECTS) & {MERGED}, {MERGED})
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[moved][0], 'hexabranchus-sanguineus-sinai-red-sea-gulf-of-aqaba')
-        self.assertEqual(len(HISTORICAL_SPECIES_REDIRECTS), 160)
+        self.assertEqual(len(HISTORICAL_SPECIES_REDIRECTS), 161)
         self.assertEqual(HISTORICAL_SPECIES_REDIRECTS[OLD][0], CURRENT)
         for stem in UNRESOLVED:
             self.assertNotIn(stem + '-phillipines-indo-pacific', HISTORICAL_SPECIES_REDIRECTS)

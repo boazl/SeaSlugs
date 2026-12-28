@@ -686,7 +686,7 @@
   },
   {
     "old_slug": "tenellia-sp-81-phillipines-indo-pacific",
-    "current_slug": "tenellia-sp-81-phillipines-indo-pacific-south-china-sea",
+    "current_slug": "phestilla-sp-91-phillipines-indo-pacific-south-china-sea",
     "sample_transfer_id": "e82f562510aa40b88e9337cfdba068f6"
   },
   {
@@ -798,5 +798,10 @@
     "old_slug": "thuridilla-sp-7-phillipines-indo-pacific",
     "current_slug": "thuridilla-sp-7-phillipines-indo-pacific-south-china-sea",
     "sample_transfer_id": "51367669342247d78a8dfeb01fe2b501"
+  },
+  {
+    "old_slug": "tenellia-sp-81-phillipines-indo-pacific-south-china-sea",
+    "current_slug": "phestilla-sp-91-phillipines-indo-pacific-south-china-sea",
+    "sample_transfer_id": "e82f562510aa40b88e9337cfdba068f6"
   }
 ]
