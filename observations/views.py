@@ -540,7 +540,15 @@ def taxon_hero_media(defining_sample, areas, lang='he'):
 def gallery_areas():
     """Every SpeciesArea the gallery shows (published defining sample with a photo or video),
     each with its resolved (order, family, genus) and observation count attached -- shared by
-    the order and family pages."""
+    the order and family pages (and the home page, the sitemap, the genus fallback).
+    Kept for CATALOG_CACHE_SECONDS with the catalogue (observations/catalog_cache.py, emptied by any save): a crawler
+    walking the family / order pages made every page rebuild it (28/12/2026, a 100% CPU minute). Each call gets its own
+    copies (the local-memory cache stores a pickle), so callers may annotate them freely."""
+    from .catalog_cache import cached_value
+    return cached_value('seaslugs-gallery-areas', _build_gallery_areas)
+
+
+def _build_gallery_areas():
     resolver = TaxonResolver()
     out = []
     for area in SpeciesArea.objects.select_related(

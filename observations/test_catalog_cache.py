@@ -162,3 +162,43 @@ class CatalogCacheDefaultTests(TestCase):
     def test_suite_default_is_zero(self):
         self.assertEqual(settings.CATALOG_CACHE_SECONDS, 0)
         self.assertEqual(settings.SITEMAP_CACHE_SECONDS, 0)
+
+
+@override_settings(CATALOG_CACHE_SECONDS=60, PAGE_CACHE_SECONDS=0)
+class GalleryAreasCacheTests(SeoFixture):
+    """views.gallery_areas (every family / order page, the home page, the sitemap) is kept with the catalogue: a crawler
+    walking the family and order pages (28/12/2026, 100% CPU) built it once per page. Built once, emptied by any
+    catalogue save, and each call gets its own copies (callers annotate them)."""
+
+    def setUp(self):
+        super().setUp()
+        cache.clear()
+        self.addCleanup(cache.clear)
+
+    def spy(self):
+        import observations.views as views
+        return mock.patch.object(views, '_build_gallery_areas', wraps=views._build_gallery_areas)
+
+    def test_family_and_order_pages_build_it_once(self):
+        with self.spy() as spy:
+            self.assertEqual(self.client.get(f'/family/{self.family.name}/').status_code, 200)
+            self.assertEqual(self.client.get(f'/order/{self.order.pk}/').status_code, 200)
+            self.assertEqual(self.client.get(f'/family/{self.family.name}/').status_code, 200)
+        self.assertEqual(spy.call_count, 1)
+
+    def test_a_save_empties_it(self):
+        from .views import gallery_areas
+        with self.spy() as spy:
+            gallery_areas()
+            Species.objects.get(pk=self.species.pk).save()
+            gallery_areas()
+        self.assertEqual(spy.call_count, 2)
+
+    def test_each_call_gets_its_own_copies(self):
+        from .views import gallery_areas
+        first = gallery_areas()
+        first[0].observation_count = 999
+        second = gallery_areas()
+        self.assertIsNot(first[0], second[0])
+        self.assertNotEqual(second[0].observation_count, 999)
+        self.assertEqual(second[0].taxon_family.name, self.family.name)

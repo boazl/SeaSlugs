@@ -79,6 +79,10 @@ moves only through the admin transfer tools (§10).
      `pages` local-memory cache (max 1500 entries); emptied by any catalogue save (`catalog_cache.invalidate` bumps
      the version); the CSRF token is stored as a placeholder and each served copy gets the visitor's own
      (`get_token`); only 200 answers. Tests: `test_page_cache`.
+     28/12/2026 (1 CPU): a crawler walking the family / order pages one by one (each page new, so no page copy helps)
+     hit 100% CPU: every page rebuilt `views.gallery_areas` (~half its cost). It is now kept with the catalogue
+     (`catalog_cache.cached_value`, `CATALOG_CACHE_SECONDS`, emptied by any save; each call gets its own pickled copies):
+     a family / order page costs about a quarter of before. Tests: `test_catalog_cache`.
 - **Deploys:** auto-deploy on commit. A push to `main` deploys.
 - **Environment variables:**
   - `DJANGO_ENV=production`

@@ -19,6 +19,8 @@ from django.core.cache import cache
 CACHE_KEY = 'seaslugs-catalog-base'
 TEXT_KEY = 'seaslugs-catalog-base-text'
 SITEMAP_KEY = 'seaslugs-sitemap'
+# other catalogue-derived values kept with the same lifetime and emptied together (cached_value)
+VALUE_KEYS = ('seaslugs-gallery-areas',)
 DEFAULT_SECONDS = 60
 # models written on ordinary visits: they never change the catalogue's species, cards or taxa
 IGNORED_MODELS = {'ActivityEvent', 'DailyPageView', 'DailyVisitor', 'MediaRating'}
@@ -48,6 +50,20 @@ def catalog_base_text(build):
     return text
 
 
+def cached_value(key, build):
+    """build() kept under key for cache_seconds() (0 = built every time); emptied by invalidate (key must be listed in
+    VALUE_KEYS). The local-memory cache pickles the value, so every caller gets its own copy."""
+    assert key in VALUE_KEYS, key
+    seconds = cache_seconds()
+    if seconds <= 0:
+        return build()
+    value = cache.get(key)
+    if value is None:
+        value = build()
+        cache.set(key, value, seconds)
+    return value
+
+
 def cached_sitemap(view):
     """Wraps django.contrib.sitemaps' view: the rendered /sitemap.xml is kept SITEMAP_CACHE_SECONDS (300; 0 in the
     tests) and emptied with the catalogue cache. Only plain GETs without a query string are cached."""
@@ -75,7 +91,7 @@ def cached_sitemap(view):
 def invalidate(sender=None, **kwargs):
     if sender is not None and sender.__name__ in IGNORED_MODELS:
         return
-    cache.delete_many([CACHE_KEY, TEXT_KEY, SITEMAP_KEY])
+    cache.delete_many([CACHE_KEY, TEXT_KEY, SITEMAP_KEY, *VALUE_KEYS])
     # and every stored copy of the public species / taxon pages (observations/page_cache.py)
     from .page_cache import bump_version
     bump_version()
