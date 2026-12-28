@@ -61,7 +61,7 @@ class DriveBackupCopyTests(Fixture):
     def test_copy_runs_copy_to_drive_in_the_background_and_shows_its_output(self):
         done = threading.Event()
 
-        def fake(name, *args, stdout=None, stderr=None):
+        def fake(name, *args, stdout=None, stderr=None, no_color=False):
             self.assertEqual(name, 'copy_to_drive')
             stdout.write('copied 3 files (0.0 GB), unchanged 9, deleted 0.')
             done.set()
@@ -95,9 +95,10 @@ class DriveVideosCopyTests(Fixture):
         calls = []
         done = threading.Event()
 
-        def fake(name, *args, stdout=None, stderr=None):
+        def fake(name, *args, stdout=None, stderr=None, no_color=False):
+            self.assertTrue(no_color)
             calls.append((name, args))
-            stdout.write('Videos -> copied 2 files')
+            stdout.write('\x1b[36;1mVideos -> copied 2 files\x1b[0m')
             done.set()
 
         with mock.patch.object(drive_backup_views, 'available', return_value=True), \
@@ -127,6 +128,7 @@ class DriveVideosCopyTests(Fixture):
         self.assertIn('העתקת הסרטונים החסרים ל-Google Drive', html)
         self.assertIn('העתקת סרטונים ל-Google Drive — הסתיימה', html)
         self.assertIn('Videos -&gt; copied 2 files', html)
+        self.assertNotIn('[36;1m', html)                 # no terminal colour codes on the page
 
     def test_the_full_copy_still_copies_site_and_videos(self):
         response, calls = self.run_copy({'action': 'copy'})

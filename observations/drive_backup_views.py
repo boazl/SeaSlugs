@@ -37,8 +37,12 @@ def checker():
     return module
 
 
+ANSI = __import__('re').compile(r'\x1b\[[0-9;]*m')
+
+
 class _Log(io.TextIOBase):
     def write(self, text):
+        text = ANSI.sub('', text)
         with _lock:
             _state['log'] = (_state['log'] + text)[-200_000:]
         return len(text)
@@ -49,7 +53,8 @@ def _run_copy(videos_only=False):
     from django.db import connections
     try:
         args = ['--videos-only'] if videos_only else []
-        call_command('copy_to_drive', *args, stdout=_Log(), stderr=_Log())
+        # no_color: the terminal's colour codes ([36;1m ...) would show as text on the page
+        call_command('copy_to_drive', *args, stdout=_Log(), stderr=_Log(), no_color=True)
     except Exception as error:                  # shown on the page; the next run continues where this one stopped
         with _lock:
             _state['error'] = f'{type(error).__name__}: {error}'
