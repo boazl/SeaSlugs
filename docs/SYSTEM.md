@@ -548,6 +548,8 @@ Counts are from the local DB on 2026-10-30. Table names are Django's defaults un
      sample (`SpeciesArea.pick_defining_sample`).
    - When an observation is deleted, unpublished or moved, the area it leaves gets a new defining sample,
      or none.
+   - The automatic pick always prefers an observation with a video (owner's rule, 1/2027): video and photo, then video
+     only, then photo only; the oldest among equals (`test_main_observation_video.py`).
    - A manager's chosen main observation (`SpeciesArea.chosen_sample`) wins over the automatic pick while it is valid.
    - On the species page an "other observation" card shows its region next to the year when it differs from the
      main observation's region.

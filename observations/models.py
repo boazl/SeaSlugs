@@ -1588,8 +1588,10 @@ class SpeciesArea(models.Model):
     def pick_defining_sample(species_id, country_id, sea_id, undetermined_variant='', chosen_id=None):
         """Best sample to represent this species(+variant) in this country+sea: the manager's
         chosen main observation (SpeciesArea.chosen_sample) while it is still a valid one with a
-        photo or video; otherwise prefer one with an uploaded image over a video-only one, only
-        among published/non-deleted samples, tie-broken by whichever was created first.
+        photo or video; otherwise one with a video always comes first (the page then opens with
+        it, as the card's play mark promises) -- with a photo too, if there is one -- then one
+        with a photo only. Only among published/non-deleted samples, tie-broken by whichever was
+        created first.
         chosen_id is passed by rebuild(), which has already deleted the area rows."""
         # A trip's sea is its region's sea (DiveTrip.sea).
         sea_match = models.Q(trip__region__sea_id=sea_id)
@@ -1607,15 +1609,15 @@ class SpeciesArea(models.Model):
             chosen = next((c for c in candidates if c.pk == chosen_id and (c.image or c.video_url)), None)
             if chosen:
                 return chosen
-        with_image = [c for c in candidates if c.image]
-        return (with_image or candidates)[0]
+        # a stable sort: the creation order decides between equals
+        return sorted(candidates, key=lambda c: (not c.video_url, not c.image))[0]
 
     @staticmethod
     def next_candidate(species_id, country_id, sea, exclude_pk, undetermined_variant=''):
         """Describes what would take over as the defining sample for this species+area if
         the sample identified by exclude_pk stopped being it: the most recently created
         OTHER published, non-deleted sample of the species(+variant) there that has media
-        (an image or a video), if one exists; otherwise whether some other (media-less)
+        (one with a video before one with a photo only), if one exists; otherwise whether some other (media-less)
         sample of the species(+variant) exists there at all, or none at all. Used both to
         preview the outcome on the observation form (species_area_status) and to actually
         carry it out when releasing a sample from its species (views.observation_action) --
@@ -1625,7 +1627,8 @@ class SpeciesArea(models.Model):
             models.Q(kind=Sample.Kind.SPECIES, species_id=species_id, status=Sample.Status.PUBLISHED,
                      deleted_at__isnull=True, trip__country_id=country_id, undetermined_variant=undetermined_variant) & sea_match,
         ).exclude(pk=exclude_pk)
-        with_media = others.exclude(image='', video_url='').order_by('-created_at', '-pk').first()
+        with_media = (others.exclude(video_url='').order_by('-created_at', '-pk').first()
+                      or others.exclude(image='').order_by('-created_at', '-pk').first())
         if with_media:
             return {'kind': 'with_media', 'sample': with_media}
         if others.exists():
